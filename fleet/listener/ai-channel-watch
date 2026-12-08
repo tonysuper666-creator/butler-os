@@ -1,0 +1,1729 @@
+#!/usr/bin/env python3
+"""ai-channel-watch —— 通道值守（由 LaunchAgent com.tony.ai-channel-watch 定时运行，不依赖任何 AI 通道）。
+
+0. 快查（每轮，约 10 分钟一次）：读各 agent 最近 20 分钟的失败任务，provider_quota_limit 立刻把该通道写成耗尽并切换 autopilot；
+   出现登录类报错就本轮立刻体检
+1. 运行 ai-channel-check（登录 + 最便宜模型真实调用 + multica runtime 在线）：每 2 小时一次；
+   有通道不是 ok 时，过了 retry_after 每 30 分钟体检一次。切回原通道只认体检里的真实调用成功（不看 retry_after 到没到）
+2. 把结果写进 multica 通道状态板 issue 的 metadata（channel.<name>）
+3. 有通道需要负责人处理（掉登录 / CLI 丢失）→ macOS 系统通知（面板 v2 会自己读状态板并发 Telegram）
+4. 按各渠道自己的周期写 channel.allocation：不留余量，用完为止，只记账（负责人 11-27）。排序只决定先派谁。
+   CodeBuddy 按每月 10 日，其余按周；短于 6 小时的窗口整个用来用到完。
+同一状态只提醒一次（状态文件去重）。日志：~/.local/state/ai-channel-watch/
+"""
+import base64, datetime as dt, json, math, os, re, shutil, subprocess, sys
+
+HOME = os.path.expanduser("~")
+STATE_DIR = f"{HOME}/.local/state/ai-channel-watch"
+STATE = f"{STATE_DIR}/state.json"
+LOG = f"{STATE_DIR}/watch.log"
+_BOARD_KEY_PATH = f"{HOME}/.local/state/ai-channel-board-key"
+BOARD_KEY = (
+    os.environ.get("AI_CHANNEL_BOARD_KEY")
+    or (open(_BOARD_KEY_PATH, encoding="utf-8").read().strip() if os.path.isfile(_BOARD_KEY_PATH) else "ci-mock-board-key")
+)
+# TON-1551：显式用 daemon 的 profile 和 daemon 同一个 CLI，不读会过期的默认登录 ~/.multica/config.json。
+# 该 profile 的 config 里没有 workspace_id，用环境变量补（已设置的不覆盖）。回滚：用同目录 .bak-20261113-ton1551。
+MULTICA_BIN = next((p for p in ("/Applications/Multica.app/Contents/Resources/app.asar.unpacked/resources/bin/multica",)
+                    if os.access(p, os.X_OK)), None) or shutil.which("multica") or "multica"
+MULTICA_PROFILE = os.environ.get("TONY_MULTICA_PROFILE", "desktop-api.multica.ai")
+# 工作区、项目、autopilot 的编号不进仓库：从本机私有文件读（~/.config/butler/ids.json，权限 600；见 fleet/listener/README.md）。
+_IDS_PATH = f"{HOME}/.config/butler/ids.json"
+IDS = (
+    json.load(open(_IDS_PATH, encoding="utf-8"))
+    if os.path.isfile(_IDS_PATH)
+    else {"workspace_id": "ci-mock-workspace", "autopilot_id": "ci-mock-autopilot", "project_id": "ci-mock-project"}
+)
+os.environ.setdefault("MULTICA_WORKSPACE_ID", IDS["workspace_id"])
+MULTICA = [MULTICA_BIN, "--profile", MULTICA_PROFILE]
+NAMES = {"claude": "Claude Code", "codex": "Codex", "grok": "Grok", "codebuddy": "CodeBuddy", "antigravity": "Antigravity"}
+RETRY_HOURS = {"claude": 5, "codex": 5, "grok": 24, "codebuddy": 24, "antigravity": 5, "minimax": 24}
+# 体检调用的模型和 agent 实际用的是同一个额度池时，体检成功就说明额度已恢复，不再沿用 agent 写下的「额度耗尽」锁定。
+SAME_POOL_PROBE = {"grok", "antigravity"}
+NEEDS_HUMAN = {"login_expired", "cli_missing"}
+# ai-channel-check 在钥匙串拒读且调用没成功时也返回 status=ok（登录还在，不能记成掉线），但那不是一次成功的真实调用。
+# 这种 ok 只代表「不要判掉线」，不代表「恢复了」：不清除任何非 ok 状态，也不写体检通过。
+UNPROVEN_OK = re.compile(r"钥匙串|不把它当成掉线|keychain", re.I)
+# 不耗额度的登录命令（和 ai-channel-check 用的同一条）：只用来提前触发真实体检
+AUTH_STATUS = {"claude": (["claude", "auth", "status"], r'"loggedIn":\s*true'),
+               "codex": (["codex", "login", "status"], r"Logged in")}
+
+# Explicit owner blackout: telemetry is not authorization to invoke this channel.
+CODEBUDDY_HOLD_START = dt.datetime(2026, 12, 5, 0, 0, tzinfo=dt.timezone.utc)
+CODEBUDDY_HOLD_UNTIL = dt.datetime(2026, 12, 9, 16, 0, tzinfo=dt.timezone.utc)
+
+def codebuddy_held(t):
+    return CODEBUDDY_HOLD_START <= t < CODEBUDDY_HOLD_UNTIL
+
+
+def now():
+    return dt.datetime.now(dt.timezone.utc).replace(microsecond=0)
+
+
+def iso(t):
+    return t.strftime("%Y-%m-%dT%H:%M:%SZ") if t else None
+
+
+def save_watch_state(state):
+    path = STATE + ".tmp"
+    with open(path, "w") as f:
+        json.dump(state, f, ensure_ascii=False)
+    os.replace(path, STATE)
+
+
+def log(msg):
+    os.makedirs(STATE_DIR, exist_ok=True)
+    with open(LOG, "a") as f:
+        f.write(f"{iso(now())} {msg}\n")
+
+
+def board_get():
+    p = subprocess.run([*MULTICA, "issue", "metadata", "list", BOARD_KEY, "--output", "json"],
+                       capture_output=True, text=True, timeout=60)
+    meta = json.loads(p.stdout)
+    out = {}
+    for k, v in meta.items():
+        if k.startswith("channel."):
+            try:
+                out[k[8:]] = json.loads(v) if isinstance(v, str) else v
+            except Exception:
+                out[k[8:]] = {}
+    return out
+
+
+def board_set(name, value):
+    """写状态板。整份 metadata 有 8KB 上限，失败必须留下日志，不能假装写上了。"""
+    payload = json.dumps(value, ensure_ascii=False, separators=(",", ":"))
+    p = subprocess.run([*MULTICA, "issue", "metadata", "set", BOARD_KEY, "--key", f"channel.{name}", "--type", "string",
+                        "--value", payload], capture_output=True, text=True, timeout=60)
+    if p.returncode != 0:
+        err = ((p.stderr or "") + (p.stdout or "")).replace("\n", " ")[:180]
+        log(f"board_set channel.{name} rc={p.returncode} bytes={len(payload.encode())} {err}")
+    return p
+
+
+def panel(title, body, status):
+    # 管家面板 v2 直接读通道状态板并自己提醒负责人（Telegram），这里不再写面板。
+    return "skipped(v2)"
+
+
+def notify(title, text):
+    if os.environ.get("ACW_DRYRUN"):
+        print(f"[DRYRUN notify] {title}: {text}")
+        return
+    subprocess.run(["osascript", "-e", f'display notification {json.dumps(text)} with title {json.dumps(title)} sound name "Glass"'],
+                   capture_output=True, timeout=20)
+
+
+PROVIDER = {"claude": "claude", "codex": "codex", "grok": "grok", "codebuddy": "codebuddy", "antigravity": "antigravity"}
+# 同在 Antigravity runtime 上、但各用一个额度池的 agent：可派还要看自己池子的状态板键。
+CLAUDEG_SEATS = ("Builder-ClaudeG-S", "Expert-ClaudeG-S", "QA-ClaudeG-S", "QA-ClaudeG-M", "Builder-ClaudeG-W", "QA-ClaudeG-W")
+POOL_OF = {n: "antigravity-claude" for n in CLAUDEG_SEATS}
+POOL_LOW = 0.03   # 剩余比例低于它就当作耗尽
+CODEX_WEEKLY_STOP = 100  # 不提前停。最后 5% 在周期结束前 6 小时用完。不越过 100，避免扣付费超额。
+
+
+def codex_weekly(sessions_dir=None, max_age_hours=6, with_observed=False):
+    """Use the newest actual, timestamped weekly reading, never file mtime or a short window."""
+    import glob
+    sessions_dir = sessions_dir or os.environ.get("ACW_CODEX_SESSIONS") or f"{HOME}/.codex/sessions"
+    t = now()
+    cutoff = t.timestamp() - max_age_hours * 3600
+    files = [f for f in glob.glob(f"{sessions_dir}/**/*.jsonl", recursive=True) if os.path.getmtime(f) >= cutoff]
+    best = None
+    for f in files:
+        try:
+            with open(f, errors="replace") as fp:
+                for line in fp:
+                    if '"rate_limits"' not in line:
+                        continue
+                    try:
+                        event = json.loads(line)
+                        rl = (event.get("payload") or {}).get("rate_limits") or {}
+                        observed = parse_clock(event.get("timestamp"), t)
+                        if rl.get("limit_id") != "codex" or not observed or not cutoff <= observed.timestamp() <= t.timestamp():
+                            continue
+                        for window in ("primary", "secondary"):
+                            snap = rl.get(window) or {}
+                            u, ra = snap.get("used_percent"), snap.get("resets_at")
+                            if snap.get("window_minutes") != 10080 or not valid_pct(u) or type(ra) not in (int,float) or not math.isfinite(ra) or ra <= t.timestamp():
+                                continue
+                            row = (float(u), iso(dt.datetime.fromtimestamp(ra, dt.timezone.utc)), ra, bool((rl.get("credits") or {}).get("has_credits", False)), observed)
+                            if best is None or observed > best[-1]:
+                                best = row
+                    except (ValueError, TypeError, OverflowError, AttributeError):
+                        continue
+        except OSError:
+            continue
+    return (best if with_observed else best[:4]) if best else None
+
+
+def codex_pace(wk, t):
+    """把 Codex 周额度的用量写成一句事实，供派活参考。额度是上限不是目标（负责人 11-01「把每一个 token 用到实处」），这里不给「多派」之类的建议。"""
+    used, ra_iso, ra, _ = wk
+    if not ra:
+        return f"；周额度已用 {used:.0f}%"
+    hours_left = max((ra - t.timestamp()) / 3600, 1)
+    path = f"{STATE_DIR}/codex_pace.json"
+    prev = json.load(open(path)) if os.path.exists(path) else {}
+    rate = None
+    if prev.get("resets_at") == ra and prev.get("used") is not None and t.timestamp() - prev.get("t", 0) >= 1800:
+        rate = (used - prev["used"]) / ((t.timestamp() - prev["t"]) / 3600)
+    if not prev or t.timestamp() - prev.get("t", 0) >= 1800 or prev.get("resets_at") != ra:
+        json.dump({"t": t.timestamp(), "used": used, "resets_at": ra}, open(path, "w"))
+    tail = ""
+    if rate and rate > 0:
+        hours_to_empty = (100 - used) / rate
+        tail = f"，近期 {rate:.2f}%/h" + ("，照这个速度会在重置前用完" if hours_to_empty < hours_left else "")
+    return f"；周额度已用 {used:.0f}%，{ra_iso} 重置（剩 {hours_left:.0f} 小时）{tail}"
+
+
+def probe_verified(c):
+    """体检结果里的 ok 是不是一次真实调用成功。checker 返回 verified=False 或 detail 带「钥匙串拒读」类说明的 ok 都不算。"""
+    if c.get("status") != "ok" or c.get("verified") is False:
+        return False
+    return not UNPROVEN_OK.search(c.get("detail") or "")
+
+
+def channel_ok(entry, t):
+    # 只认 ok：retry_after 到了不等于恢复（11-01 09:27 就因此提前切回 Codex，到 12:00 白失败几十轮），要等体检真实调用成功写回 ok
+    return (entry or {}).get("status") == "ok"
+
+
+PROBE_EVERY = 2 * 3600       # 常规体检间隔
+RECHECK_EVERY = 30 * 60      # 有通道不可用时的复查间隔
+MODEL_CAP_ERR = re.compile(r"reached your (Fable|Opus|Sonnet|Haiku)\b[^.]*limit|Switch to another model", re.I)
+LOGIN_ERR = re.compile(r"OAuth session expired|not logged in|invalid credentials|\b401\b|Failed to authenticate", re.I)
+MONTHS = {m: i + 1 for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"])}
+
+
+def reset_from_error(err):
+    """「try again at Nov 4th, 2026 6:40 AM」→ UTC 时间（报错里是本机时区）。解析不了返回 None。"""
+    m = re.search(r"try again at (\w{3})\w* (\d{1,2})\w*, (\d{4}) (\d{1,2}):(\d{2}) ?([AP]M)", err or "", re.I)
+    if not m or m.group(1).lower()[:3] not in MONTHS:
+        return None
+    h = int(m.group(4)) % 12 + (12 if m.group(6).upper() == "PM" else 0)
+    local = dt.datetime(int(m.group(3)), MONTHS[m.group(1).lower()[:3]], int(m.group(2)), h, int(m.group(5))).astimezone()
+    return local.astimezone(dt.timezone.utc).replace(microsecond=0)
+
+
+def pool_key(a, prov):
+    """Which board channel a seat's quota error belongs to. MiniMax seats run on a Claude runtime with MiniMax settings,
+    or on MiniMax Code (provider mcode): their weekly limit is MiniMax's, and must never stop every Claude seat."""
+    if prov == "mcode" or (prov == "claude" and (a.get("model") or "").lower().startswith("minimax")):
+        return "minimax"                     # a CodeBuddy seat on a MiniMax model (Reviewer-Kimi) is CodeBuddy's quota
+    return POOL_OF.get(a["name"], prov)
+
+
+def fast_scan(board, t, window_min=20):
+    """读每个 agent 最近的失败任务：额度类直接写状态板（返回写了哪些通道），登录类返回需要立刻体检的通道。"""
+    agents = json.loads(subprocess.run([*MULTICA, "agent", "list", "--output", "json"], capture_output=True, text=True, timeout=60).stdout)
+    rts = json.loads(subprocess.run([*MULTICA, "runtime", "list", "--output", "json"], capture_output=True, text=True, timeout=60).stdout)
+    rt_provider = {r["id"]: r["provider"] for r in rts}
+    cutoff = iso(t - dt.timedelta(minutes=window_min))
+    marked, login = set(), set()
+    for a in agents:
+        if a.get("archived_at"):
+            continue
+        prov = rt_provider.get(a.get("runtime_id"))
+        if not prov:
+            continue
+        p = subprocess.run([*MULTICA, "agent", "tasks", a["id"], "--limit", "10", "--output", "json"], capture_output=True, text=True, timeout=60)
+        try:
+            tasks = json.loads(p.stdout, strict=False)
+        except Exception:
+            continue
+        tasks = tasks if isinstance(tasks, list) else tasks.get("tasks") or []
+        for tk in tasks:
+            if tk.get("status") != "failed" or (tk.get("completed_at") or "") < cutoff:
+                continue
+            key = pool_key(a, prov)
+            if tk.get("failure_reason") == "agent_error.provider_quota_limit":
+                if MODEL_CAP_ERR.search(tk.get("error") or ""):
+                    # 单个模型的周上限（如 Fable）只挡用这个模型的人，不代表整个通道用完。11-15 Sage 撞 Fable 上限把整个 Claude 池停了 4 小时。
+                    log(f"fast: {a['name']} 撞单模型上限，不改 channel.{key}（{(tk.get('error') or '')[:80]}）")
+                    continue
+                if key in marked or (board.get(key) or {}).get("status") == "quota_exhausted":
+                    continue
+                ra = reset_from_error(tk.get("error"))
+                if not ra or ra <= t:
+                    ra = t + dt.timedelta(hours=RETRY_HOURS.get(key, RETRY_HOURS.get(prov, 5)))
+                board_set(key, {"status": "quota_exhausted", "since": iso(t), "retry_after": iso(ra),
+                                "detail": f"快查：{a['name']} 的任务报额度用完（{(tk.get('error') or '')[:120]}）"})
+                board[key] = {"status": "quota_exhausted", "retry_after": iso(ra)}
+                marked.add(key)
+                log(f"fast: {key} -> quota_exhausted（{a['name']}，retry_after {iso(ra)}）")
+            elif LOGIN_ERR.search(tk.get("error") or ""):
+                login.add(prov)
+    return marked, login
+
+
+def hy3_check(board, t):
+    """Hy3 限时免费（CodeBuddy 选择器显示 x0.00 credits）。开始扣积分时写状态板 channel.codebuddy-hy3=charging 并提醒一次：
+    规则 §2 light 链里 Chore-Hunyuan 要排到 Chore-DeepSeek 之后。数据来自 CodeBuddy CLI 自己缓存的模型目录，不调用模型。"""
+    import glob
+    credits = None
+    for f in glob.glob(f"{HOME}/.codebuddy/local_storage/*.info"):
+        txt = open(f, errors="replace").read()
+        m = re.search(r'"credits":"([^"]+)"(?:(?!"credits").){0,400}?"id":"(?:hy4flash-free|hy3)"', txt, re.S)
+        if m:
+            credits = m.group(1)
+            break
+    if not credits:
+        return
+    st = "ok" if credits.startswith("x0.00") else "charging"
+    prev = board.get("codebuddy-hy3") or {}
+    if prev.get("status") == st:
+        return
+    detail = f"Hy4 Flash（hy4flash-free）仍免费（{credits}，至 2026-12-31）" if st == "ok" else f"Hy4 Flash 开始扣积分（{credits}）：Chore-Hunyuan 只接有测试自证的小活，前置整理改派 Gemini（Runner-Hydrogen）"
+    board_set("codebuddy-hy3", {"status": st, "since": iso(t), "retry_after": None, "detail": detail})
+    log(f"codebuddy-hy3: {prev.get('status')} -> {st}（{credits}）")
+    if st == "charging" and prev:
+        notify("CodeBuddy Hy3 免费期结束", detail)
+
+
+OFFLINE_RECHECK = 10 * 60     # 离线渠道看运行时是否恢复的间隔
+
+
+def _auth_cmd_ok(name):
+    """该家的登录命令（不耗额度）现在说不说已登录。只是线索，不是证明：登录命令会在令牌已过期时仍说已登录。"""
+    spec = AUTH_STATUS.get(name)
+    if not spec:
+        return False
+    try:
+        env = {**os.environ, "PATH": ":".join([f"{HOME}/.local/bin", "/opt/homebrew/bin", "/usr/local/bin", os.environ.get("PATH", "/usr/bin:/bin")])}
+        p = subprocess.run(spec[0], capture_output=True, text=True, timeout=60, stdin=subprocess.DEVNULL, env=env)
+    except (OSError, subprocess.TimeoutExpired):
+        return False
+    return bool(re.search(spec[1], (p.stdout or "") + "\n" + (p.stderr or ""), re.I))
+
+
+def auth_back(board, t, check=None):
+    """状态板上记着 login_expired 的通道里，登录命令现在说已登录的那些。CodeBuddy 停派期间不碰。"""
+    check = check or _auth_cmd_ok
+    return {k for k, e in board.items()
+            if (e or {}).get("status") == "login_expired" and k in AUTH_STATUS
+            and not (codebuddy_held(t) and k.startswith("codebuddy")) and check(k)}
+
+
+def _runtimes_any_online(provider):
+    """这家的本机运行时是不是至少有一台 online。读不到就当没恢复。
+    12-03 起从「全都 online」改成「任意一台」：Studio 离线、旧 Mac.lan 记录还留着，「全都」永远不成立，
+    Grok 在 winbox、Mac.lan、mini 都在线却一直停派。单个 agent 能不能派由 failover 按它自己的 runtime 判断。"""
+    try:
+        p = subprocess.run([*MULTICA, "runtime", "list", "--output", "json"], capture_output=True, text=True, timeout=60)
+        sts = [x["status"] for x in json.loads(p.stdout) if x.get("runtime_mode") == "local" and x.get("provider") == provider]
+    except Exception:
+        return False
+    return any(x == "online" for x in sts)
+
+
+def need_probe(board, t, state, login, auth_back=None):
+    last = state.get("last_probe")
+    since = (t - dt.datetime.fromisoformat(last.replace("Z", "+00:00"))).total_seconds() if last else 1e9
+    if since >= PROBE_EVERY:
+        return "常规"
+    if login and since >= 600:
+        return "登录报错"
+    if auth_back and since >= 600:
+        # 登录命令说又登上了：只是提前做一次真实体检，不凭它清掉 login_expired（要等真实调用成功）
+        return f"{','.join(sorted(auth_back))} 登录命令恢复，真实体检"
+    offline = [k for k, e in board.items() if (e or {}).get("status") == "offline"]
+    if offline and since >= OFFLINE_RECHECK:
+        # 离线渠道不等 2 小时的常规体检：这家所有本机运行时都回到 online 就马上复查（11-28 winbox 16:04 恢复，监工到 2 小时后才会解除停派）
+        back = [k for k in offline if _runtimes_any_online(k)]
+        if back:
+            return f"{','.join(sorted(back))} 机器恢复，复查"
+    if since >= RECHECK_EVERY:
+        for k, e in board.items():
+            if codebuddy_held(t) and k.startswith("codebuddy"):
+                continue
+            st = (e or {}).get("status", "ok")
+            if st in ("ok", "offline"):
+                continue
+            ra = (e or {}).get("retry_after")
+            if not ra or ra <= iso(t):
+                return f"{k} 复查"
+    return None
+
+
+PROVIDER_FAMILY = {"claude": "Claude", "codex": "Codex", "antigravity": "Gemini", "grok": "Grok", "codebuddy": "CodeBuddy", "mcode": "MiniMax"}
+
+
+def agent_family(agent, prov):
+    model = str((agent or {}).get("model") or "").lower()
+    if prov == "antigravity" and (model.startswith(("claude", "gpt", "o3", "o4", "codex")) or (agent or {}).get("name") in POOL_OF):
+        return "Claude-G"
+    return PROVIDER_FAMILY.get(prov)
+
+
+def fresh_allocation(board, t):
+    alloc = board.get("allocation") or {}
+    try:
+        age = (t - dt.datetime.fromisoformat(alloc["as_of"].replace("Z", "+00:00"))).total_seconds()
+    except (KeyError, TypeError, ValueError):
+        return None
+    return alloc if -60 <= age <= 1800 else None
+
+
+def autopilot_noop(run):
+    """Terminal ≠ delivery. Only explicit no-execution failures, not legitimate no-work/blocked reports."""
+    if run.get("status") == "failed":
+        return True
+    result = run.get("result") or {}
+    text = result.get("output", "") if isinstance(result, dict) else str(result)
+    return (run.get("status") == "completed" and "RUN_OUTCOME: PARTIAL" in text and
+            (bool(re.search(r"未执行(?:实际|本轮|PR|任何|工具|调度)|未核验实时|未完成本轮自动推进检查|本轮巡检未完成|host executable was not found", text, re.I))))
+
+
+def failover(board, t, state=None):
+    cfg_path = f"{HOME}/.config/ai-channel-watch/failover.json"
+    if not os.path.exists(cfg_path):
+        return
+    alloc = fresh_allocation(board, t)
+    if not alloc:
+        log("failover: allocation 缺失或过期，不盲目改派")
+        return
+    allowed = {x["id"] for x in alloc.get("agents", []) if x.get("assign_now")}
+    cfg = json.load(open(cfg_path))["autopilots"]
+    agents = json.loads(subprocess.run([*MULTICA, "agent", "list", "--output", "json"], capture_output=True, text=True, timeout=60).stdout)
+    rts = json.loads(subprocess.run([*MULTICA, "runtime", "list", "--output", "json"], capture_output=True, text=True, timeout=60).stdout)
+    rt_provider = {r["id"]: r["provider"] for r in rts}
+    rt_online = {r["id"]: r["status"] == "online" for r in rts}
+    by_name = {a["name"]: a for a in agents if not a.get("archived_at")}
+    aps = {a["id"]: a for a in json.loads(subprocess.run([*MULTICA, "autopilot", "list", "--output", "json"],
+                                                         capture_output=True, text=True, timeout=60).stdout)["autopilots"]}
+    state = state if state is not None else {}
+    health = state.setdefault("autopilot_health", {})
+
+    def usable(name):
+        a = by_name.get(name)
+        if not a:
+            return False
+        prov = rt_provider.get(a.get("runtime_id"))
+        pool = POOL_OF.get(name)
+        return (bool(prov) and agent_family(a, prov) in allowed and
+                not (prov == "codebuddy" and codebuddy_held(t)) and
+                rt_online.get(a.get("runtime_id"), False) and channel_ok(board.get(prov), t)
+                and (not pool or channel_ok(board.get(pool), t)))
+
+    for ap_id, spec in cfg.items():
+        ap = aps.get(ap_id)
+        if not ap or ap.get("status") != "active":
+            continue  # paused historical automations are not routing targets
+        chain = spec["chain"]
+        cur = next((n for n, a in by_name.items() if a["id"] == ap.get("assignee_id")), None)
+        want = next((n for n in chain if usable(n)), None)
+        retry = False
+        if spec.get("health_guard"):
+            # The existing 30-minute autopilot remains the sole dispatcher. A no-op
+            # scheduled run gets at most ONE fallback retry through its own endpoint.
+            p = subprocess.run([*MULTICA, "autopilot", "runs", ap_id, "--limit", "5", "--output", "json"], capture_output=True, text=True, timeout=60)
+            if p.returncode != 0:
+                log("failover: 主线运行历史不可读，不盲目重触发")
+                continue
+            raw = json.loads(p.stdout)
+            runs = raw if isinstance(raw, list) else raw.get("runs", [])
+            if any(x.get("status") in ("running", "queued", "dispatched", "pending") for x in runs):
+                continue
+            last = runs[0] if runs else None
+            rec = health.setdefault(ap_id, {})
+            if last and autopilot_noop(last) and last.get("id") != rec.get("last_noop"):
+                rec["last_noop"] = last.get("id")
+                picks = (alloc.get("picks") or {}).get("orchestrate", "")
+                order = picks.split(">") if isinstance(picks, str) else list(picks)
+                def rank(n):
+                    fam = agent_family(by_name[n], rt_provider.get(by_name[n].get("runtime_id")))
+                    return (order.index(fam) if fam in order else len(order), chain.index(n))
+                candidates = [n for n in chain if n != cur and usable(n) and by_name[n].get("status") == "idle"]
+                want = min(candidates, key=rank) if candidates else (cur if usable(cur) else want)
+                retry = bool(want and want != cur and last.get("source") == "schedule")
+                log(f"failover: 主线未执行，原协调者 {cur}，可用替代 {want or '无'}")
+            elif cur and usable(cur):
+                want = cur  # successful coordinator stays; no ping-pong on quota jitter
+        if not want:
+            log(f"failover: {spec['title']} 无合格协调者，保持原状")
+            continue
+        if cur != want:
+            r = subprocess.run([*MULTICA, "autopilot", "update", ap_id, "--agent", by_name[want]["id"], "--output", "json"],
+                               capture_output=True, text=True, timeout=60)
+            log(f"failover: {spec['title']} {cur} -> {want} rc={r.returncode}")
+            if retry and r.returncode == 0:
+                # Persist the one-retry receipt before the non-idempotent trigger.
+                # A crashed watcher must not create another run for the same tick.
+                try:
+                    save_watch_state(state)
+                except OSError as e:
+                    log(f"failover: 未保存一次重试回执，暂停额外启动 ({type(e).__name__})")
+                    continue
+                rr = subprocess.run([*MULTICA, "autopilot", "trigger", ap_id, "--output", "json"], capture_output=True, text=True, timeout=60)
+                log(f"failover: 主线同轮一次替代重试 rc={rr.returncode}")
+
+
+# Event input is a hint, not a second dispatcher. It only wakes the same AP.
+EVENT_AP = IDS["autopilot_id"]
+EVENT_PROJECT = IDS["project_id"]
+EVENT_ACTIVE = {"running", "queued", "dispatched", "pending"}
+
+
+def mc_read(*args):
+    r = subprocess.run([*MULTICA, *args, "--output", "json"], capture_output=True, text=True, timeout=30)
+    if r.returncode:
+        raise RuntimeError("Multica request failed")
+    return json.loads(r.stdout)
+
+
+CORE_LIVE = os.path.expanduser("~/.local/state/dispatch-shadow/LIVE")
+CORE_SCRIPT = os.path.expanduser("~/dev/butler-panel/fleet/dispatch_shadow.py")
+
+
+def core_owns_dispatch():
+    """While the Butler dispatch core's switch says dispatch, it is the one dispatcher: events go to it and the AP is not triggered.
+    Delete the switch file and events trigger the AP again."""
+    try:
+        with open(CORE_LIVE, encoding="utf-8") as f:
+            return bool(json.load(f).get("dispatch"))
+    except (OSError, ValueError, AttributeError):
+        return False
+
+
+def core_round(batch):
+    r = subprocess.run([sys.executable, CORE_SCRIPT, "--event"], input=json.dumps(batch), capture_output=True, text=True, timeout=900)
+    return {"action": "core", "status": r.returncode}
+
+
+def event_kick(batch, dry=False):
+    """Validate hints on the canonical server; coalesced events use one AP run.
+    A status or task event is not itself evidence of delivery, and this path
+    never chooses writers or mutates issues. The AP retains all dispatch gates.
+    """
+    t = now()
+    hints = [e for e in batch[:100] if isinstance(e, dict) and re.fullmatch(r"[0-9a-f-]{36}", str(e.get("issue", ""))) and
+             e.get("kind") in ("new", "ready", "review", "closed", "finished") and isinstance(e.get("at"), (int, float))]
+    if not hints:
+        return {"action": "ignored"}
+    event_at = max(e["at"] for e in hints) / 1000
+    ap = mc_read("autopilot", "get", EVENT_AP)
+    if ap["autopilot"].get("status") != "active":
+        return {"action": "ignored"}
+    def run_gate():
+        raw = mc_read("autopilot", "runs", EVENT_AP, "--limit", "5")
+        runs = raw.get("runs", []) if isinstance(raw, dict) else raw
+        if any(r.get("status") in EVENT_ACTIVE for r in runs):
+            return "wait"
+        if runs:
+            r = runs[0]
+            stamp = dt.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")).timestamp()
+            if stamp >= event_at and r.get("status") == "completed" and not autopilot_noop(r):
+                return "covered"
+        return None
+    gate = run_gate()
+    if gate:
+        return {"action": gate}
+    # Do not race the native cron boundary; it is the sole fallback, not a
+    # competitor. Its run_done event releases any pending hint after the tick.
+    for tr in ap.get("triggers", []):
+        if tr.get("enabled") and tr.get("next_run_at"):
+            delta = (dt.datetime.fromisoformat(tr["next_run_at"].replace("Z", "+00:00")) - t).total_seconds()
+            if -30 <= delta <= 60:
+                return {"action": "wait"}
+    # Same current quota board and runtime restrictions as the failover guard.
+    board = board_get()
+    alloc = fresh_allocation(board, t)
+    if not alloc:
+        return {"action": "wait"}
+    allowed = {x["id"] for x in alloc.get("agents", []) if x.get("assign_now")}
+    agent = next((a for a in mc_read("agent", "list") if a["id"] == ap["autopilot"].get("assignee_id") and not a.get("archived_at")), None)
+    if not agent or agent.get("status") != "idle":
+        return {"action": "wait"}
+    runtime = next((r for r in mc_read("runtime", "list") if r["id"] == agent.get("runtime_id")), {})
+    prov = runtime.get("provider")
+    pool = POOL_OF.get(agent.get("name"))
+    if (runtime.get("status") != "online" or agent_family(agent, prov) not in allowed or
+        (prov == "codebuddy" and codebuddy_held(t)) or not channel_ok(board.get(prov), t) or
+        (pool and not channel_ok(board.get(pool), t))):
+        return {"action": "wait"}
+    valid = 0
+    for e in {e["issue"]: e for e in hints}.values():
+        issue = mc_read("issue", "get", e["issue"])
+        if issue.get("project_id") != EVENT_PROJECT:
+            continue
+        status = issue.get("status")
+        if status in ("done", "cancelled") or (status in ("todo", "in_review") and not issue.get("blocked_count")) or (status == "in_progress" and e["kind"] in ("ready", "new") and not issue.get("blocked_count")):
+            valid += 1
+        elif e["kind"] == "finished" and status == "in_progress":
+            # A completed wrapper with no work must not feed another dispatch loop.
+            runs = mc_read("issue", "runs", e["issue"])
+            r = next((r for r in runs if r.get("id") == e.get("task")), None)
+            if r and r.get("status") == "completed":
+                res = r.get("result") or {}
+                out = str(res.get("output", "")) if isinstance(res, dict) else str(res)
+                if out and r.get("usage") and not re.search(r"未执行|没(?:有|能)执行|host executable was not found|RUN_OUTCOME: PARTIAL", out, re.I):
+                    valid += 1
+    if not valid:
+        return {"action": "ignored"}
+    gate = run_gate()
+    if gate:
+        return {"action": gate}
+    if dry:
+        return {"action": "would_trigger", "events": valid}
+    r = mc_read("autopilot", "trigger", EVENT_AP)
+    # Only one attempt for a coalesced batch. A successful API receipt is
+    # followed by a real run-history check; uncertain results do not spin.
+    raw = mc_read("autopilot", "runs", EVENT_AP, "--limit", "3")
+    runs = raw.get("runs", []) if isinstance(raw, dict) else raw
+    run = next((r for r in runs if dt.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")).timestamp() >= t.timestamp()), None)
+    if run:
+        log(f"event dispatch: {valid} issue hints -> run {run['id']} ({run['status']})")
+        return {"action": "triggered", "run": run["id"], "status": run["status"]}
+    log("event dispatch: trigger acknowledged without visible run; leave reconciliation to cron")
+    return {"action": "uncertain"}
+
+
+CB_LEVEL = {"ok": "ok", "fast": "fast", "overspeed": "overspeed", "gate": "quota_exhausted"}
+CB_GATE_MARK = "积分闸"
+
+
+def cb_credits_check(board, t):
+    """CodeBuddy 积分控速（11-09 负责人：「要建立和其他额度通道一样的监控渠道，随时知道该怎么合理调控使用速度」）。
+    用量来自 ~/.local/bin/codebuddy-credits（扫 Mac 和 winbox 的 CodeBuddy 对话记录里每次请求实扣的积分）。
+    结果写状态板 channel.codebuddy-credits（监工派 CodeBuddy 前照里面的「建议」控速）；
+    用到 100% 才把 channel.codebuddy 写成 quota_exhausted。已用到 95% 且离下个 10 日超过 6 小时不加新活，但不算耗尽。"""
+    p = subprocess.run([f"{HOME}/.local/bin/codebuddy-credits", "--json"], capture_output=True, text=True, timeout=300)
+    r = json.loads(p.stdout)
+    prev = board.get("codebuddy-credits") or {}
+    st = CB_LEVEL[r["level"]]
+    detail = (f"已用 {r['used']:.0f}/{r['budget']}（{r['used_pct']:.0f}%），周期过去 {r['time_pct']:.0f}%，近 24 小时 {r['last24h']:.0f}，"
+              f"照这个速度周期末约 {r['projected_pct']:.0f}%，剩余平均每天可用 {r['daily_allowance']}。{r['advice']}")
+    new = {"status": st, "since": prev.get("since") if prev.get("status") == st else iso(t),
+           "retry_after": r["cycle_end"] if st == "quota_exhausted" else None, "detail": detail[:600],
+           "used_pct": r["used_pct"], "as_of": r["as_of"]}
+    stale = (t - dt.datetime.fromisoformat(prev["as_of"].replace("Z", "+00:00"))).total_seconds() >= 3600 if prev.get("as_of") else True
+    if st != prev.get("status") or abs(r["used_pct"] - (prev.get("used_pct") or 0)) >= 1 or stale:
+        board_set("codebuddy-credits", new)
+    if st != prev.get("status"):
+        log(f"codebuddy-credits: {prev.get('status')} -> {st}（{r['used_pct']:.0f}%，预计 {r['projected_pct']:.0f}%）")
+        if st in ("overspeed", "quota_exhausted"):
+            notify("CodeBuddy 积分", f"{'超速' if st == 'overspeed' else '到闸停派'}：已用 {r['used_pct']:.0f}%，预计周期末 {r['projected_pct']:.0f}%")
+    cb = board.get("codebuddy") or {}
+    if st == "quota_exhausted" and cb.get("status") != "quota_exhausted":
+        board_set("codebuddy", {"status": "quota_exhausted", "since": iso(t), "retry_after": r["cycle_end"],
+                                "detail": f"{CB_GATE_MARK}：本周期积分已用 {r['used_pct']:.0f}%，{r['cycle_end']} 恢复"})
+        log("codebuddy: 积分到闸 -> quota_exhausted")
+    elif st != "quota_exhausted" and cb.get("status") == "quota_exhausted" and CB_GATE_MARK in (cb.get("detail") or ""):
+        board_set("codebuddy", {"status": "ok", "since": iso(t), "retry_after": None, "detail": "积分闸解除（新周期或已校准）"})
+        log("codebuddy: 积分闸解除 -> ok")
+    return r
+
+
+def grok_usage_check(board, t):
+    """Grok 周额度（11-10 负责人：「想个办法把 grok 的用量读起来……都用起来」）。
+    用量来自 ~/.local/bin/grok-usage（读 grok 命令行自己的账单接口）。写状态板 channel.grok-usage：
+    用到 100% 才把 channel.grok 写成 quota_exhausted。已用到 95% 且离重置超过 6 小时不加新活，但不算耗尽。"""
+    p = subprocess.run([f"{HOME}/.local/bin/grok-usage", "--json"], capture_output=True, text=True, timeout=180)
+    r = json.loads(p.stdout)
+    prev = board.get("grok-usage") or {}
+    st = {"exhausted": "quota_exhausted", "overspeed": "overspeed", "underuse": "underuse", "ok": "ok", "fast": "fast"}[r["level"]]
+    detail = (f"本周已用 {r['used_pct']:g}%，周期过去 {r['time_pct']:g}%，{r['period_end'][:16]}Z 重置（剩 {r['hours_left']:g} 小时），"
+              f"照这个速度到期约 {r['projected_pct']:g}%。{r['advice']}")
+    new = {"status": st, "since": prev.get("since") if prev.get("status") == st else iso(t),
+           "retry_after": r["period_end"] if st == "quota_exhausted" else None, "detail": detail[:600],
+           "used_pct": r["used_pct"], "as_of": r["as_of"]}
+    stale = (t - dt.datetime.fromisoformat(prev["as_of"].replace("Z", "+00:00"))).total_seconds() >= 3600 if prev.get("as_of") else True
+    if st != prev.get("status") or abs(r["used_pct"] - (prev.get("used_pct") or 0)) >= 1 or stale:
+        board_set("grok-usage", new)
+    if st != prev.get("status"):
+        log(f"grok-usage: {prev.get('status')} -> {st}（{r['used_pct']:g}%）")
+    g = board.get("grok") or {}
+    mark = "Grok 周额度到闸"
+    if st == "quota_exhausted" and g.get("status") != "quota_exhausted":
+        board_set("grok", {"status": "quota_exhausted", "since": iso(t), "retry_after": r["period_end"], "detail": f"{mark}：已用 {r['used_pct']:g}%"})
+    elif st != "quota_exhausted" and g.get("status") == "quota_exhausted" and mark in (g.get("detail") or ""):
+        board_set("grok", {"status": "ok", "since": iso(t), "retry_after": None, "detail": "Grok 额度闸解除（新一周）"})
+    return r
+
+
+MINIMAX_KEY_PATH = f"{HOME}/.config/butler/minimax_api_key"
+
+
+def minimax_read_live(t):
+    if not os.path.exists(MINIMAX_KEY_PATH):
+        return None
+    import urllib.request
+    key = open(MINIMAX_KEY_PATH).read().strip()
+    if not key:
+        return None
+    req = urllib.request.Request(
+        "https://api.minimaxi.com/v1/api/openplatform/coding_plan/remains",
+        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=10) as resp:
+        d = json.loads(resp.read().decode("utf-8"))
+    rows = d.get("model_remains") or []
+    # General weekly pool is the official M4 subscription pool; never use
+    # the first arbitrary model, or default a missing value to 100% remaining.
+    rem = next((r for r in rows if isinstance(r, dict) and r.get("model_name") == "general"), None)
+    if not rem or not valid_pct(rem.get("current_weekly_remaining_percent")):
+        return None
+    end_ms = rem.get("weekly_end_time")
+    if type(end_ms) not in (int,float) or not math.isfinite(end_ms) or end_ms / 1000 <= t.timestamp():
+        return None
+    end = dt.datetime.fromtimestamp(end_ms / 1000, tz=dt.timezone.utc)
+    used_pct = round(100.0 - rem["current_weekly_remaining_percent"], 4)
+    hours_left = round((end-t).total_seconds()/3600, 2)
+    total_units, used_units = rem.get("current_weekly_total_count"), rem.get("current_weekly_usage_count")
+    units = {"total": total_units, "used": used_units} if type(total_units) is int and type(used_units) is int and 0 <= used_units <= total_units and total_units > 0 else None
+    return {"used_pct": used_pct, "hours_left": hours_left, "period_end": iso(end),
+            "time_pct": _time_pct(hours_left, 24 * 7), "as_of": iso(t), "official_units": units}
+
+
+def minimax_usage_check(board, t):
+    r = minimax_read_live(t)
+    if not r:
+        return None
+    prev = board.get("minimax-usage") or {}
+    st = "quota_exhausted" if r["used_pct"] >= 100 else "ok"
+    detail = f"MiniMax Build 周池已用 {r['used_pct']:g}%，{(r['period_end'] or '')[:16]}Z 重置（剩 {r['hours_left']:g} 小时），M4 只算周额度"   # off-peak 0.5x applies only inside MiniMax Code, not to API-key use (platform.minimax.io/docs/m-plan/off-peak-offer)
+    new = {"status": st, "since": prev.get("since") if prev.get("status") == st else iso(t),
+           "retry_after": r["period_end"] if st == "quota_exhausted" else None, "detail": detail[:600],
+           "used_pct": r["used_pct"], "as_of": r["as_of"]}
+    stale = (t - dt.datetime.fromisoformat(prev["as_of"].replace("Z", "+00:00"))).total_seconds() >= 3600 if prev.get("as_of") else True
+    if st != prev.get("status") or abs(r["used_pct"] - (prev.get("used_pct") or 0)) >= 1 or stale:
+        board_set("minimax-usage", new)
+    m = board.get("minimax") or {}
+    mark = "MiniMax 周额度到闸"
+    # The live weekly read decides. A fast-scan lock (one seat's quota error, written as "快查：…") is lifted as soon as the
+    # pool shows room, and a real exhaustion is rewritten with the mark so it lifts at the reset like any other.
+    if st == "quota_exhausted" and (m.get("status") != "quota_exhausted" or mark not in (m.get("detail") or "")):
+        board_set("minimax", {"status": "quota_exhausted", "since": iso(t), "retry_after": r["period_end"], "detail": f"{mark}：已用 {r['used_pct']:g}%"})
+    elif st != "quota_exhausted" and m.get("status") == "quota_exhausted":
+        why = "新一周" if mark in (m.get("detail") or "") else f"实读周额度已用 {r['used_pct']:g}%，没有用满"
+        board_set("minimax", {"status": "ok", "since": iso(t), "retry_after": None, "detail": f"MiniMax 额度闸解除（{why}）"})
+    return r
+
+
+TZ8 = dt.timezone(dt.timedelta(hours=8))
+SNAP_PATH = f"{HOME}/.local/state/quota-desk/snapshot.json"
+CB_PACE_PATH = f"{STATE_DIR}/codebuddy_pace.json"
+AGY_GATE = 97.0
+CLAUDE_GUARD = 97.0  # 负责人 12-01：Claude 周池过这条线只留裁决
+# finish 先于 ease：离重置很近、只剩几个点时，这点要留给一张高价值真活，不因前期偏快整段扔掉。
+ALLOC_POLICY = "先过通道、额度及负责人停派硬门禁，再按任务适合度和额度紧迫度动态排序；只派真实合格工作，不花额外 credits。Claude 97% 保护线及 CodeBuddy 停派期优先。路线水位只读 boss-constitution。"
+
+
+def parse_clock(s, t):
+    """状态板和桌面组件上的重置时间。ISO 用绝对时间；「11-14 08:25」按北京时间。"""
+    if not s:
+        return None
+    s = str(s).strip()
+    if "T" in s:
+        try:
+            d = dt.datetime.fromisoformat(s.replace("Z", "+00:00"))
+        except ValueError:
+            return None
+        if d.tzinfo is None:
+            d = d.replace(tzinfo=dt.timezone.utc)
+        return d.astimezone(dt.timezone.utc).replace(microsecond=0)
+    m = re.match(r"(\d{1,2})-(\d{1,2}) (\d{1,2}):(\d{2})", s)
+    if not m:
+        return None
+    year = t.astimezone(TZ8).year
+    local = dt.datetime(int(year), int(m.group(1)), int(m.group(2)), int(m.group(3)), int(m.group(4)), tzinfo=TZ8)
+    if local < t - dt.timedelta(days=20):
+        local = local.replace(year=year + 1)
+    return local.astimezone(dt.timezone.utc).replace(microsecond=0)
+
+
+def _hours_left(reset_s, t):
+    ra = parse_clock(reset_s, t)
+    if ra is None:
+        return None, None
+    return (ra - t).total_seconds() / 3600, iso(ra)
+
+
+BLOCK_WHY = {"quota_exhausted": "额度用完，停到重置", "login_expired": "登录过期，停到重新登录",
+             "cli_missing": "命令行不见了，停到装回", "offline": "所在机器离线，停到恢复（不是额度用完）"}
+
+
+def _blocked(board, key):
+    """不可用就返回状态名（真值），可用返回 False。停派原因要照实写：离线不是额度用完（11-28 winbox 断线被写成额度用完）。"""
+    st = (board.get(key) or {}).get("status")
+    return st if st in BLOCK_WHY else False
+
+
+def _time_pct(hours_left, span_h):
+    if hours_left is None:
+        return None
+    return max(0.0, min(100.0, 100.0 * (span_h - hours_left) / span_h))
+
+
+# 11-26 负责人：「模型的适用程度和额度使用的紧急程度两个并行去同时考虑」。
+# 每类活各家的适合程度 0–3（0 不派这类活）。键和团队规则 §4 的链一致。改这张表就是改分工。
+FIT = {
+    "engineering":   {"Codex": 3, "Gemini": 3, "Claude-G": 3, "Claude": 2, "Grok": 2, "MiniMax": 2, "CodeBuddy": 1},
+    "frontend":      {"Claude": 3, "Claude-G": 3, "Codex": 2, "Gemini": 2, "MiniMax": 2, "Grok": 1},
+    "hard":          {"Codex": 3, "Claude": 3, "Claude-G": 3, "Gemini": 1},
+    "orchestrate":   {"Claude": 3, "Claude-G": 2, "Codex": 2, "Gemini": 2, "Grok": 1},
+    "reviewer":      {"Grok": 3, "Codex": 3, "Claude-G": 3, "Claude": 2, "Gemini": 2, "MiniMax": 2, "CodeBuddy": 2},
+    "cross_review":  {"Claude": 3, "Claude-G": 3, "Codex": 3, "Grok": 2, "Gemini": 2, "MiniMax": 2},
+    "security":      {"Codex": 3, "Claude": 3, "Claude-G": 3},
+    "light":         {"Gemini": 3, "MiniMax": 3, "CodeBuddy": 3, "Codex": 2, "Grok": 2, "Claude": 1, "Claude-G": 1},
+    "knowledge":     {"Claude": 3, "Claude-G": 3, "Gemini": 2, "Grok": 2, "Codex": 2, "MiniMax": 2},
+    "research_live": {"Grok": 3, "Claude": 1},
+}
+FIT_CRITICAL = {"hard", "security", "cross_review"}   # 这几类只派适合程度 3 的
+URGENCY_WEIGHT = 2.0 / 3.0   # 急迫度最多加 2 分（每小时还差 3 点封顶）：很急的 2 分家可以压过不急的 3 分家
+
+
+def pick_for(agents):
+    """每类活该找哪家：适合程度 + 急迫度一起打分，只在能派的家里选。"""
+    ok = {a["id"]: a for a in agents if a["assign_now"]}
+    picks = {}
+    for kind, fits in FIT.items():
+        scored = []
+        for rid, fit in fits.items():
+            a = ok.get(rid)
+            if not a or fit < (3 if kind in FIT_CRITICAL else 2):
+                continue
+            u = a.get("urgency")
+            bonus = URGENCY_WEIGHT * max(0.0, min(3.0, u if u is not None else 0.0))
+            scored.append((fit + bonus, fit, rid))
+        scored.sort(key=lambda x: (-x[0], -x[1], x[2]))
+        picks[kind] = [r for _, _, r in scored[:3]]
+    return picks
+
+
+PACE_TARGET = 95.0   # 周期结束前至少用到这里
+RESERVE_HOURS = 6.0  # 最后 5 个点只在结束前这几小时里跑完
+CB_PACE_SLACK = 5.0  # CodeBuddy 月池：已用% 超过时间进度% 这么多就停派（11-22）
+
+
+def decide_window(used, time_pct, gate, hours_left, exhausted, projected=None):
+    """周期结束前至少到 95%。最后 5% 只在结束前 6 小时里跑完。真用完才停。
+
+    gate 保留给旧调用，不再当作提前停的线。
+    """
+    del time_pct, gate, projected
+    if exhausted or (used is not None and used >= 100):
+        shown = f"{used:.0f}%" if used is not None else "未知"
+        why = BLOCK_WHY.get(exhausted) if isinstance(exhausted, str) and (used is None or used < 100) else None
+        return "stop", False, f"已用 {shown}，{why or '额度用完，停到重置'}"
+    if used is None or hours_left is None:
+        return "unknown", False, "没有读数，这轮不按它派"
+    if hours_left < -1:
+        return "unknown", False, "重置时间已过，读数过期，这轮不派"
+    if hours_left <= RESERVE_HOURS:
+        left = max(0.0, 100 - used)
+        return "finish", True, f"结束前 {hours_left:.0f} 小时，把剩下的 {left:.0f} 个点跑完"
+    # 负责人 11-27：「全都不应该有限制，都是用完为止，只记录」——不留最后 5%，没用完就照派
+    left = max(0.0, 100 - used)
+    return "fill", True, f"已用 {used:.0f}%，还剩 {left:.0f} 个点，用完为止，继续派真活"
+
+
+def decide_5h(used, hours_left, gate, weekly_action):
+    """5 小时窗口本身短于 6 小时，整个窗口都要用来用到完。周池真用完才不单独堆。"""
+    del gate
+    if weekly_action in ("stop", "unknown"):
+        return "ok", False, "周池用完或没有读数，5 小时窗口不单独堆"
+    if used is None or hours_left is None or hours_left < -0.2:
+        return "unknown", False, "5 小时窗口没有读数"
+    if used >= 100:
+        return "stop", False, f"这个 5 小时窗口已用 {used:.0f}%，停到窗口重置"
+    return "fill", True, f"5小时窗口已用 {used:.0f}%、剩 {hours_left:.1f} 小时，用到完"
+
+
+def merge_windows(weekly, five):
+    """weekly / five 都是 (action, assign_now, why)。一个人同时受周池和 5 小时窗口约束。"""
+    if five and five[0] == "stop":
+        return "stop", False, five[2]
+    if weekly[0] in ("stop", "unknown"):
+        return weekly
+    if weekly[0] == "ease":
+        if five and five[1]:
+            return "fill", True, five[2] + " 周池最后 5% 先留着，这个窗口不用会没。"
+        return weekly
+    if weekly[0] == "finish":
+        return "finish", True, weekly[2]
+    if weekly[0] == "fill":
+        why = weekly[2] if not (five and five[1]) else five[2] + " " + weekly[2]
+        return "fill", True, why
+    if five and five[1]:
+        return "fill", True, five[2]
+    return weekly
+
+
+def _row(id_, agents, action, assign, cycle, reset, used, why, fit, hours_left=None):
+    return {
+        "id": id_, "agents": agents, "action": action, "assign_now": bool(assign),
+        "cycle": cycle, "reset": reset, "hours_left": hours_left,
+        "used_pct": None if used is None else round(float(used), 1),
+        "fit": (fit or "")[:48], "why": (why or "")[:80],
+    }
+
+
+def _apply_level(action, assign, why, level, used=None, gate=None):
+    """组件上的超速、到闸字样不再改派活。停不停只看 decide_window，以及状态板是否真耗尽。"""
+    del used, gate
+    if level == "underuse" and action == "ok":
+        return "fill", True, why
+    return action, assign, why
+
+
+def build_plan(facts, t):
+    """纯函数：把已经整理好的读数变成监工要执行的分配。"""
+    agents = []
+
+    g = facts["grok"]
+    ga, gs, gw = decide_window(g.get("used"), g.get("time_pct"), g.get("gate") or 95, g.get("hours_left"), g.get("blocked"), g.get("projected"))
+    ga, gs, gw = _apply_level(ga, gs, gw, g.get("level"), g.get("used"), g.get("gate") or 95)
+    if g.get("blocked") and ga != "stop":
+        ga, gs = "stop", False
+    agents.append(_row("Grok", ["Scout-Grok", "Draft-Grok", "Draft-Grok-M"], ga, gs, "每周", g.get("reset"), g.get("used"), gw,
+                       "边界清楚、一次收尾、60 分钟内的核对、文档、前置整理", g.get("hours_left")))
+
+    c = facts["codex"]
+    ca, cs, cw = decide_window(c.get("used"), _time_pct(c.get("hours_left"), 24 * 7), c.get("gate") or 100, c.get("hours_left"), c.get("blocked"), c.get("projected"))
+    if c.get("blocked"):
+        ca, cs = "stop", False
+    agents.append(_row("Codex", ["Builder-Astra", "Builder-Astra-S", "Builder-Astra-M", "Builder-Terra", "Builder-Sol-W", "Builder-Sol-Z", "Compute-Astra-T", "Burst-Sol-N", "Expert-Astra", "QA-Astra", "QA-Sol-S", "QA-Sol-M", "Mika-Sol"],
+                       ca, cs, "每周", c.get("reset"), c.get("used"), cw, "实现和验收。用完为止，监工照常跑", c.get("hours_left")))
+
+    b = facts["codebuddy"]
+    ba, bs, bw = decide_window(b.get("used"), b.get("time_pct"), b.get("gate") or 95, b.get("hours_left"), b.get("blocked"), b.get("projected"))
+    ba, bs, bw = _apply_level(ba, bs, bw, b.get("level"), b.get("used"), b.get("gate") or 95)
+    # 11-22 负责人「悠着点用 workbuddy 额度」：一个月一池，团队用量不许跑在时间前面；超过时间进度 5 个点就停派，余量留给 Coach 产品后台
+    # 11-27 起不再按时间进度停派（负责人：全都不应该有限制，都是用完为止）
+    if b.get("blocked"):
+        ba, bs = "stop", False
+    if codebuddy_held(t):
+        ba, bs, bw = "stop", False, "负责人明确停派至 2026-12-09 16:00Z；在线和免费模型不覆盖该门禁"
+    agents.append(_row("CodeBuddy", ["Coder-DeepSeek", "Reviewer-Kimi", "Chore-Hunyuan"], ba, bs, "每月10日", b.get("reset"), b.get("used"), bw,
+                       "异厂复核（Reviewer-Kimi 已切 MiniMax-M4 x0.35）、有测试自证改动（Coder-DeepSeek）、0 积分轻活（Chore-Hunyuan 已切 hy4flash-free 至 12-31）", b.get("hours_left")))
+
+    k = facts["claude"]
+    ka, ks, kw = decide_window(k.get("used"), _time_pct(k.get("hours_left"), 24 * 7), k.get("gate") or 95, k.get("hours_left"), k.get("blocked"), k.get("projected"))
+    if ka == "ease":  # 负责人 11-17 13:4xZ：「到 95 也不停」——Claude 周池不留最后 5%，照派到 100%
+        ka, ks, kw = "fill", True, f"已用 {k['used']:.0f}%，负责人 11-17 定 Claude 用到 100% 才停，继续派真活"
+    # 负责人 12-01：Claude 周池「防半夜烧穿」。过 97% 不再给 Claude 加常规活，实现和 QA 改派 Codex、Antigravity；
+    # Architect-Opus 只接真正卡住要裁决的事（点名派，不走自动派活）。白天到 97% 由主会话叫他用重置卡，重置后自动恢复。
+    if k.get("used") is not None and k["used"] >= CLAUDE_GUARD and not k.get("blocked"):
+        ka, ks = "ease", False
+        kw = (f"已用 {k['used']:.0f}%，过 97% 保护线：常规实现和 QA 改派 Codex 和 Antigravity，"
+              "Claude 只留 Architect-Opus 做卡住的裁决（点名派）。重置后自动恢复")
+    if k.get("blocked"):
+        ka, ks = "stop", False
+        if k.get("used") is not None:
+            why = BLOCK_WHY.get(k["blocked"]) if isinstance(k["blocked"], str) and k["used"] < 100 else None
+            kw = f"官方 7 日额度已用 {k['used']:.0f}%，{why or '额度用完'}，停派 Architect-Opus、Builder-Opus、QA-Sonnet、Builder-Sonnet-W"
+    # Sage 不在自动派活名单里。模型是负责人定的，只有他点名才派。
+    agents.append(_row("Claude", ["Architect-Opus", "Builder-Opus", "QA-Sonnet", "Builder-Sonnet-W"],
+                       ka, ks, "7日", k.get("reset"), k.get("used"), kw, "判断、统筹、关键复核。Sage 不派", k.get("hours_left")))
+
+    def agy_pair(wid, names, weekly, five, fit):
+        if facts.get("snapshot_stale") and weekly.get("source") == "snapshot":
+            return _row(wid, names, "unknown", False, "每周+5小时", weekly.get("reset"), weekly.get("used"),
+                        "Antigravity 读数过期，这轮不派", fit, weekly.get("hours_left"))
+        w_time = _time_pct(weekly.get("hours_left"), 24 * 7)
+        wa = decide_window(weekly.get("used"), w_time, AGY_GATE, weekly.get("hours_left"), weekly.get("blocked"))
+        fa = decide_5h(five.get("used") if five else None, five.get("hours_left") if five else None, AGY_GATE, wa[0]) if five else None
+        action, assign, why = merge_windows(wa, fa)
+        if five and five.get("used") is not None and five["used"] >= 100 and (weekly.get("used") is None or weekly["used"] < 100):
+            action, assign = "stop", False
+            why = f"这个 5 小时窗口已用 {five['used']:.0f}%，停到窗口重置"
+        cycle = "每周+5小时" if five else "每周"
+        return _row(wid, names, action, assign, cycle, weekly.get("reset"), weekly.get("used"), why, fit, weekly.get("hours_left"))
+
+    gw_ = facts["gemini_w"]
+    agents.append(agy_pair("Gemini", ["Builder-Neon", "Builder-Neon-W", "QA-Neon-S", "QA-Neon-W", "Runner-Hydrogen", "Editor-Carbon"], gw_, facts.get("gemini_5h"),
+                           "工程实现、规划和复核、截图看图、长材料摘要"))
+    mm = facts.get("minimax")
+    if mm is not None:
+        ma, ms, mw = decide_window(mm.get("used"), mm.get("time_pct"), mm.get("gate") or 95, mm.get("hours_left"), mm.get("blocked"))
+        if mm.get("blocked"):
+            ma, ms = "stop", False
+        agents.append(_row("MiniMax", ["Builder-M4-S", "QA-M4-S", "Builder-M4-M", "Builder-M4-W"], ma, ms, "每周", mm.get("reset"), mm.get("used"), mw,
+                           "常规开发、单测、文档、异厂一审及多模态截图初审（不派复杂攻坚）", mm.get("hours_left")))
+    cgw = facts.get("claude_g_w")
+    if cgw is not None:
+        agents.append(agy_pair("Claude-G", list(CLAUDEG_SEATS), cgw, facts.get("claude_g_5h"),
+                               "工程实现、前端与疑难攻坚、非 Claude 系异厂验收（AGY 内置 Claude/GPT 独立池）"))
+
+    # 11-26 负责人：「这是一个动态调配的过程，一定要有一个完善的机制」。不写死哪家优先，每轮按急迫度排：
+    # 每小时还差几点 = 离目标还剩的点数 ÷ 离重置的小时数 − 最近 12 小时实际每小时用掉的点数。差得越多越先派。
+    rates = facts.get("rates") or {}
+    for a in agents:
+        a["need_h"] = a["rate_h"] = a["urgency"] = a["rank"] = None
+        h, u = a.get("hours_left"), a.get("used_pct")
+        if not a["assign_now"] or h is None or u is None:
+            continue
+        target = 100.0 if (a["action"] == "finish" or u >= PACE_TARGET) else PACE_TARGET
+        need = max(0.0, target - u) / max(h, 0.5)
+        r = rates.get(a["id"])
+        a["need_h"] = round(need, 2)
+        a["rate_h"] = None if r is None else round(r, 2)
+        a["urgency"] = round(need - (r or 0.0), 2)
+    order = sorted([a for a in agents if a["assign_now"]],
+                   key=lambda a: (a["urgency"] is None, -(a["urgency"] or 0), a.get("hours_left") or 1e9))
+    for i, a in enumerate(order, 1):
+        a["rank"] = i
+    rank = {"fill": 0, "finish": 1, "stop": 2, "ease": 3, "unknown": 4, "ok": 5}
+    agents.sort(key=lambda a: (a["rank"] is None, a["rank"] or 0, rank.get(a["action"], 9), a["id"]))
+    assign = [a["id"] for a in order]
+    sig = t.strftime("%Y-%m-%dT%H") + "|" + ",".join(assign)
+    bits = []
+    for a in order:
+        if a["urgency"] is None:
+            bits.append(a["id"])
+        else:
+            bits.append(f"{a['id']} {a['urgency']:+.1f}（{a['hours_left']:.0f}h 后重置）")
+    detail = ("派活先后（每小时还差几点）：" + " ＞ ".join(bits)) if bits else "本轮没有要补的池"
+    picks = pick_for(agents)
+    held = [a["id"] for a in agents if a["action"] in ("stop", "ease")]
+    if held:
+        detail += "。不加新活：" + "、".join(held)
+    return {
+        "status": "ok", "since": iso(t), "retry_after": None, "as_of": iso(t), "detail": detail[:500],
+        "schema": 1, "sig": sig, "policy": ALLOC_POLICY,
+        "sources": facts.get("sources") or {}, "agents": agents, "order": assign, "picks": picks,
+        "used_stamp": round(sum(a.get("used_pct") or 0 for a in agents), 1),
+    }
+
+
+def _window_from_item(item, t, blocked):
+    hours, reset = _hours_left((item or {}).get("reset"), t)
+    return {"used": (item or {}).get("used_pct"), "hours_left": hours, "blocked": blocked,
+            "reset": reset or (item or {}).get("reset"), "source": "snapshot"}
+
+
+def load_snapshot(t):
+    if not os.path.exists(SNAP_PATH):
+        return None, True
+    raw = json.load(open(SNAP_PATH))
+    stamp = parse_clock(raw.get("as_of"), t)
+    stale = stamp is None or (t - stamp).total_seconds() > 3 * 3600
+    return raw, stale
+
+
+def _snap_channel(snapshot, cid):
+    for ch in (snapshot or {}).get("channels") or []:
+        if ch.get("id") == cid:
+            return ch
+    return {}
+
+
+def _agy_item(snapshot, name, window):
+    agy = _snap_channel(snapshot, "agy")
+    for item in agy.get("items") or []:
+        if item.get("name") == name and item.get("window") == window:
+            return item
+    return {}
+
+
+def collect_facts(board, t, grok_r=None, cb_r=None, snapshot=None, snapshot_stale=None, mm_r=None):
+    live_call = snapshot is None
+    if snapshot is None:
+        snapshot, snapshot_stale = load_snapshot(t)
+    elif snapshot_stale is None:
+        snapshot_stale = False
+    sources = {"snapshot": (snapshot or {}).get("as_of"), "snapshot_stale": bool(snapshot_stale)}
+
+    gsnap = _snap_channel(snapshot, "grok")
+    gh, gr = _hours_left(gsnap.get("reset"), t)
+    grok = {"used": gsnap.get("used_pct"), "hours_left": gh, "time_pct": _time_pct(gh, 24 * 7),
+            "gate": gsnap.get("gate_pct") or 95, "projected": None, "level": gsnap.get("level"),
+            "reset": gr, "blocked": _blocked(board, "grok"), "source": "snapshot"}
+    if grok_r:
+        gh, gr = _hours_left(grok_r.get("period_end"), t)
+        grok = {"used": grok_r.get("used_pct"), "hours_left": grok_r.get("hours_left", gh),
+                "time_pct": grok_r.get("time_pct"), "gate": 95, "projected": grok_r.get("projected_pct"),
+                "level": grok_r.get("level"), "reset": gr or grok_r.get("period_end"),
+                "blocked": _blocked(board, "grok"), "source": "grok-usage", "observed_at": grok_r.get("as_of") or iso(t)}
+        sources["grok"] = "grok-usage"
+
+    cb = {"used": None, "time_pct": None, "hours_left": None, "gate": 95, "projected": None,
+          "level": None, "reset": None, "blocked": _blocked(board, "codebuddy"), "source": "none"}
+    if cb_r:
+        bh, br = _hours_left(cb_r.get("cycle_end"), t)
+        cb.update({"used": cb_r.get("used_pct"), "time_pct": cb_r.get("time_pct"), "hours_left": bh,
+                   "projected": cb_r.get("projected_pct"), "level": cb_r.get("level"), "reset": br,
+                   "source": "codebuddy-credits"})
+        sources["codebuddy"] = "codebuddy-credits"
+    elif os.path.exists(CB_PACE_PATH) and (t.timestamp() - os.path.getmtime(CB_PACE_PATH)) < 3 * 3600:
+        pace = json.load(open(CB_PACE_PATH))
+        bh, br = _hours_left(pace.get("cycle_end"), t)
+        cb.update({"used": pace.get("used_pct"), "time_pct": pace.get("time_pct"), "hours_left": bh,
+                   "projected": pace.get("projected_pct"), "level": pace.get("level"), "reset": br,
+                   "source": "codebuddy_pace"})
+        sources["codebuddy"] = "codebuddy_pace"
+    else:
+        bsnap = _snap_channel(snapshot, "codebuddy")
+        bh, br = _hours_left(bsnap.get("reset"), t)
+        # 每月 10 日到下月 10 日。组件只给了重置时刻，起点按重置减去一个日历月估算时间进度。
+        end = parse_clock(bsnap.get("reset"), t)
+        time_pct = None
+        if end is not None:
+            start = end.astimezone(TZ8)
+            month = start.month - 1 or 12
+            year = start.year if start.month > 1 else start.year - 1
+            start = start.replace(year=year, month=month)
+            span = (end - start.astimezone(dt.timezone.utc)).total_seconds()
+            if span > 0:
+                time_pct = max(0.0, min(100.0, 100.0 * (1 - max((end - t).total_seconds(), 0) / span)))
+        cb.update({"used": bsnap.get("used_pct"), "time_pct": time_pct, "hours_left": bh,
+                   "gate": bsnap.get("gate_pct") or 95, "level": bsnap.get("level"), "reset": br,
+                   "source": "snapshot"})
+        sources["codebuddy"] = "snapshot"
+
+    csnap = _snap_channel(snapshot, "codex")
+    ch, cr = _hours_left(csnap.get("reset"), t)
+    detail = csnap.get("detail") or ""
+    credits = ("credits" in detail.lower() or "付费" in detail) and "没有" not in detail
+    codex = {"used": csnap.get("used_pct"), "hours_left": ch, "gate": 95,
+             "reset": cr, "blocked": _blocked(board, "codex"), "source": "snapshot"}
+
+    ksnap = _snap_channel(snapshot, "claude-7d")
+    kh, kr = _hours_left(ksnap.get("reset"), t)
+    claude = {"used": ksnap.get("used_pct"), "hours_left": kh, "gate": 97, "reset": kr,
+              "blocked": _blocked(board, "claude"), "source": "snapshot"}
+
+    def item(name, window, key):
+        got = _window_from_item(_agy_item(snapshot, name, window), t, _blocked(board, key))
+        if snapshot_stale:
+            got["source"] = "snapshot"
+        return got
+
+    if snapshot_stale:
+        if grok.get("source") == "snapshot":
+            grok["used"] = grok["hours_left"] = None
+        if cb.get("source") == "snapshot":
+            cb["used"] = cb["hours_left"] = None
+        codex["used"] = codex["hours_left"] = None
+        # 桌面快照过期不等于额度用完。会话里 6 小时内的周额度是实读，按它派。
+        fresh = codex_weekly(with_observed=True)
+        if fresh:
+            used, ra_iso, ra, _credits, observed = fresh
+            codex["observed_at"] = iso(observed)
+            codex["used"] = used
+            codex["source"] = "session"
+            if ra:
+                codex["hours_left"] = max((ra - t.timestamp()) / 3600, 0)
+                codex["reset"] = ra_iso
+        claude["used"] = claude["hours_left"] = None
+    facts = {
+        "snapshot_stale": bool(snapshot_stale), "sources": sources,
+        "grok": grok, "codex": codex, "codebuddy": cb, "claude": claude,
+        "codex_5h": _window_from_item(_snap_channel(snapshot,"codex-5h"), t, _blocked(board,"codex")),
+        "claude_5h": _window_from_item(_snap_channel(snapshot,"claude-5h"), t, _blocked(board,"claude")),
+        "minimax_other_5h": _window_from_item(next((i for i in _snap_channel(snapshot,"minimax").get("items") or [] if i.get("window")=="5h" and i.get("name")=="MiniMax 其他型号"), {}),t,_blocked(board,"minimax")),
+        "gemini_w": item("Gemini", "weekly", "antigravity"),
+        "gemini_5h": item("Gemini", "5h", "antigravity"),
+        "claude_g_w": item("Claude / GPT", "weekly", "antigravity-claude"),
+        "claude_g_5h": item("Claude / GPT", "5h", "antigravity-claude"),
+        "argon_w": item("Gemini", "weekly", "antigravity"),  # 11-18 起 Orchestrator-Carbon 走 Gemini 池
+    }
+    if mm_r is None and live_call and not os.environ.get("ACW_FIXTURE") and os.path.exists(MINIMAX_KEY_PATH):
+        try:
+            mm_r = minimax_read_live(t)
+        except Exception as e:
+            log(f"minimax_read_live：{e}")
+    if mm_r:
+        facts["minimax"] = {"used": mm_r.get("used_pct"), "hours_left": mm_r.get("hours_left"), "time_pct": mm_r.get("time_pct"),
+                            "gate": 95, "reset": mm_r.get("period_end"), "blocked": _blocked(board, "minimax"), "source": "minimax-api", "observed_at": mm_r.get("as_of"), "official_units": mm_r.get("official_units")}
+        sources["minimax"] = "minimax-api"
+    return facts
+
+
+def sync_claude_gate(board, t, claude):
+    """官方 7 日真用完才写成 quota_exhausted。95% 不是停派线。不改 login_expired，也不覆盖别人写下的耗尽。"""
+    used = claude.get("used")
+    if used is None or claude.get("source") != "snapshot":
+        return
+    prev = board.get("claude") or {}
+    mark = "官方7日额度到闸"
+    if prev.get("status") == "login_expired":
+        return
+    if used >= 100:
+        if prev.get("status") == "quota_exhausted" and mark not in (prev.get("detail") or ""):
+            return
+        new = {"status": "quota_exhausted", "since": prev.get("since") if prev.get("status") == "quota_exhausted" else iso(t),
+               "retry_after": claude.get("reset"), "detail": f"{mark}：已用 {used:.0f}%"}
+        if prev.get("status") != new["status"] or prev.get("detail") != new["detail"]:
+            board_set("claude", new)
+            log(f"claude: {prev.get('status')} -> quota_exhausted（官方 7 日 {used:.0f}%）")
+    elif prev.get("status") == "quota_exhausted" and mark in (prev.get("detail") or ""):
+        board_set("claude", {"status": "ok", "since": iso(t), "retry_after": None, "detail": "官方7日额度闸解除"})
+        log("claude: 官方7日额度闸解除 -> ok")
+
+
+def _allocation_payload(plan, tight=False):
+    """状态板整份 metadata 有 8KB 上限。分配计划只留监工真要读的字段。"""
+    agents = []
+    for a in plan.get("agents") or []:
+        row = {
+            "id": a["id"], "agents": a.get("agents") or [], "action": a["action"],
+            "assign_now": bool(a["assign_now"]), "used_pct": a.get("used_pct"),
+            "why": (a.get("why") or "")[:48 if tight else 80],
+        }
+        if a.get("rank") is not None:
+            row["rank"] = a["rank"]
+            row["urgency"] = a.get("urgency")
+            if not tight:
+                row["need_h"], row["rate_h"] = a.get("need_h"), a.get("rate_h")
+                if a.get("hours_left") is not None:
+                    row["hours_left"] = round(a["hours_left"], 1)
+        if not tight:
+            if a.get("reset"):
+                row["reset"] = a["reset"]
+            if a.get("fit"):
+                row["fit"] = a["fit"][:48]
+            if a.get("cycle"):
+                row["cycle"] = a["cycle"]
+        agents.append(row)
+    policy = plan.get("policy") or ""
+    if tight:
+        policy = "硬门禁优先；按任务适合度/额度紧迫度派真活，不超额付费。"
+    return {
+        "status": plan.get("status") or "ok", "since": plan.get("since"), "retry_after": None,
+        "as_of": plan.get("as_of"), "detail": (plan.get("detail") or "")[:180],
+        "schema": 1, "sig": plan.get("sig"),
+        "policy": policy, "agents": agents, "order": plan.get("order") or [],
+        "picks": {k: ">".join(v) for k, v in (plan.get("picks") or {}).items()}, "used_stamp": plan.get("used_stamp"),
+    }
+
+
+QUOTA_READINGS = f"{STATE_DIR}/quota_readings.json"
+OBSERVED_POOLS = {"Grok·周": "grok", "Codex·周": "codex", "Claude·周": "claude",
+                  "Gemini·周": "gemini_w", "Gemini·5h": "gemini_5h",
+                  "Antigravity Claude/GPT·周": "claude_g_w", "Antigravity Claude/GPT·5h": "claude_g_5h",
+                  "MiniMax·周": "minimax", "MiniMax 其他型号·5h": "minimax_other_5h",
+                  "Codex·5h": "codex_5h", "Claude·5h": "claude_5h"}
+
+
+def valid_pct(value):
+    return type(value) in (int,float) and math.isfinite(value) and 0 <= value <= 100
+
+
+def record_quota_readings(facts, t, path=None):
+    """Single writer, atomic replacement; only real observation times and
+    explicit pool/reset identity. Retain 90 days (capped at 14k per pool)."""
+    path = path or QUOTA_READINGS
+    try:
+        with open(path, encoding="utf-8") as fp:
+            hist = json.load(fp)
+        if not isinstance(hist, dict):
+            return False
+    except FileNotFoundError:
+        hist = {}
+    except (OSError, ValueError):
+        return False  # don't overwrite a corrupt persistent record with an empty one
+    changed = False
+    for pool, key in OBSERVED_POOLS.items():
+        f = facts.get(key) or {}
+        source = f.get("source")
+        when = f.get("observed_at")
+        if source == "snapshot":
+            if facts.get("snapshot_stale"):
+                continue
+            when = (facts.get("sources") or {}).get("snapshot")
+        observed = parse_clock(when, t)
+        reset = parse_clock(f.get("reset"), t)
+        used = f.get("used")
+        if not source or not valid_pct(used) or not observed or not reset or reset <= t or not 0 <= (t-observed).total_seconds() <= 6*3600:
+            continue
+        row = {"at": iso(observed), "reset": iso(reset), "used_pct": used, "source": source}
+        if f.get("official_units") is not None:
+            row["official_units"] = f["official_units"]
+        pts = hist.get(pool) or []
+        if pts and row["at"] <= pts[-1]["at"]:
+            continue  # never re-timestamp a stale snapshot, replay, or out-of-order read
+        if path == QUOTA_READINGS and pts and pts[-1]["reset"] != row["reset"] and pts[-1]["reset"] <= row["at"]:
+            old_at = parse_clock(pts[-1]["at"],t)
+            if old_at:
+                _record_reset(pool,old_at.timestamp(),pts[-1]["used_pct"],used,f,t)
+        cutoff = iso(t-dt.timedelta(days=90))
+        hist[pool] = ([p for p in pts if p["at"] >= cutoff] + [row])[-14000:]
+        changed = True
+    if changed:
+        tmp = path + ".tmp"
+        with open(tmp, "w", encoding="utf-8") as fp:
+            json.dump(hist, fp, ensure_ascii=False, separators=(",",":"))
+        os.replace(tmp,path)
+    return changed
+
+
+RATE_PATH = f"{STATE_DIR}/channel_rates.json"
+RESET_LOG_PATH = f"{STATE_DIR}/reset_history.jsonl"
+RATE_KEYS = {"Grok": "grok", "Codex": "codex", "CodeBuddy": "codebuddy", "Claude": "claude",
+             "Gemini": "gemini_w", "Claude-G": "claude_g_w", "MiniMax": "minimax"}
+RATE_WINDOW_H = 12.0   # 看最近 12 小时
+RATE_MIN_SPAN_H = 2.0  # 少于 2 小时的历史不算速度，当作 0
+
+
+def _record_reset(rid, prev_ts, prev_u, new_u, fact, t):
+    prev_iso = iso(dt.datetime.fromtimestamp(prev_ts, dt.timezone.utc))
+    new_reset = (fact or {}).get("reset")
+    hours_left = (fact or {}).get("hours_left")
+    rec = {
+        "detected_at": iso(t),
+        "pool": rid,
+        "prev_at": prev_iso,
+        "prev_used_pct": round(float(prev_u), 1),
+        "new_used_pct": round(float(new_u), 1),
+        "new_reset": new_reset,
+        "new_hours_left": round(float(hours_left), 1) if hours_left is not None else None,
+    }
+    try:
+        os.makedirs(STATE_DIR, exist_ok=True)
+        with open(RESET_LOG_PATH, "a", encoding="utf-8") as f:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+    except Exception:
+        pass
+    log(f"reset: {rid} 重置前已用 {prev_u:.1f}%（{prev_iso}）-> 重置后 {float(new_u):.1f}%，新周期重置 {new_reset or '未知'}")
+
+
+def update_rates(facts, t, path=RATE_PATH, write=True):
+    """每家最近 12 小时实际每小时用掉几点。已用% 掉下来说明重置了，先永久留档再从头记。"""
+    try:
+        hist = json.load(open(path))
+    except Exception:
+        hist = {}
+    ts = t.timestamp()
+    out = {}
+    for rid, key in RATE_KEYS.items():
+        fact = facts.get(key) or {}
+        u = fact.get("used")
+        pts = [p for p in hist.get(rid, []) if ts - p[0] <= RATE_WINDOW_H * 3600 + 600]
+        if u is not None:
+            if pts and u < pts[-1][1] - 2:
+                if write:
+                    _record_reset(rid, pts[-1][0], pts[-1][1], u, fact, t)
+                pts = []
+            if not pts or ts - pts[-1][0] >= 300:
+                pts.append([ts, float(u)])
+        hist[rid] = pts[-200:]
+        if len(pts) >= 2 and (pts[-1][0] - pts[0][0]) / 3600 >= RATE_MIN_SPAN_H:
+            out[rid] = max(0.0, (pts[-1][1] - pts[0][1]) / ((pts[-1][0] - pts[0][0]) / 3600))
+    if write:
+        tmp = path + ".tmp"
+        json.dump(hist, open(tmp, "w"))
+        os.replace(tmp, path)
+    return out
+
+
+def observed_rates(t, path=None):
+    """Measured percentage points per hour, in a single pool, cycle and source.
+    No rate without an actual 2h span; a correction starts a fresh segment."""
+    try:
+        with open(path or QUOTA_READINGS, encoding="utf-8") as fp:
+            hist = json.load(fp)
+    except (OSError, ValueError):
+        return {}
+    out = {}
+    for fam, pool in (("Grok","Grok·周"),("Codex","Codex·周"),("Claude","Claude·周"),
+                      ("Gemini","Gemini·周"),("MiniMax","MiniMax·周")):
+        pts = hist.get(pool) or []
+        if len(pts)<2:
+            continue
+        last = pts[-1]
+        end = parse_clock(last.get("at"),t)
+        reset = parse_clock(last.get("reset"),t)
+        if not end or not reset or reset<=t or not 0 <= (t-end).total_seconds() <= 3*3600 or not valid_pct(last.get("used_pct")):
+            continue
+        start, u = end, last["used_pct"]
+        for r in reversed(pts[:-1]):
+            at = parse_clock(r.get("at"),t)
+            if not at or not 0 < (end-at).total_seconds() <= RATE_WINDOW_H*3600 or r.get("reset") != last.get("reset") or r.get("source") != last.get("source") or not valid_pct(r.get("used_pct")) or r["used_pct"] > u:
+                break
+            last_units,old_units=last.get("official_units"),r.get("official_units")
+            if last_units and old_units and last_units.get("total")!=old_units.get("total"):
+                break
+            start,u = at,r["used_pct"]
+        hours=(end-start).total_seconds()/3600
+        if hours>=RATE_MIN_SPAN_H:
+            out[fam]=(last["used_pct"]-u)/hours
+    return out
+
+
+def publish_allocation(board, t, grok_r=None, cb_r=None, write=True, mm_r=None):
+    facts = collect_facts(board, t, grok_r, cb_r, mm_r=mm_r)
+    if write:
+        try:
+            record_quota_readings(facts, t)
+        except (OSError, ValueError, TypeError, KeyError):
+            log("官方额度历史写入失败；派单仍用官方当前读数")
+    facts["rates"] = observed_rates(t)
+    if not codebuddy_held(t):  # legacy monthly-credit pacing, only when that channel is permitted
+        cb_rate = update_rates({"codebuddy": facts.get("codebuddy")}, t, write=write).get("CodeBuddy")
+        if cb_rate is not None:
+            facts["rates"]["CodeBuddy"] = cb_rate
+    plan = build_plan(facts, t)
+    if not write:
+        return plan
+    if not facts.get("snapshot_stale"):
+        sync_claude_gate(board, t, facts["claude"])
+    prev = board.get("allocation") or {}
+    age = 1e9
+    if prev.get("as_of"):
+        try:
+            age = (t - dt.datetime.fromisoformat(prev["as_of"].replace("Z", "+00:00"))).total_seconds()
+        except ValueError:
+            age = 1e9
+    same = prev.get("sig") == plan["sig"] and abs((prev.get("used_stamp") or 0) - plan["used_stamp"]) < 1
+    if same and age < 1200:
+        return plan
+    if prev.get("sig") == plan["sig"] and prev.get("since"):
+        plan["since"] = prev["since"]
+    written = _allocation_payload(plan)
+    p = board_set("allocation", written)
+    if p.returncode != 0:
+        shorter = _allocation_payload(plan, tight=True)
+        p = board_set("allocation", shorter)
+        written = shorter
+    if p.returncode != 0:
+        log("allocation 没写上：" + plan["detail"])
+        return plan
+    log("allocation: " + plan["detail"])
+    return written
+
+
+def run_allocation(t, grok_r, cb_r, mm_r=None):
+    if os.environ.get("ACW_FIXTURE"):
+        return
+    try:
+        publish_allocation(board_get(), t, grok_r, cb_r, mm_r=mm_r)
+    except Exception as e:
+        log(f"allocation 出错：{e}")
+
+
+def allocation_only():
+    t = now()
+    dry = bool(os.environ.get("ACW_ALLOC_DRY"))
+    board = {} if dry and os.environ.get("ACW_ALLOC_NOBOARD") else board_get()
+    grok_r = None
+    if not os.environ.get("ACW_ALLOC_NOGROK"):
+        try:
+            p = subprocess.run([f"{HOME}/.local/bin/grok-usage", "--json"], capture_output=True, text=True, timeout=60)
+            grok_r = json.loads(p.stdout)
+        except Exception as e:
+            log(f"allocation grok-usage：{e}")
+    plan = publish_allocation(board, t, grok_r, None, write=not dry)
+    print(json.dumps(plan, ensure_ascii=False, indent=1))
+    return 0
+
+
+def allocation_selftest():
+    t = dt.datetime(2026, 11, 13, 8, 0, tzinfo=dt.timezone.utc)
+    facts = {
+        "snapshot_stale": False, "sources": {"snapshot": "test"},
+        "grok": {"used": 6.0, "time_pct": 4.8, "hours_left": 160.2, "gate": 95, "projected": 129.7,
+                 "level": "overspeed", "reset": "2026-11-20T00:09:00Z", "blocked": False},
+        "codex": {"used": 66.0, "hours_left": 136, "gate": 100, "reset": "2026-11-19T00:17:00Z", "blocked": False},
+        "codebuddy": {"used": 11.0, "time_pct": 12.2, "hours_left": 630, "gate": 95, "projected": 89.7,
+                      "level": "ok", "reset": "2026-12-09T16:00:00Z", "blocked": False},
+        "claude": {"used": 98.0, "hours_left": 11, "gate": 95, "reset": "2026-11-13T19:00:00Z", "blocked": False},
+        "gemini_w": {"used": 3.8, "hours_left": 16.4, "blocked": False, "reset": "2026-11-14T00:25:00Z", "source": "test"},
+        "gemini_5h": {"used": 0.1, "hours_left": 2.5, "blocked": False, "reset": "2026-11-13T10:30:00Z", "source": "test"},
+        "claude_g_w": {"used": 4.0, "hours_left": 139.5, "blocked": False, "reset": "2026-11-19T03:27:00Z", "source": "test"},
+        "claude_g_5h": {"used": 0.0, "hours_left": 4.9, "blocked": False, "reset": "2026-11-13T12:55:00Z", "source": "test"},
+        "argon_w": {"used": 92.7, "hours_left": 18.9, "blocked": False, "reset": "2026-11-14T02:52:00Z", "source": "test"},
+    }
+    plan = build_plan(facts, t)
+    by = {a["id"]: a for a in plan["agents"]}
+    expect = {
+        "Grok": ("fill", True), "Codex": ("fill", True), "CodeBuddy": ("fill", True),
+        "Claude": ("ease", False), "Gemini": ("fill", True), "Claude-G": ("fill", True),
+    }
+    bad = []
+    for key, (act, asn) in expect.items():
+        got = by[key]
+        if got["action"] != act or bool(got["assign_now"]) != asn:
+            bad.append(f"{key}: got {got['action']} assign={got['assign_now']} why={got['why']}")
+    # 负责人 12-01：Claude 98% 过保护线不加常规活；96% 还在线下，照派。
+    if "不加新活" not in plan["detail"] or "Claude" not in plan["detail"].split("不加新活")[-1]:
+        bad.append(f"Claude 98% should be listed as held: {plan['detail']}")
+    f96 = json.loads(json.dumps(facts))
+    f96["claude"]["used"] = 96.0
+    c96 = {a["id"]: a for a in build_plan(f96, t)["agents"]}["Claude"]
+    if c96["action"] != "fill" or not c96["assign_now"]:
+        bad.append(f"Claude 96% should still assign: {c96['action']} {c96['why']}")
+    # 还没到 95%，离结束超过 6 小时：继续派。
+    under = decide_window(50, _time_pct(80, 168), 95, 80, False)
+    if under[0] != "fill" or not under[1]:
+        bad.append(f"under 95% should assign: {under}")
+    # 11-27 起不留最后 5%：已经到 96%、离结束还有 20 小时，照派。
+    held = decide_window(96, _time_pct(20, 168), 95, 20, False)
+    if held[0] != "fill" or not held[1]:
+        bad.append(f"no reserve: 96% should still assign: {held}")
+    # 结束前 6 小时：把剩下的跑完，包括还没到 95% 的。
+    last = decide_window(96, _time_pct(4, 168), 95, 4, False)
+    if last[0] != "finish" or not last[1]:
+        bad.append(f"last 6h should finish: {last}")
+    catchup = decide_window(40, _time_pct(3, 168), 95, 3, False)
+    if catchup[0] != "finish" or not catchup[1]:
+        bad.append(f"last 6h under 95% should still finish: {catchup}")
+    off = decide_window(33, _time_pct(100, 168), 95, 100, "offline")
+    if off[0] != "stop" or off[1] or "离线" not in off[2] or "额度用完" in off[2].replace("不是额度用完", ""):
+        bad.append(f"offline should stop and say offline: {off}")
+    full = decide_window(100, _time_pct(4, 168), 95, 4, False)
+    if full[0] != "stop" or full[1]:
+        bad.append(f"used up should stop: {full}")
+    # 5 小时窗口短于 6 小时，一打开就要用，别留到作废。
+    early_5h = decide_5h(0, 4.8, 95, "fill")
+    if not early_5h[1]:
+        bad.append(f"early 5h should assign: {early_5h}")
+    late_5h = decide_5h(1, 2, 95, "fill")
+    if not late_5h[1]:
+        bad.append(f"late 5h: {late_5h}")
+    late_5h_eased = decide_5h(1, 2, 95, "ease")
+    if not late_5h_eased[1]:
+        bad.append(f"weekly reserve should still use the 5h window: {late_5h_eased}")
+    eased_merge = merge_windows(("ease", False, "week at 95%"), late_5h_eased)
+    if eased_merge[0] != "fill" or not eased_merge[1]:
+        bad.append(f"merge should keep the 5h card: {eased_merge}")
+    blocked_5h = merge_windows(("fill", True, "week"), ("stop", False, "5h full"))
+    if blocked_5h[1] or blocked_5h[0] != "stop":
+        bad.append(f"5h stop should block weekly fill: {blocked_5h}")
+    # 有付费 credits 也不在 90% 提前停。不到 95%、离结束超过 6 小时，继续派。不越过 100。
+    paid = decide_window(92, _time_pct(40, 168), 95, 40, False)
+    if paid[0] != "fill" or not paid[1]:
+        bad.append(f"codex under 95% should assign: {paid}")
+    # 组件把已用 95% 标成 exhausted / gate 时，也不能提前停。
+    hold_facts = json.loads(json.dumps(facts))
+    hold_facts["grok"].update(used=96.0, hours_left=20, level="exhausted", blocked=False)
+    hold_g = next(a for a in build_plan(hold_facts, t)["agents"] if a["id"] == "Grok")
+    if hold_g["action"] != "fill" or not hold_g["assign_now"]:
+        bad.append(f"96% with 20h left must still assign: {hold_g['action']} {hold_g['why']}")
+    fin_facts = json.loads(json.dumps(facts))
+    fin_facts["grok"].update(used=96.0, hours_left=4, level="exhausted", blocked=False)
+    fin_g = next(a for a in build_plan(fin_facts, t)["agents"] if a["id"] == "Grok")
+    if fin_g["action"] != "finish" or not fin_g["assign_now"]:
+        bad.append(f"last 6h must finish even if labeled exhausted: {fin_g['action']} {fin_g['why']}")
+    full_facts = json.loads(json.dumps(facts))
+    full_facts["grok"].update(used=100.0, hours_left=4, level="exhausted", blocked=False)
+    full_g = next(a for a in build_plan(full_facts, t)["agents"] if a["id"] == "Grok")
+    if full_g["action"] != "stop" or full_g["assign_now"]:
+        bad.append(f"100% must stop: {full_g['action']} {full_g['why']}")
+    cb_facts = json.loads(json.dumps(facts))
+    cb_facts["codebuddy"].update(used=96.0, hours_left=40, level="gate", blocked=False)
+    cb_row = next(a for a in build_plan(cb_facts, t)["agents"] if a["id"] == "CodeBuddy")
+    if cb_row["action"] != "fill" or not cb_row["assign_now"]:
+        bad.append(f"codebuddy 96% must still assign (no reserve since 11-27): {cb_row['action']} {cb_row['why']}")
+    ahead = json.loads(json.dumps(facts))
+    ahead["codebuddy"].update(used=40.0, time_pct=20.0)
+    ah_row = next(a for a in build_plan(ahead, t)["agents"] if a["id"] == "CodeBuddy")
+    if not ah_row["assign_now"]:
+        bad.append(f"codebuddy ahead of time must still assign (no pace gate since 11-27): {ah_row['action']} {ah_row['why']}")
+    base_row = next(a for a in build_plan(facts, t)["agents"] if a["id"] == "CodeBuddy")
+    if not base_row["assign_now"]:
+        bad.append(f"codebuddy on pace must assign: {base_row['action']} {base_row['why']}")
+    # 11-26 动态排序：快重置、剩得多的排前；最近已经在猛用、照速度能用完的往后挪
+    od = json.loads(json.dumps(facts))
+    od["grok"].update(used=37.0, hours_left=18.0, projected=None, level="ok")
+    od["codex"].update(used=21.0, hours_left=85.0)
+    od["claude"].update(used=53.0, hours_left=39.0)
+    od["gemini_w"].update(used=13.6, hours_left=112.0)
+    p1 = build_plan(od, t)
+    if not p1["order"] or p1["order"][0] != "Grok":
+        bad.append(f"18h 后重置、还差 58 点的 Grok 应排第一：{p1['order']}")
+    od["rates"] = {"Grok": 3.6}
+    p2 = build_plan(od, t)
+    if p2["order"] and p2["order"][0] == "Grok":
+        bad.append(f"Grok 照最近速度已能用完，不该还排第一：{p2['order']}")
+    for a in p1["agents"]:
+        if (a["id"] in p1["order"]) != bool(a["assign_now"]):
+            bad.append(f"派活顺序只收能派的行：{a['id']}")
+    gem = next(a for a in p1["agents"] if a["id"] == "Gemini")
+    if "Builder-Neon" not in gem["agents"] or "QA-Neon-W" not in gem["agents"]:
+        bad.append(f"Gemini 行要挂全部 Gemini 成员：{gem['agents']}")
+    rt = os.path.join(STATE_DIR, "selftest_rates.json")
+    try:
+        os.remove(rt)
+    except OSError:
+        pass
+    t0 = dt.datetime(2026, 11, 13, 0, 0, tzinfo=dt.timezone.utc)
+    update_rates({"codex": {"used": 10.0}}, t0, path=rt)
+    r3 = update_rates({"codex": {"used": 16.0}}, t0 + dt.timedelta(hours=3), path=rt)
+    if abs((r3.get("Codex") or 0) - 2.0) > 0.01:
+        bad.append(f"3 小时用了 6 点，速度应是 2.0/h：{r3}")
+    r4 = update_rates({"codex": {"used": 1.0}}, t0 + dt.timedelta(hours=4), path=rt)
+    if "Codex" in r4:
+        bad.append(f"重置后应从头记，不算速度：{r4}")
+    os.remove(rt)
+    # 11-26 适合程度 + 急迫度：Grok 很急时验收先找它；疑难只派 3 分家；不派的家不进推荐
+    pk = p1["picks"]
+    if not pk.get("reviewer") or pk["reviewer"][0] != "Grok":
+        bad.append(f"Grok 很急且验收 3 分，验收应先找它：{pk.get('reviewer')}")
+    if any(r in ("Grok", "Gemini") for r in pk.get("hard", [])):
+        bad.append(f"疑难只派 3 分家：{pk.get('hard')}")
+    held = json.loads(json.dumps(od)); held["codebuddy"].update(used=100.0, time_pct=55.0, hours_left=330)
+    ph = build_plan(held, t)["picks"]
+    if any("CodeBuddy" in v for v in ph.values()):
+        bad.append(f"用完的 CodeBuddy 不该进推荐：{ph}")
+    calm = json.loads(json.dumps(od)); calm["rates"] = {"Grok": 9.0, "Codex": 0.0}
+    pc = build_plan(calm, t)["picks"]
+    if pc.get("engineering", [None])[0] == "Grok":
+        bad.append(f"Grok 不急时工程活不该先找 2 分的 Grok：{pc.get('engineering')}")
+    if bad:
+        raise SystemExit("ALLOC SELFTEST FAILED\n" + "\n".join(bad))
+    print("allocation selftest ok")
+    return 0
+
+
+def main():
+    os.makedirs(STATE_DIR, exist_ok=True)
+    t = now()
+    state = json.load(open(STATE)) if os.path.exists(STATE) else {}
+    board = board_get()
+    marked, login = (set(), set()) if os.environ.get("ACW_FIXTURE") else fast_scan(board, t)
+    grok_r = cb_r = None
+    mm_r = False
+    if not os.environ.get("ACW_FIXTURE"):
+        if not codebuddy_held(t):
+            try:
+                hy3_check(board, t)
+            except Exception as e:
+                log(f"hy3_check 出错：{e}")
+            try:
+                cb_r = cb_credits_check(board, t)
+            except Exception as e:
+                log(f"cb_credits_check 出错：{e}")
+        try:
+            grok_r = grok_usage_check(board, t)
+        except Exception as e:
+            log(f"grok_usage_check 出错：{e}")
+        try:
+            mm_r = minimax_usage_check(board, t) or False
+        except Exception as e:
+            log(f"minimax_usage_check 出错：{e}")
+    why = "测试" if os.environ.get("ACW_FIXTURE") else need_probe(
+        board, t, state, login, None if os.environ.get("ACW_FIXTURE") else auth_back(board, t))
+    if not why:
+        run_allocation(t, grok_r, cb_r, mm_r)
+        failover(board_get(), t, state)
+        state["last_run"] = iso(t)
+        save_watch_state(state)
+        print(json.dumps({"probe": False, "fast_marked": sorted(marked)}, ensure_ascii=False))
+        return
+    if os.environ.get("ACW_FIXTURE"):          # 测试用：读预置的体检结果
+        p = subprocess.CompletedProcess([], 0, open(os.environ["ACW_FIXTURE"]).read(), "")
+    else:
+        args = [f"{HOME}/.local/bin/ai-channel-check"]
+        if codebuddy_held(t):
+            args.append("--skip-codebuddy")
+        p = subprocess.run(args, capture_output=True, text=True, timeout=1500)
+    try:
+        res = json.loads(p.stdout)
+    except Exception:
+        log(f"ai-channel-check 输出无法解析: {p.stdout[-300:]} {p.stderr[-300:]}")
+        sys.exit(2)
+    state["last_probe"] = iso(t)
+    board = board_get()
+    kept = {}
+    for c in res["channels"]:
+        name, st = c["channel"], c["status"]
+        if c.get("runtime") == "offline" and st == "ok":
+            st = "offline"
+        prev = board.get(name, {})
+        if st == "ok" and not probe_verified(c):
+            # 保留原状态：不清 login_expired / quota_exhausted / offline，也不把说明改写成「体检通过」
+            kept[name] = prev.get("status")
+            log(f"{name}: 体检返回 ok 但不是成功的真实调用（{(c.get('detail') or '')[:60]}），状态板保持 {prev.get('status') or '原样'}")
+            continue
+        pace = ""
+        if name == "codex" and st == "ok":
+            wk = codex_weekly()
+            if wk:
+                pace = codex_pace(wk, t)
+            if wk and wk[0] < 100 and prev.get("status") == "quota_exhausted" and "不动用付费" in (prev.get("detail") or ""):
+                board_set(name, {"status": "ok", "since": iso(t), "retry_after": None,
+                                 "detail": f"周额度已用 {wk[0]:.0f}%，未用完，按 95% 节奏派"})
+                log(f"codex: 提前停派解除（周额度 {wk[0]:.0f}%）")
+                prev = {"status": "ok"}
+            if wk and wk[3] and wk[0] >= CODEX_WEEKLY_STOP:
+                gate = {"status": "quota_exhausted",
+                        "since": prev.get("since") if prev.get("status") == "quota_exhausted" else iso(t),
+                        "retry_after": wk[1] or iso(t + dt.timedelta(hours=24)),
+                        "detail": f"周额度已用 {wk[0]:.0f}%（≥{CODEX_WEEKLY_STOP}% 停派，不动用付费 credits），{wk[1]} 重置"}
+                if gate["status"] != prev.get("status") or gate["detail"] != prev.get("detail"):
+                    board_set(name, gate)
+                if gate["status"] != prev.get("status"):
+                    log(f"codex: {prev.get('status')} -> quota_exhausted（周额度 {wk[0]:.0f}%）")
+                continue
+        held = name not in SAME_POOL_PROBE and prev.get("status") == "quota_exhausted" and prev.get("retry_after") and prev["retry_after"] > iso(t)
+        if st == "ok" and held:
+            continue  # agent 写入的额度耗尽在 retry_after 之前不被探测覆盖（探测用的是最便宜的模型，可能和耗尽的不是同一个额度池）
+        if st == "ok":
+            new = {"status": "ok", "since": prev.get("since") if prev.get("status") == "ok" else iso(t),
+                   "retry_after": None, "detail": f"体检通过（{c.get('call_seconds', '-')}s）{pace}"}
+        else:
+            retry = t + dt.timedelta(hours=RETRY_HOURS[name]) if st == "quota_exhausted" else None
+            new = {"status": st, "since": prev.get("since") if prev.get("status") == st else iso(t),
+                   "retry_after": iso(retry) if retry else prev.get("retry_after") if prev.get("status") == st else None,
+                   "detail": (c.get("detail") or "")[:200]}
+        if new["status"] != prev.get("status") or new["detail"] != prev.get("detail"):
+            board_set(name, new)
+        if new["status"] != prev.get("status"):
+            log(f"{name}: {prev.get('status')} -> {new['status']}")
+        if name == "antigravity" and c.get("pools"):
+            for pool, key in (("gemini", "antigravity"), ("argon", "antigravity-argon"), ("claude", "antigravity-claude")):
+                p = c["pools"].get(pool)
+                if not p:
+                    continue
+                pprev = board.get(key, {}) if key != "antigravity" else new
+                if p["remaining"] < POOL_LOW:
+                    pnew = {"status": "quota_exhausted", "since": pprev.get("since") if pprev.get("status") == "quota_exhausted" else iso(t),
+                            "retry_after": p["reset"], "detail": f"{pool} 池剩余 {p['remaining']:.0%}（{p['window']}），{p['reset']} 重置"}
+                elif key == "antigravity":
+                    continue  # Gemini 池正常时沿用上面体检写的状态
+                else:
+                    pnew = {"status": "ok", "since": pprev.get("since") if pprev.get("status") == "ok" else iso(t),
+                            "retry_after": None, "detail": f"{pool} 池剩余 {p['remaining']:.0%}（{p['window']}）"}
+                if pnew["status"] != pprev.get("status") or pnew["detail"] != pprev.get("detail"):
+                    board_set(key, pnew)
+                if pnew["status"] != pprev.get("status"):
+                    log(f"{key}: {pprev.get('status')} -> {pnew['status']}")
+
+    run_allocation(t, grok_r, cb_r, mm_r)
+    failover(board_get(), t, state)
+
+    # 面板 / 系统通知：只在「需要负责人处理的集合」变化时发
+    # 没被证实的 ok 不能让「需要负责人处理」的通道在面板上显示成已恢复
+    eff = [{**c, "status": kept[c["channel"]]} if kept.get(c["channel"]) in NEEDS_HUMAN else c for c in res["channels"]]
+    need = {c["channel"]: c for c in eff if c["status"] in NEEDS_HUMAN}
+    sig = sorted(f"{k}:{v['status']}" for k, v in need.items())
+    if sig != state.get("need_sig"):
+        if need:
+            lines = []
+            for k, c in need.items():
+                what = "掉登录了" if c["status"] == "login_expired" else "命令行工具找不到了"
+                lines.append(f"- **{NAMES[k]}** {what}。{c.get('relogin') or '需要重新安装该工具'}")
+            body = ("下面这些 AI 通道现在用不了，相关助手的活会自动交给其他通道，但请你抽空处理一下：\n\n" + "\n".join(lines) +
+                    "\n\n处理完不用告诉我，值守脚本 30 分钟内会自动发现。")
+            title = "、".join(NAMES[k] for k in need) + " 需要你重新登录"
+            code = panel(title, body, "in_progress")
+            notify("AI 通道需要处理", title)
+            log(f"panel alert {sig} http={code}")
+        elif state.get("need_sig"):
+            code = panel("AI 通道已全部恢复", "之前掉登录的通道已经恢复正常，相关助手会自动回到原岗位。", "done")
+            log(f"panel recovered http={code}")
+        state["need_sig"] = sig
+    state["last_run"] = iso(t)
+    state["last_ok"] = res["ok"]
+    save_watch_state(state)
+    print(json.dumps({"ok": res["ok"], "need_human": list(need)}, ensure_ascii=False))
+
+
+if __name__ == "__main__":
+    if os.environ.get("ACW_EVENT_ONLY"):
+        try:
+            batch = json.load(sys.stdin)
+            print(json.dumps(core_round(batch) if core_owns_dispatch() else event_kick(batch, bool(os.environ.get("ACW_EVENT_DRY"))), ensure_ascii=False))
+        except Exception as e:
+            log(f"event dispatch: failed ({type(e).__name__}); cron remains fallback")
+            print(json.dumps({"action": "uncertain"}))
+        sys.exit(0)
+    if os.environ.get("ACW_ALLOC_SELFTEST"):
+        sys.exit(allocation_selftest())
+    if os.environ.get("ACW_ALLOC_ONLY"):
+        sys.exit(allocation_only())
+    main()

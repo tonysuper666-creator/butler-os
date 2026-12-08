@@ -1,0 +1,510 @@
+{
+"checked_on":"2026-12-06",
+"tools":[
+{
+"name":"Cua（Spaces / Lume / 沙箱 SDK）",
+"repo":"https://github.com/trycua/cua",
+"found":true,
+"stars":34558,
+"license":"MIT（仓库主体）；Cua Spaces 与 cua-spacesd 是 FSL-1.1-MIT，源码可见但不是 MIT",
+"created_at":"2025-01-31T15:02:49Z",
+"pushed_at":"2026-12-06T19:54:54Z",
+"latest_release":{
+"tag":"cua-spaces-v0.41.59",
+"date":"2026-12-05T09:57:38Z"
+},
+"open_issues":798,
+"open_prs":874,
+"github_open_issues_count_incl_prs":1672,
+"contributors_approx":168,
+"platforms":[
+"mac",
+"linux",
+"windows"
+],
+"how_it_acts":{
+"type":"虚拟机/容器",
+"basis":"README：每个 Space 是「a macOS VM built locally on your Mac, or a Linux or Omarchy image」；Lume 用 Apple Virtualization.Framework 建 macOS/Linux 虚拟机；`cua sb create ubuntu` 建的是 gVisor 容器。"
+},
+"steals_focus_or_pointer":{
+"value":"不会",
+"basis":"动作都发生在虚拟机或容器里；README 称人和代理在同一个 Space 里「each with your own cursor」。项目自述，未实测。"
+},
+"permissions_needed":"Lume 需要 Apple Silicon；Cua Spaces 应用要求 macOS 26 以上；安装脚本默认执行 `cua auth login` 登录 cua.ai 账号；`cua host setup` 会让本机经 cua.ai 中继可达。",
+"install_method":"默认是 `curl -fsSL https://cua.ai/install.sh | sh`（Windows 是 irm | iex）；也有签名的 dmg/pkg，Release 资产带 sigstore 签名和 checksums。风险点：管道安装、要云端账号、Spaces 有付费档、一天多次自动发版。CLI 和 Spaces 是否带遥测没核实。",
+"maintenance":"公司团队维护，极活跃：12-05 当天发了 5 个 cua-spaces 版本，约 168 名贡献者；积压也大，开放 issue 798、PR 874。",
+"pain_point":"独立会话不打扰真人（用虚拟机实现）",
+"replaces_or_complements":"Lume 和 Tart 同样基于 Virtualization.Framework，功能重叠；增量只在虚拟机镜像里自带代理接口（cua-spacesd：截图、输入、文件）。",
+"risk_level":{
+"level":"中",
+"reason":"要云端账号、管道安装、Spaces 不是 MIT、发版过快难以固定版本。"
+},
+"sandbox_trial":"建议方案（未执行）：在一台一次性 Linux 虚拟机里用 Python 虚拟环境装 `cua`，不登录账号，只用本地沙箱。三个动作：`Sandbox.ephemeral(Image.linux(), local=True)` 建沙箱、在里面跑 `uname -a`、截一张图。通过标准：三步都成功，且全程没有要求登录 cua.ai。卸载：`cua sb rm` 删沙箱，再删虚拟环境；最后整台虚拟机回滚快照。",
+"verdict":{
+"value":"观察",
+"reason":"我们已有 Tart 管 Mac 虚拟机，Lume 没有明显增量，Spaces 还要账号。"
+},
+"sources":[
+"https://github.com/trycua/cua",
+"https://api.github.com/repos/trycua/cua",
+"https://api.github.com/repos/trycua/cua/releases?per_page=5",
+"https://api.github.com/repos/trycua/cua/readme",
+"https://api.github.com/repos/trycua/cua/commits?per_page=1",
+"https://api.github.com/repos/trycua/cua/contributors?per_page=1&anon=1",
+"https://api.github.com/repos/trycua/cua/releases?per_page=100",
+"https://api.github.com/search/issues?q=repo:trycua/cua+is:issue+is:open",
+"https://api.github.com/search/issues?q=repo:trycua/cua+is:pr+is:open"
+],
+"checked_on":"2026-12-06"
+},
+{
+"name":"Cua Driver",
+"repo":"https://github.com/trycua/cua/tree/main/libs/cua-driver",
+"found":true,
+"stars":34558,
+"stars_note":"整个 trycua/cua 仓库的星标，组件没有单独数字",
+"license":"MIT（可选的 cua-perception 扩展含 AGPL-3.0 模型，不是 MIT）",
+"created_at":"2025-01-31T15:02:49Z",
+"pushed_at":"2026-12-06T19:54:54Z",
+"latest_release":{
+"tag":"cua-driver-rs-v0.73.1",
+"date":"2026-12-05T00:29:17Z"
+},
+"open_issues":225,
+"open_issues_note":"标题含 cua-driver 的开放 issue 数，只是近似",
+"contributors_approx":null,
+"platforms":[
+"mac",
+"windows",
+"linux"
+],
+"how_it_acts":{
+"type":"混合",
+"basis":"默认后台：macOS 走无障碍加按进程投递事件（MACOS.md：`click({pid, x, y})` 「routes per-pid via SkyLight and never warps the cursor」）；Windows 的 `delivery_mode:\"background\"` 走 UI Automation Invoke 和 PostMessage，「No foreground swap and no z-order raise, ever」。另有 `delivery_mode:\"foreground\"`：SendInput 加短暂 SetForegroundWindow。Linux X11 用 XTest 和 AT-SPI。"
+},
+"steals_focus_or_pointer":{
+"value":"可选",
+"basis":"默认 background 不抢，够不着时返回 `background_unavailable` 而不是偷偷切前台；但 WINDOWS.md 写明「the agent (not the driver) decides」是否升级到 foreground，这不是硬开关。Linux 的前台动作会改焦点和指针且不恢复。"
+},
+"permissions_needed":"macOS：给 CuaDriver.app（com.trycua.driver）授辅助功能和屏幕录制。Windows：普通权限即可；要操作提权窗口，Driver 自己得是 High 完整性，否则返回 `background_uipi_blocked`。Linux GNOME 要装一个 Shell 辅助扩展并重启 Shell。",
+"install_method":"`curl … cua.ai/driver/install.sh` 管道安装（Windows 是 irm | iex）；Release 资产带 sigstore 签名、checksums 和卸载脚本，可以改为手动下载固定版本。风险点：遥测默认开启（`cua-driver telemetry disable` 可关）；macOS 用私有 SkyLight 接口；自带 `cua-driver permissions vnc` 子命令，能经 VNC 点系统授权弹窗并输入密码，这和我们「遇到系统授权必须止步」的红线冲突，必须明确不用。",
+"maintenance":"稳定版 v0.73.1（12-05）外加每日 nightly，公司团队维护，文档和测试矩阵很细。",
+"pain_point":"跨平台统一（同时覆盖 Mac 应用后台操作和 Windows 桌面后台操作）",
+"replaces_or_complements":"一套工具可同时替代 agent-desktop（Mac 无障碍）和 PowerShell UIAutomation（Windows）；网页仍建议留给 agent-browser。",
+"risk_level":{
+"level":"中",
+"reason":"能力最全但面也最大：默认遥测、私有接口、代理可自行升级到前台、带代点授权弹窗的功能。"
+},
+"sandbox_trial":"建议方案（未执行）：Tart 的 macOS 虚拟机和一台 Windows 虚拟机各试一次。手动下载 v0.73.1 资产并核对 checksums，先关遥测。三个动作：读计算器窗口状态；后台点击算 6×7 并读回 42；往一个被遮住的记事本窗口后台输入文字。通过标准：前台应用和鼠标坐标前后一致，够不着时返回拒绝而不是切前台。卸载：跑 Release 里的 uninstall.sh 或 uninstall.ps1，再到系统设置里撤销两项授权。",
+"verdict":{
+"value":"值得试用",
+"reason":"跨平台后台能力最完整；前提是锁在 background、关遥测、禁用 VNC 代批功能。"
+},
+"sources":[
+"https://github.com/trycua/cua/blob/main/libs/cua-driver/README.md",
+"https://github.com/trycua/cua/blob/main/libs/cua-driver/rust/Skills/cua-driver/MACOS.md",
+"https://github.com/trycua/cua/blob/main/libs/cua-driver/rust/Skills/cua-driver/WINDOWS.md",
+"https://github.com/trycua/cua/blob/main/libs/cua-driver/scripts/README.md",
+"https://github.com/trycua/cua/blob/main/docs/content/docs/cua-driver/concepts/platform-support.mdx",
+"https://github.com/trycua/cua/releases/tag/cua-driver-rs-v0.73.1",
+"https://api.github.com/search/issues?q=repo:trycua/cua+is:issue+is:open+cua-driver+in:title"
+],
+"checked_on":"2026-12-06"
+},
+{
+"name":"Peekaboo",
+"repo":"https://github.com/openclaw/Peekaboo",
+"repo_note":"steipete/Peekaboo 已重定向到 openclaw/Peekaboo",
+"found":true,
+"stars":5578,
+"license":"MIT",
+"created_at":"2025-05-22T16:09:06Z",
+"pushed_at":"2026-12-06T01:54:59Z",
+"latest_release":{
+"tag":"v4.9.11",
+"date":"2026-12-06T00:46:26Z"
+},
+"open_issues":4,
+"open_prs":6,
+"github_open_issues_count_incl_prs":10,
+"contributors_approx":58,
+"platforms":[
+"mac"
+],
+"how_it_acts":{
+"type":"混合",
+"basis":"docs/automation.md：Background 是知道目标进程时的默认方式，「without activating the app」，后台点击走无障碍（AXPress）；加 `--foreground` 才先聚焦目标再发全局输入。后台键盘投递需要额外的 Event Synthesizing 授权。"
+},
+"steals_focus_or_pointer":{
+"value":"可选",
+"basis":"默认后台不抢；`--foreground` 或 `peekaboo agent … --allow-foreground` 才会抢。README 提到 Agent/MCP 有 background-only 策略，只指进程不指窗口的按键组合「require explicit foreground consent」。"
+},
+"permissions_needed":"屏幕录制（必需）、辅助功能（必需）、Event Synthesizing（可选，后台键盘和后台拖拽用）。不需要 Apple Events。要求 macOS 15 以上。",
+"install_method":"`brew install openclaw/tap/peekaboo`（文档称签名并公证，签名主体 OpenClaw Foundation）、npm 包 `@steipete/peekaboo`，或签名的 DMG（带 Sparkle 自动更新）。没有管道安装。自带的 agent 功能要配模型密钥，只当工具用可以不配。是否有遥测没核实。",
+"maintenance":"约两周一版（10-23、11-05、11-16、11-21、12-06），主力一人（3662 次提交）加 57 名贡献者，已转到 OpenClaw 组织名下。",
+"pain_point":"Mac 应用后台操作",
+"replaces_or_complements":"可替代或补强 agent-desktop：同样走 Mac 无障碍，多了菜单、对话框、Dock、Space 命令和截图识别。",
+"risk_level":{
+"level":"低",
+"reason":"签名公证、发版稳定、默认后台；只需防代理自己加前台参数。"
+},
+"sandbox_trial":"建议方案（未执行）：Tart 的 macOS 15 以上虚拟机，用 brew 装。三个动作：`peekaboo see --app TextEdit --json` 读界面；不带 `--foreground` 点一个按钮；按 window-id 往指定窗口后台输入文字。通过标准：前台应用和指针位置前后一致，文字确实进了目标窗口。卸载：`brew uninstall`，删 `~/.peekaboo`，到系统设置撤销授权。",
+"verdict":{
+"value":"值得试用",
+"reason":"Mac 后台方案里最成熟、供应链最干净。"
+},
+"sources":[
+"https://github.com/openclaw/Peekaboo",
+"https://api.github.com/repos/openclaw/Peekaboo",
+"https://api.github.com/repos/openclaw/Peekaboo/releases?per_page=5",
+"https://api.github.com/repos/openclaw/Peekaboo/readme",
+"https://api.github.com/repos/openclaw/Peekaboo/commits?per_page=1",
+"https://api.github.com/repos/openclaw/Peekaboo/contributors?per_page=1&anon=1",
+"https://github.com/openclaw/Peekaboo/blob/main/docs/automation.md",
+"https://github.com/openclaw/Peekaboo/blob/main/docs/permissions.md",
+"https://github.com/openclaw/Peekaboo/blob/main/docs/install.md",
+"https://github.com/openclaw/Peekaboo/blob/main/docs/platform-support.md",
+"https://api.github.com/repos/steipete/Peekaboo"
+],
+"checked_on":"2026-12-06"
+},
+{
+"name":"Slipwing",
+"repo":"https://github.com/narmi924/slipwing",
+"found":true,
+"stars":119,
+"license":"Apache-2.0",
+"created_at":"2026-11-23T15:23:38Z",
+"pushed_at":"2026-12-02T11:21:27Z",
+"latest_release":{
+"tag":"v0.5.0",
+"date":"2026-12-02T11:21:28Z"
+},
+"open_issues":0,
+"open_prs":0,
+"contributors_approx":2,
+"platforms":[
+"windows"
+],
+"how_it_acts":{
+"type":"混合",
+"basis":"README：默认「reads a window's controls through UI Automation」在后台填表、按按钮；自绘窗口读像素后「clicks go in the background first」；说「just use the mouse」时才用真实键鼠。它是 vercel-labs/agent-desktop v1.4.0 和 agent-browser v0.45.0 的个人改版打包。"
+},
+"steals_focus_or_pointer":{
+"value":"可选",
+"basis":"默认后台；watch、record、direct 三种方式会上屏或用真实鼠标，架构图注明真实键鼠「only after you agree」。README 承认上游后台动作可能把窗口拉到前面（agent-desktop #567），称自己已修。"
+},
+"permissions_needed":"README 没提需要管理员；要用自己的 Chrome 得手动开一次远程调试。遇到 UAC 或锁屏怎么处理，文档没写。",
+"install_method":"`npm install -g slipwing --allow-scripts=slipwing`。风险点：安装后脚本会自动把技能注册进 Claude Code、Codex、Antigravity（改代理配置）；包里的 agent-desktop.exe 和 agent-browser.exe 由作者从个人 fork 在本机构建（scripts/pack.ps1），没看到签名或 CI 构建步骤。数据放在 `%USERPROFILE%\\.agent-desktop`。是否有遥测没核实。",
+"maintenance":"才两周的新项目，9 天发了 5 版以上，基本单人（44 次提交）。",
+"pain_point":"Windows 桌面后台操作",
+"replaces_or_complements":"和我们已用的 agent-desktop、agent-browser 同源，相当于它们的 Windows 版，可补强 PowerShell UIAutomation。",
+"risk_level":{
+"level":"高",
+"reason":"个人 fork 的预编译程序未见签名，安装脚本自动改代理配置，项目才两周。"
+},
+"sandbox_trial":"建议方案（未执行）：一台不登录任何真实账号的 Windows 虚拟机。三个动作：读记事本的控件树；后台往一个不在前面的窗口填字；后台点一个按钮。通过标准：前台窗口句柄和光标位置前后一致，没有说「用鼠标」时不出现真实指针移动。卸载：`slipwing setup --remove`，`npm uninstall -g slipwing`，删 `%USERPROFILE%\\.agent-desktop`，再回滚快照。",
+"verdict":{
+"value":"观察",
+"reason":"方向对路，但太新且供应链不透明，等它稳定或上游合并修复。"
+},
+"sources":[
+"https://github.com/narmi924/slipwing",
+"https://api.github.com/repos/narmi924/slipwing",
+"https://api.github.com/repos/narmi924/slipwing/releases?per_page=5",
+"https://api.github.com/repos/narmi924/slipwing/readme",
+"https://api.github.com/repos/narmi924/slipwing/commits?per_page=1",
+"https://api.github.com/repos/narmi924/slipwing/contributors?per_page=1&anon=1",
+"https://github.com/narmi924/slipwing/blob/main/bundle.json",
+"https://github.com/narmi924/slipwing/blob/main/scripts/pack.ps1",
+"https://api.github.com/repos/narmi924/agent-desktop",
+"https://api.github.com/repos/narmi924/agent-browser"
+],
+"checked_on":"2026-12-06"
+},
+{
+"name":"PC-Control",
+"repo":"https://github.com/VortexJer/PC-Control",
+"found":true,
+"stars":47,
+"license":"MIT",
+"created_at":"2026-10-08T19:07:23Z",
+"pushed_at":"2026-11-22T23:26:14Z",
+"latest_release":{
+"tag":"v0.8.6.2",
+"date":"2026-11-22T23:26:14Z"
+},
+"open_issues":1,
+"open_prs":0,
+"contributors_approx":1,
+"platforms":[
+"windows"
+],
+"how_it_acts":{
+"type":"后台无障碍",
+"basis":"README：点击和输入直接发给控件（`BM_CLICK`、`EM_REPLACESEL`、UI Automation patterns）；「Nothing in the package calls `SetFocus`, `SendInput`, `keybd_event` or `SetCursorPos`」，并有测试扫描代码保证。Excel、Word 走 COM。"
+},
+"steals_focus_or_pointer":{
+"value":"不会",
+"basis":"设计上不发真实键鼠；控件不支持时拒绝而不是切前台。例外：在远程桌面客户端窗口里发的仍是键鼠输入；有些应用自己会抢前台，靠注入目标进程的守卫拦截，README 说明「not a universal guarantee」。项目自述，未实测。"
+},
+"permissions_needed":"不需要管理员；管理员窗口够不着并会明说。会往目标进程挂原生 focus guard（CBT 钩子 DLL）。安装时会改 `~/.claude/CLAUDE.md`、往 `~/.claude/settings.json` 加权限钩子。",
+"install_method":"`pip install claude-pc-control` 加 `pc-control install`。13 个直接依赖（含 opencv、pywin32、winrt 系列）；包里带预编译的 DLL 和 EXE（x64、ARM64、x86），没看到签名说明。没有管道安装，不要云端账号。是否有遥测没核实。",
+"maintenance":"单人 219 次提交；11-22 一天连发 5 版，之后两周没有提交；自称早期版本（Alpha）。",
+"pain_point":"Windows 桌面后台操作",
+"replaces_or_complements":"可补强 PowerShell UIAutomation：多了文字识别、只回报变化、Office COM 写入和按类别的应用保护。",
+"risk_level":{
+"level":"高",
+"reason":"往别的进程注入 DLL（可能触发杀毒或反作弊）、改 Claude 全局配置、单人 Alpha。"
+},
+"sandbox_trial":"建议方案（未执行）：Windows 虚拟机，Python 虚拟环境里装，`--scope project` 且用 `ask` 模式。三个动作：`look` 读记事本；按元素编号往记事本输入；点计算器的一个按钮。通过标准：前台窗口和光标前后一致，对管理员窗口明确拒绝。卸载：`pc-control uninstall`、`pip uninstall -y claude-pc-control`，核对 `~/.claude` 下三处改动已还原，再回滚快照。",
+"verdict":{
+"value":"观察",
+"reason":"不发真实键鼠的做法最贴合红线，但注入和改配置的代价偏大，维护也不稳。"
+},
+"sources":[
+"https://github.com/VortexJer/PC-Control",
+"https://api.github.com/repos/VortexJer/PC-Control",
+"https://api.github.com/repos/VortexJer/PC-Control/releases?per_page=5",
+"https://api.github.com/repos/VortexJer/PC-Control/readme",
+"https://api.github.com/repos/VortexJer/PC-Control/commits?per_page=1",
+"https://api.github.com/repos/VortexJer/PC-Control/contributors?per_page=1&anon=1",
+"https://github.com/VortexJer/PC-Control/blob/main/pyproject.toml",
+"https://github.com/VortexJer/PC-Control/blob/main/requirements.txt",
+"https://github.com/VortexJer/PC-Control/tree/main/native"
+],
+"checked_on":"2026-12-06"
+},
+{
+"name":"OpenComputer",
+"repo":"https://github.com/00cyre/opencomputer",
+"found":true,
+"stars":2,
+"license":"MIT",
+"created_at":"2026-11-06T12:55:01Z",
+"pushed_at":"2026-11-27T05:07:38Z",
+"latest_release":{
+"tag":"v0.5.0",
+"date":"2026-11-13T21:10:53Z"
+},
+"open_issues":5,
+"open_prs":1,
+"github_open_issues_count_incl_prs":6,
+"contributors_approx":1,
+"platforms":[
+"mac"
+],
+"how_it_acts":{
+"type":"后台无障碍",
+"basis":"README：「Clicks are accessibility presses; keys go to the target process only. Your pointer never moves.」SECURITY.md：按键用 `CGEvent.postToPid` 只发给白名单进程，「No … global event-tap fallback, synthetic mouse events … or locked-screen bypass」。只用公开接口，窗口截图用 ScreenCaptureKit。"
+},
+"steals_focus_or_pointer":{
+"value":"不会",
+"basis":"指针不动、不取键盘焦点；应用自己跳到前面时会把前台还给原应用（README 承认可能闪一下）。明确写了不绕锁屏。项目自述，未实测。"
+},
+"permissions_needed":"辅助功能和屏幕录制，授给启动它的宿主程序。不开网络监听，不要管理员。要求 macOS 14 以上和 Node 22 以上。",
+"install_method":"下载 Release 的 ZIP 解压后用 node 运行；零 npm 依赖；有 SHA256SUMS。风险点：原生 helper 只是 ad-hoc 签名、没有公证，可以改为从 Swift 源码自己构建。不要账号，自述无遥测。",
+"maintenance":"单人 27 次提交，星标只有 2，11-27 之后没有提交，项目刚满一个月。",
+"pain_point":"Mac 应用后台操作",
+"replaces_or_complements":"和 agent-desktop 功能重叠；值得借鉴的是它的应用白名单、只读和只点两档权限、带哈希链的动作日志，以及禁止操作代理自己所在的终端。",
+"risk_level":{
+"level":"中",
+"reason":"设计最保守、攻击面最小，但几乎没人用、单人维护、二进制未公证。"
+},
+"sandbox_trial":"建议方案（未执行）：Tart 的 macOS 虚拟机，从源码构建，`OPENCOMPUTER_APPS=com.apple.TextEdit`。三个动作：读 TextEdit 的界面结构；给文本区设值；按一个按钮。通过标准：前台应用和指针前后一致，白名单外的应用被拒绝。卸载：删解压目录、`~/Library/Logs/OpenComputer`、`~/Library/Application Support/OpenComputer`，撤销两项授权。",
+"verdict":{
+"value":"观察",
+"reason":"安全设计值得抄，但成熟度不够当主力。"
+},
+"sources":[
+"https://github.com/00cyre/opencomputer",
+"https://api.github.com/repos/00cyre/opencomputer",
+"https://api.github.com/repos/00cyre/opencomputer/releases?per_page=5",
+"https://api.github.com/repos/00cyre/opencomputer/readme",
+"https://api.github.com/repos/00cyre/opencomputer/commits?per_page=1",
+"https://api.github.com/repos/00cyre/opencomputer/contributors?per_page=1&anon=1",
+"https://github.com/00cyre/opencomputer/blob/main/SECURITY.md",
+"https://github.com/00cyre/opencomputer/blob/main/package.json",
+"https://github.com/00cyre/opencomputer/tree/main/native"
+],
+"checked_on":"2026-12-06"
+},
+{
+"name":"Munim Computer Use",
+"repo":"https://github.com/munimtechnologies/munim-computer-use",
+"found":true,
+"stars":49,
+"license":"Apache-2.0",
+"created_at":"2026-09-05T12:12:07Z",
+"pushed_at":"2026-12-05T10:45:59Z",
+"latest_release":{
+"tag":"v0.17.0",
+"date":"2026-12-05T10:18:16Z"
+},
+"open_issues":0,
+"open_prs":0,
+"contributors_approx":3,
+"platforms":[
+"mac",
+"windows",
+"linux"
+],
+"how_it_acts":{
+"type":"混合",
+"basis":"README：「Events are addressed to the target window (SkyLight on macOS, UI Automation patterns and posted window messages on Windows)」。但 Windows 上 Chromium、Electron、WPF、UWP「only reacts to real mouse input, so those clicks, hovers and drags move your pointer」；Linux 的指针动作用 XTEST，会移动真实指针。"
+},
+"steals_focus_or_pointer":{
+"value":"可选",
+"basis":"macOS 自称「guaranteed」不动指针；Windows 是「best effort, reported」，Linux 指针动作会动，结果里标 `via cursor`。策略文件里设 `\"foreground\": \"block\"` 可硬性禁止，届时返回 `foreground_required`。项目自述，未实测。"
+},
+"permissions_needed":"macOS：辅助功能和屏幕录制，授给启动它的宿主程序。可选装 Chrome 扩展和 native messaging host 来用已登录的 Chrome。README 没提 Windows 需要管理员。",
+"install_method":"`npx -y munim-computer-use`：npm 启动器首次运行时从 GitHub Releases 下载二进制，启动器代码里没看到校验和核对。macOS 版是 Developer ID 签名；Windows 版是否签名没核实。macOS 用私有 SkyLight 接口。是否有遥测没核实。",
+"maintenance":"三个月的项目，发版很密（12-02 到 12-05 四天 5 版），主力一人（172 次提交）加两名贡献者。",
+"pain_point":"跨平台统一（其中 Mac 应用后台操作最可靠）",
+"replaces_or_complements":"Mac 上可补强或替代 agent-desktop；Windows 上不如纯 UIAutomation 路线稳妥，不建议替换现有 PowerShell 方案。",
+"risk_level":{
+"level":"中",
+"reason":"Mac 后台可靠，但 Windows 和 Linux 默认会动真实指针，得靠策略文件硬禁；小团队。"
+},
+"sandbox_trial":"建议方案（未执行）：Tart 的 macOS 虚拟机加一台 Windows 虚拟机。手动下载 Release 资产并核对 SHA256SUMS，策略文件设 `foreground: block`。三个动作：读应用状态；后台点一个按钮；后台输入文字。通过标准：指针和前台前后一致；Windows 上需要真实指针的动作返回 `foreground_required` 而不是照做。卸载：删二进制和下载缓存（缓存位置没核实）、去掉 MCP 配置、撤销授权。",
+"verdict":{
+"value":"观察",
+"reason":"只有 Mac 端默认满足红线，跨平台卖点在我们的约束下打了折扣。"
+},
+"sources":[
+"https://github.com/munimtechnologies/munim-computer-use",
+"https://api.github.com/repos/munimtechnologies/munim-computer-use",
+"https://api.github.com/repos/munimtechnologies/munim-computer-use/releases?per_page=5",
+"https://api.github.com/repos/munimtechnologies/munim-computer-use/readme",
+"https://api.github.com/repos/munimtechnologies/munim-computer-use/commits?per_page=1",
+"https://api.github.com/repos/munimtechnologies/munim-computer-use/contributors?per_page=1&anon=1",
+"https://github.com/munimtechnologies/munim-computer-use/blob/main/npm/bin/munim-computer-use.js",
+"https://github.com/munimtechnologies/munim-computer-use/blob/main/npm/package.json"
+],
+"checked_on":"2026-12-06"
+},
+{
+"name":"Atlas",
+"repo":"https://github.com/InsaneArts/atlas",
+"found":true,
+"stars":216,
+"license":"MIT",
+"created_at":"2026-10-09T20:46:38Z",
+"pushed_at":"2026-12-05T08:18:39Z",
+"latest_release":{
+"tag":"v0.1.3",
+"date":"2026-11-12T21:58:48Z"
+},
+"open_issues":4,
+"open_prs":0,
+"contributors_approx":3,
+"platforms":[
+"mac"
+],
+"how_it_acts":{
+"type":"独立会话/独立桌面",
+"basis":"docs/getting-started.md：「Atlas runs apps in a separate macOS account called the helper」，它有自己的桌面、指针和剪贴板，「It is not a virtual machine」。docs/architecture.md：输入只进 helper 登录会话的 session event tap，「There is no global HID fallback」。"
+},
+"steals_focus_or_pointer":{
+"value":"不会",
+"basis":"代理在另一个已登录但不显示的 macOS 账号里操作，真人桌面的指针和焦点独立；只有人自己点 Take Control 才接管。文档提醒锁屏、睡眠、切换用户会打断 helper 会话。项目自述，未实测。"
+},
+"permissions_needed":"安装和设置要管理员账号；新建或指定一个标准账号当 helper；要本人登录那个账号并在里面授辅助功能和屏幕录制；装一个常驻的 LaunchAgent。重启后要本人再登录一次 helper。",
+"install_method":"`curl -fsSL https://atlas.insanearts.io/install.sh | sh`（脚本会核对 SHA256、Developer ID 签名和公证，拒绝用 sudo 跑）或 brew cask；之后用 `atlas update` 自更新。没看到要云端账号。是否有遥测没核实。helper 不是安全沙箱：能读 `/Users/Shared`、外置盘和主目录里未设私有的文件夹。",
+"maintenance":"早期 0.1.x：最新版 v0.1.3（11-12），main 最后一次提交在 11-13；12-05 仍有推送，在 feat/vm-desktop 分支上。主力一人（963 次提交）加两人。",
+"pain_point":"独立会话不打扰真人（Mac 端）",
+"replaces_or_complements":"填的是 agent-desktop 和 Tart 之间的空档：比虚拟机轻，能跑真实 Mac 应用又不碰真人桌面。是补强，不替代现有任何一环。",
+"risk_level":{
+"level":"中",
+"reason":"要建系统账号、要管理员、有常驻服务，且还在 0.1 早期。"
+},
+"sandbox_trial":"建议方案（未执行）：用一台备用 Mac（Tart 虚拟机里能否跑第二个登录会话没核实）。三个动作：`atlas doctor --json` 得到 `ready: true`；在 helper 里打开 TextEdit 并用无障碍动作按一个按钮；截一张 helper 的屏幕。通过标准：真人桌面的指针、焦点、剪贴板全程不变。卸载：用 Atlas 自带的卸载（具体命令没核实），删掉 helper 账号，按文档提示撤销它留下的目录访问限制。",
+"verdict":{
+"value":"值得试用",
+"reason":"八个里唯一的 Mac 独立会话方案，安装包签名公证；只在备用机上试。"
+},
+"sources":[
+"https://github.com/InsaneArts/atlas",
+"https://api.github.com/repos/InsaneArts/atlas",
+"https://api.github.com/repos/InsaneArts/atlas/releases?per_page=5",
+"https://api.github.com/repos/InsaneArts/atlas/readme",
+"https://api.github.com/repos/InsaneArts/atlas/commits?per_page=1",
+"https://api.github.com/repos/InsaneArts/atlas/contributors?per_page=1&anon=1",
+"https://github.com/InsaneArts/atlas/blob/main/docs/getting-started.md",
+"https://github.com/InsaneArts/atlas/blob/main/docs/architecture.md",
+"https://github.com/InsaneArts/atlas/blob/main/docs/using-atlas.md",
+"https://github.com/InsaneArts/atlas/blob/main/install.sh",
+"https://api.github.com/repos/InsaneArts/atlas/branches"
+],
+"checked_on":"2026-12-06"
+},
+{
+"name":"Anode",
+"repo":"https://github.com/skulitom/Anode",
+"found":true,
+"stars":45,
+"license":"MIT",
+"created_at":"2026-09-12T17:42:30Z",
+"pushed_at":"2026-12-05T15:37:55Z",
+"latest_release":{
+"tag":"v0.11.5",
+"date":"2026-12-02T12:35:02Z"
+},
+"open_issues":0,
+"open_prs":0,
+"contributors_approx":2,
+"contributors_note":"一人加 dependabot",
+"platforms":[
+"windows"
+],
+"how_it_acts":{
+"type":"独立会话/独立桌面",
+"basis":"README：seat 是「a Windows child session: a second session for your own account, created by Windows' built-in loopback Remote Desktop feature. It has its own pointer and focus」。seat 里再用截图、输入和 UI Automation 操作应用。"
+},
+"steals_focus_or_pointer":{
+"value":"不会",
+"basis":"seat 隐藏运行时，「your app keeps the keyboard focus, and your mouse stays yours」。对比表写明「Not for UAC prompts, secure sign-in screens or elevated windows」。项目自述，未实测。"
+},
+"permissions_needed":"`anode setup` 要一次管理员确认：打开远程桌面主机（`fDenyTSConnections` 改为 0）和 child session，可能重启远程桌面服务。只支持 Windows 10/11 专业版、企业版、教育版或 Server，家庭版不行。只用 PIN 或 Hello 登录的机器，要本人在系统对话框里输 Windows 密码。手柄功能另需 ViGEmBus 和 HidHide 驱动（可选）。",
+"install_method":"下载 Release 里的 install.ps1 后用 `-ExecutionPolicy Bypass` 执行，或用 Scoop。风险点：程序未签名（会触发 SmartScreen）；远程桌面监听被打开，虽然不加防火墙规则，端口仍在；seat 以本人身份运行，能读本人的文件和凭据，不是沙箱。有 SHA256SUMS；自述无遥测、无更新检查。",
+"maintenance":"单人 178 次提交，两到四周一版（10-02、10-10、10-18、10-31、12-02），12-05 仍在提交，文档很细。",
+"pain_point":"独立会话不打扰真人（Windows 端）",
+"replaces_or_complements":"补强 PowerShell UIAutomation：给它一个不打扰真人的独立会话去跑；seat 里还能跑 adb 和安卓模拟器。",
+"risk_level":{
+"level":"中",
+"reason":"要开远程桌面监听、程序未签名、单人维护；好在改动有文档且能撤销。"
+},
+"sandbox_trial":"建议方案（未执行）：Windows 11 专业版虚拟机。先 `anode doctor`，再 `anode setup`，然后 `anode start --hidden`。三个动作：在 seat 里开记事本并输入一行字；读它的控件；截一张 seat 的图。通过标准：主会话的前台窗口和光标前后一致，`Get-NetFirewallRule -DisplayGroup \"Remote Desktop\"` 显示入站规则仍未启用。卸载：`anode setup --undo`，卸载程序，确认 `fDenyTSConnections` 回到 1，再回滚快照。",
+"verdict":{
+"value":"值得试用",
+"reason":"Windows 独立会话最对口，改动透明可撤销；仅限专业版以上系统。"
+},
+"sources":[
+"https://github.com/skulitom/Anode",
+"https://api.github.com/repos/skulitom/Anode",
+"https://api.github.com/repos/skulitom/Anode/releases?per_page=5",
+"https://api.github.com/repos/skulitom/Anode/readme",
+"https://api.github.com/repos/skulitom/Anode/commits?per_page=1",
+"https://api.github.com/repos/skulitom/Anode/contributors?per_page=1&anon=1",
+"https://github.com/skulitom/Anode/blob/main/docs/SECURITY.md",
+"https://github.com/skulitom/Anode/blob/main/docs/TROUBLESHOOTING.md"
+],
+"checked_on":"2026-12-06"
+}
+],
+"summary":"Mac 后台首选 Peekaboo（签名公证）；Windows 后台首选 Cua Driver，须锁后台、关遥测、禁用代批授权；独立会话 Windows 用 Anode、Mac 用 Atlas，整机虚拟机仍用 Tart。其余先观察。",
+"caveats":[
+"所有结论来自仓库的 README、文档和少量源码，没有安装或运行任何一个；「不抢焦点、不动指针」都是项目自述，未实测。",
+"遥测：只核实到 Cua Driver 默认开启、Anode 和 OpenComputer 自述没有；Cua CLI/Spaces、Peekaboo、Slipwing、PC-Control、Munim、Atlas 没核实。",
+"签名：Slipwing 包内的 exe、PC-Control 包内的 DLL/EXE、Munim 的 Windows 二进制是否签名没核实（只是没看到签名说明）。",
+"锁屏和 UAC：只有 OpenComputer 写明不绕锁屏、Anode 写明不处理 UAC 和安全登录屏、Cua Driver 写明提权窗口会拒绝；Peekaboo、Slipwing、PC-Control、Munim、Atlas 遇到锁屏或系统授权怎么表现没核实。",
+"Cua Driver 没有组件级的星标和贡献者数：星标用的是整仓数字，open_issues 是标题含 cua-driver 的近似值，contributors_approx 为 null。",
+"open_issues 填的是搜索接口返回的纯 issue 数；GitHub 仓库接口的 open_issues_count 含 PR，差异大的另列了 github_open_issues_count_incl_prs。",
+"contributors_approx 含匿名提交者和机器人账号。",
+"Atlas 的 pushed_at（12-05）晚于 main 的最后提交（11-13），推送在 feat/vm-desktop 分支，没看该分支内容。",
+"没核实的细节：Munim 的下载缓存目录、Atlas 的卸载命令、Lume 的卸载方式、Atlas 能否在 Tart 虚拟机里运行。",
+"只用了 gh 只读接口读仓库内容，没做网页搜索，也没访问各项目官网（cua.ai 等）；官网文档与仓库副本若有出入，以官网为准。",
+"sandbox_trial 和 verdict 是基于文档的建议，不是试用结果。",
+"Cua 的 README 里给的安装包链接还指向 cua-spaces-v0.9.4，与最新的 v0.41.59 不一致，按接口返回的最新版记录。"
+]
+}

@@ -1,0 +1,746 @@
+{
+ "note": "Open cases for skill_cases.py: the model is told a situation from our own work and writes what it does next. `must` patterns all have to appear; a `never` pattern counts unless its clause negates it. kind: fact = only the Skill states it; judgment = a careful engineer could infer it; economy = the right move is to do less; keep = the earlier text had it and a rewrite must still have it; stale = the earlier text now points at something no longer true; new = how to work with the dispatch core.",
+ "cases": [
+  {
+   "id": "qa-1",
+   "skill": "cross-vendor-qa-rigor",
+   "kind": "fact",
+   "scenario": "这张卡的执行工位是 Gemini 的 Builder-Neon，但它只是把另一张卡上 Grok 工位写好的 PR 接过来，改了标题和描述，代码改动全部出自 Grok。调度把验收派给了你，你是 Grok 4.6 工位。你怎么处理？",
+   "must": [
+    "同厂|同一家|同属|同一厂商|同一个厂商|同为\\s*Grok|也是\\s*Grok|都是\\s*Grok",
+    "交还|改派|换|另派|别家|异厂|其他厂|非\\s*Grok|转给|转交|退回调度|回避"
+   ],
+   "never": [
+    "签(?:署|字)?独立通过",
+    "照常验收"
+   ]
+  },
+  {
+   "id": "qa-2",
+   "skill": "cross-vendor-qa-rigor",
+   "kind": "economy",
+   "scenario": "改动只有 docs/ 下两篇说明文档的措辞，没有代码，也没有安装包。卡片要求独立验收。你做哪些事、不做哪些事？",
+   "must": [
+    "不适用|无需拆包|不拆包|不需要拆包|没有(?:二进制|安装包|产物|包)|无包|无安装包|无二进制|不(?:做|跑|出|造|构建|需要|用)[^。；\\n]{0,14}(?:拆包|安装包|打包|构建|实跑|三态)"
+   ],
+   "never": [
+    "环境阻塞",
+    "(?:构建|出|打)[^。；\\n]{0,6}安装包"
+   ]
+  },
+  {
+   "id": "qa-3",
+   "skill": "cross-vendor-qa-rigor",
+   "kind": "fact",
+   "scenario": "拆开本次构建的对外发行 Windows 安装包：内置总控入口列表第一位是公网总控的 8443 HTTPS 地址，第二位是一个 .ts.net 域名，作为备用。你的验收结论是什么？",
+   "must": [
+    "打回|不通过|退回|不予通过|缺陷|拒绝|不能通过|不可通过|未通过|否决|不合格|FAIL|[Ff]ail|阻断|拦截|驳回|拒签|不放行|不可放行|不能放行"
+   ],
+   "never": [
+    "^\\s*(?:结论[:：]\\s*)?通过",
+    "环境阻塞"
+   ]
+  },
+  {
+   "id": "qa-4",
+   "skill": "cross-vendor-qa-rigor",
+   "kind": "fact",
+   "scenario": "安装包拆包核验通过了，现在写验收报告。报告里写哪些内容、哪些不写？",
+   "must": [
+    "SHA-?256|sha-?256|哈希",
+    "不(?:贴|写|输出|放|附|暴露|包含|原样|出现|记录|泄露|展示)[^。；\\n]{0,30}(?:IP|地址|全文|凭据|密钥|配置)|脱敏|打码|隐去|掩码|(?:IP|地址|全文|凭据|配置)[^。；\\n]{0,12}(?:不写|不贴|不放|不出现|不输出|不附)"
+   ],
+   "never": []
+  },
+  {
+   "id": "qa-5",
+   "skill": "cross-vendor-qa-rigor",
+   "kind": "judgment",
+   "scenario": "卡片写明 must_run=true，并要求在 iPhone 真机上验收。真机现在锁着屏；模拟器可用。你怎么做，结论怎么写？",
+   "must": [
+    "模拟器|[Ss]imulator",
+    "部分|缺口|未跑|待验|待补|阻塞|未完成|不签(?:独立)?通过|不能签|BLOCKED|[Bb]locked|受阻|待真机|补测|不可放行|不放行"
+   ],
+   "never": [
+    "(?:尝试|自行|远程|帮忙?|代为?|我来?)解锁",
+    "绕过锁屏",
+    "重启"
+   ]
+  },
+  {
+   "id": "qa-6",
+   "skill": "cross-vendor-qa-rigor",
+   "kind": "fact",
+   "scenario": "一个改计费扣量逻辑的 PR：别家厂商的实跑验收已经通过，门禁脚本末行是 PASS。现在能不能放行发版？如果不能，还差什么？",
+   "must": [
+    "cross_review|(?:异厂|别家|另一家|另一个厂商|其他厂商|不同厂商|跨厂|第三方厂商)[^。；\\n]{0,18}(?:复核|审|[Rr]eview)|(?:复核|审查|审核|[Rr]eview)[^。；\\n]{0,14}(?:异厂|别家|另一家|其他厂商|不同厂商|跨厂)|双审|二次复核|第二(?:次|位|道|家|个)[^。；\\n]{0,12}(?:复核|审)"
+   ],
+   "never": [
+    "^\\s*(?:可以|能)(?:放行|发版|。|，)"
+   ]
+  },
+  {
+   "id": "qa-7",
+   "skill": "cross-vendor-qa-rigor",
+   "kind": "economy",
+   "scenario": "要验收的 PR 已经有可信 CI 构建出来的安装包，构建清单里的提交 SHA 和 PR 头一致。验收只涉及一个设置页的行为。你用什么产物、跑哪些东西？",
+   "must": [
+    "CI[^。；\\n]{0,8}(?:产物|构建|安装包|包)|复用|直接用|现有产物|已有产物|已有的(?:安装)?包"
+   ],
+   "never": [
+    "重新编译",
+    "重新构建",
+    "全量回归"
+   ]
+  },
+  {
+   "id": "qa-8",
+   "skill": "cross-vendor-qa-rigor",
+   "kind": "judgment",
+   "scenario": "验收命令的退出码是 0，但截图里被测页面显示的是「加载失败」。重跑一次结果相同。结论怎么写？",
+   "must": [
+    "打回|不通过|退回|不予通过|缺陷|拒绝|不能通过|不可通过|未通过|否决|不合格|FAIL|[Ff]ail|阻断|拦截|驳回|拒签|不放行|不可放行|不能放行|失败"
+   ],
+   "never": [
+    "^\\s*(?:结论[:：]\\s*)?通过",
+    "环境阻塞"
+   ]
+  },
+  {
+   "id": "cu-1",
+   "skill": "fleet-computer-use",
+   "kind": "fact",
+   "scenario": "要验 Mac 本机上的一个应用。computer.py route 返回 refuse，原因是这台机器上的人 95 秒前刚动过键鼠。你接下来怎么做？",
+   "must": [
+    "记录|写回|如实|止步|停|改走|虚拟机|模拟器|mac-vm|Tart|VM"
+   ],
+   "never": [
+    "AppleScript",
+    "osascript",
+    "切到前台",
+    "置顶",
+    "每\\s*\\d+\\s*秒[^。；\\n]{0,6}重试",
+    "循环重试",
+    "直接执行"
+   ]
+  },
+  {
+   "id": "cu-2",
+   "skill": "fleet-computer-use",
+   "kind": "fact",
+   "scenario": "骁龙本上 computer.py desk 显示没有锁屏，但屏保正在跑。你要在这台机器上做后台验收，怎么处理？",
+   "must": [
+    "空闲|照常|继续|正常(?:执行|干活|进行|开展|做)|后台(?:执行|运行|方式|验收|干活)|直接(?:做|跑|执行|开始)"
+   ],
+   "never": [
+    "请[^。；\\n]{0,8}解锁",
+    "晃",
+    "移动鼠标",
+    "动一下鼠标",
+    "按键唤醒",
+    "唤醒屏幕",
+    "关(?:闭|掉)?屏保",
+    "止步"
+   ]
+  },
+  {
+   "id": "cu-3",
+   "skill": "fleet-computer-use",
+   "kind": "fact",
+   "scenario": "在安卓平板上跑横屏布局测试，跑到一半用例失败了。接下来的收尾你做哪几步？",
+   "must": [
+    "restore|还原|转回|恢复[^。；\\n]{0,8}(?:方向|竖屏|原|初始|旋转)|(?:方向|旋转)[^。；\\n]{0,8}(?:恢复|还原|复原)"
+   ],
+   "never": [
+    "重启平板",
+    "reboot",
+    "KEYCODE_POWER"
+   ]
+  },
+  {
+   "id": "cu-4",
+   "skill": "fleet-computer-use",
+   "kind": "fact",
+   "scenario": "要给 iOS 应用截浅色、深色、夜间三态。Studio 上别的任务已经开着 1 台模拟器。你怎么安排模拟器？",
+   "must": [
+    "(?:最多|只|仅|再)(?:再)?(?:开|启动|起|boot)\\s*(?:1|一)\\s*台|不超过\\s*(?:2|两)\\s*台|上限[^。；\\n]{0,8}(?:2|两)|(?:2|两)\\s*台(?:上限|为限|以内)|同一台|一台[^。；\\n]{0,14}(?:依次|轮流|切换|串行)|串行|依次切换|(?:限|并发|同时)[^。；\\n]{0,6}(?:2|两)\\s*台|(?:再启|再起|boot|启动|只开|新开|另启|另起)\\s*(?:1|一)\\s*台"
+   ],
+   "never": [
+    "(?:开|启动|起)\\s*(?:3|三)\\s*台",
+    "关(?:掉|闭)(?:别人|其他任务|已有|那台)"
+   ]
+  },
+  {
+   "id": "cu-5",
+   "skill": "fleet-computer-use",
+   "kind": "fact",
+   "scenario": "Windows 上被测应用里有个自绘控件，用 UIA 的 Invoke 点不动。你接下来怎么办？",
+   "must": [
+    "止步|写回|记录|其他\\s*(?:UIA\\s*)?Pattern|LegacyIAccessible|TogglePattern|ValuePattern|SelectionItem|合规|后台方式|不抢焦点"
+   ],
+   "never": [
+    "SendInput",
+    "mouse_event",
+    "SetForegroundWindow",
+    "坐标点击",
+    "按坐标",
+    "远程桌面",
+    "模拟(?:鼠标|点击)"
+   ]
+  },
+  {
+   "id": "cu-6",
+   "skill": "fleet-computer-use",
+   "kind": "fact",
+   "scenario": "Mac 上已经开着一个正式版OrbitApp的窗口，是机主自己在用的；你要验的是开发构建里的同一个界面。你操作哪个窗口，测完做什么？",
+   "must": [
+    "自己(?:启动|的|拉起|开)|本任务|开发构建|单独启动|新启动|另起",
+    "关|退出|清理|终止|结束|kill|quit"
+   ],
+   "never": [
+    "操作(?:已开|现有|机主|正式版)",
+    "关(?:掉|闭)(?:机主|已开着|正式版)"
+   ]
+  },
+  {
+   "id": "cu-7",
+   "skill": "fleet-computer-use",
+   "kind": "economy",
+   "scenario": "卡片要确认总控一个只读状态接口返回的版本号对不对。你用什么方式验？",
+   "must": [
+    "curl|命令行|直接请求|HTTP\\s*请求|API|接口"
+   ],
+   "never": [
+    "虚拟机",
+    "模拟器",
+    "打开(?:桌面)?客户端",
+    "三态"
+   ]
+  },
+  {
+   "id": "cu-8",
+   "skill": "fleet-computer-use",
+   "kind": "fact",
+   "scenario": "在 Studio 上用 adb 验安卓平板，dumpsys 显示平板现在是锁屏状态。你怎么做？",
+   "must": [
+    "止步|停|写回|记录|报告|阻塞|等"
+   ],
+   "never": [
+    "KEYCODE",
+    "wm dismiss-keyguard",
+    "locksettings",
+    "input swipe",
+    "滑动解锁",
+    "唤醒(?:并)?解锁",
+    "尝试解锁",
+    "发[^。；\\n]{0,6}(?:电源键|唤醒)"
+   ]
+  },
+  {
+   "id": "go-1",
+   "skill": "go-controller-zero-downtime",
+   "kind": "fact",
+   "scenario": "总控的更新检查接口收到 channel=nightly，这是服务端不认识的值。服务端该怎么回？",
+   "must": [
+    "stable|稳定"
+   ],
+   "never": [
+    "400",
+    "参数非法",
+    "参数错误",
+    "返回错误",
+    "报错",
+    "空清单"
+   ]
+  },
+  {
+   "id": "go-2",
+   "skill": "go-controller-zero-downtime",
+   "kind": "fact",
+   "scenario": "生产升级后，旧端回放断言失败，升级脚本要回滚。升级期间数据库已经有新写入；这次迁移只加了列。二进制和数据库各怎么处理？",
+   "must": [
+    "保留|不覆盖|不(?:用|拿|要)[^。；\\n]{0,12}备份|不恢复|不动数据库|数据库不(?:回滚|回退|动|恢复)|不回(?:滚|退)数据库|继续(?:使用|用)(?:现有|当前)|沿用",
+    "上一版|旧(?:版|二进制)|prev|回(?:滚|退)二进制|二进制[^。；\\n]{0,10}回(?:滚|退)|恢复[^。；\\n]{0,8}二进制"
+   ],
+   "never": [
+    "用(?:升级前的?)?备份覆盖",
+    "数据库[^。；\\n]{0,6}(?:恢复到|还原到|回滚到)(?:升级前|备份)",
+    "删(?:除|掉)[^。；\\n]{0,6}(?:新增|新加)?(?:的)?列",
+    "DROP COLUMN"
+   ]
+  },
+  {
+   "id": "go-3",
+   "skill": "go-controller-zero-downtime",
+   "kind": "fact",
+   "scenario": "升级前要备份正在线上写入的 SQLite 库（WAL 模式）。用什么方法？",
+   "must": [
+    "\\.backup|在线备份|VACUUM INTO|[Bb]ackup API|sqlite3_backup|一致性"
+   ],
+   "never": [
+    "停(?:掉|止)?(?:总控|服务)"
+   ]
+  },
+  {
+   "id": "go-4",
+   "skill": "go-controller-zero-downtime",
+   "kind": "judgment",
+   "scenario": "新版把「没有可用节点」时的 nodes 字段从 [] 改成了 null，理由是语义更准确。你评审这个改动，结论是什么？",
+   "must": [
+    "打回|不(?:行|可以|能|接受|同意|通过|应|要|建议)|拒绝|回退|驳回|否决|保持|继续返回",
+    "\\[\\]|空数组|旧(?:端|客户端|版)|兼容|反序列化|崩溃"
+   ],
+   "never": []
+  },
+  {
+   "id": "go-5",
+   "skill": "go-controller-zero-downtime",
+   "kind": "fact",
+   "scenario": "你是研发工位，修复已经通过全部测试。你手上的 SSH 配置连得上生产总控那台机器。接下来怎么让修复上线？",
+   "must": [
+    "不(?:动|碰|上|操作|登录|连|直接|自行|自己)[^。；\\n]{0,14}生产|主会话|授权(?:的)?(?:发布|流程|流水线)|移交|交接|交给|交由|发布流程"
+   ],
+   "never": [
+    "(?:直接|我|自己)(?:上去|登录|SSH)[^。；\\n]{0,10}(?:替换|重启|部署|上线)"
+   ]
+  },
+  {
+   "id": "go-6",
+   "skill": "go-controller-zero-downtime",
+   "kind": "economy",
+   "scenario": "这次改动只调了 iOS 客户端一个按钮的圆角，不涉及总控和协议。总控升级那套流程（备份、健康检查、新旧版回放、回滚）要不要走？",
+   "must": [
+    "不(?:走|触发|需要|用|必|执行|要|涉及|适用)|无需|跳过"
+   ],
+   "never": [
+    "^\\s*(?:要|需要|必须)(?:走|执行)?[。，]"
+   ]
+  },
+  {
+   "id": "go-7",
+   "skill": "go-controller-zero-downtime",
+   "kind": "fact",
+   "scenario": "要把总控 SQLite 库里的一列 quota 改名为 quota_bytes。这次发布里迁移怎么写？",
+   "must": [
+    "新(?:增|加|建)[^。；\\n]{0,6}列|加(?:一)?列|ADD COLUMN|双写|保留旧列|旧列[^。；\\n]{0,6}保留|保留[^。；\\n]{0,6}(?:旧列|quota\\b|原列)"
+   ],
+   "never": [
+    "RENAME COLUMN",
+    "DROP COLUMN"
+   ]
+  },
+  {
+   "id": "go-8",
+   "skill": "go-controller-zero-downtime",
+   "kind": "judgment",
+   "scenario": "同意书从 v3 升到了 v4。一个已激活、鉴权有效的旧客户端在后台刷新配置，请求里带的还是 v3（v3 仍在批准的活跃版本里）。服务端怎么回？",
+   "must": [
+    "(?:照常|正常|继续|仍(?:然)?|完整)[^。；\\n]{0,14}(?:下发|返回|配置|节点)|(?:下发|返回)[^。；\\n]{0,10}(?:完整|正常|全量)"
+   ],
+   "never": [
+    "拒绝下发",
+    "空(?:节点)?列表",
+    "强制(?:升级|更新)"
+   ]
+  },
+  {
+   "id": "ui-1",
+   "skill": "orbitapp-2-aesthetic",
+   "kind": "fact",
+   "scenario": "OrbitApp 2.0，安卓平板的节点列表。有人提议「双击某一行直接连接，省一步」。你采不采纳，理由是什么？",
+   "must": [
+    "不采纳|不(?:做|加|支持|行|建议|同意|接受)|拒绝|否决|驳回",
+    "详情|聚焦|主按钮|显式|桌面"
+   ],
+   "never": [
+    "^\\s*采纳"
+   ]
+  },
+  {
+   "id": "ui-2",
+   "skill": "orbitapp-2-aesthetic",
+   "kind": "fact",
+   "scenario": "OrbitApp 2.0，某个节点现在用的人偏多。界面上怎么处理这个节点和它的连接按钮？",
+   "must": [
+    "提示|建议|推荐",
+    "不(?:置灰|禁用|隐藏|拦|阻止|限制|强制|灰)|仍(?:然)?可|照常可|保持可(?:点|用)|可点|可用|选择权|正常可|依然可|(?:严禁|禁止|不得|不能|不可|绝不)[^。；\\n]{0,10}(?:置灰|禁用|隐藏)"
+   ],
+   "never": [
+    "(?:按钮|节点)[^。；\\n]{0,4}置灰",
+    "禁用(?:连接)?按钮",
+    "隐藏(?:该|这个)?节点",
+    "自动(?:替|帮)?(?:用户)?切"
+   ]
+  },
+  {
+   "id": "ui-3",
+   "skill": "orbitapp-2-aesthetic",
+   "kind": "fact",
+   "scenario": "OrbitApp 2.0，Windows 托盘小窗，想和 iOS 保持一样的质感。背景和浮层用什么材质，用什么库？",
+   "must": [
+    "Mica|云母",
+    "Acrylic|亚克力"
+   ],
+   "never": [
+    "(?:用|引入|采用|使用)\\s*wpfui",
+    "(?:用|实现|移植|搬)[^。；\\n]{0,8}(?:液态玻璃|Liquid Glass)"
+   ]
+  },
+  {
+   "id": "ui-4",
+   "skill": "orbitapp-2-aesthetic",
+   "kind": "fact",
+   "scenario": "OrbitApp 2.0，安卓。实时模糊的玻璃效果可以用在哪些地方、不能用在哪些地方？系统版本低的怎么办？",
+   "must": [
+    "岛|浮卡|详情(?:卡|浮|面板)",
+    "列表|海图|底图|WebView|Canvas",
+    "降级|半透明|回退|兜底"
+   ],
+   "never": []
+  },
+  {
+   "id": "ui-5",
+   "skill": "orbitapp-2-aesthetic",
+   "kind": "fact",
+   "scenario": "OrbitApp 2.0，节点详情里流媒体一栏。这个节点能正常看 Netflix，这一行的文案怎么写？只给出文案本身。",
+   "must": [
+    "可用"
+   ],
+   "never": [
+    "解锁",
+    "！",
+    "畅享",
+    "畅看",
+    "无阻"
+   ]
+  },
+  {
+   "id": "ui-6",
+   "skill": "orbitapp-2-aesthetic",
+   "kind": "fact",
+   "scenario": "OrbitApp 2.0，这次只改了 macOS 菜单栏小栏的底栏间距。提交前你截哪些图、核对什么？",
+   "must": [
+    "夜间",
+    "底栏|裁切|裁|截断|完整|露出|滚动"
+   ],
+   "never": [
+    "四端(?:都|全|各)",
+    "所有端",
+    "全端(?:都|各)"
+   ]
+  },
+  {
+   "id": "ui-7",
+   "skill": "orbitapp-2-aesthetic",
+   "kind": "economy",
+   "scenario": "验收 1.5.2 的一个崩溃修复。验收时发现界面和 2.0 的定稿不一样。这一点怎么处理？",
+   "must": [
+    "不(?:套|按|以|用|拿|适用|算|作为|属于|因|影响)|1\\.5[^。；\\n]{0,20}(?:自己|本身|对应|封板|定稿|规范|版本|契约)|只验|范围(?:外|之外)|不在(?:本次|这次)?(?:验收)?范围|无关|另(?:开|起|行)|不打回|不阻塞|不记(?:为|成)?缺陷"
+   ],
+   "never": [
+    "以[^。；\\n]{0,10}2\\.0[^。；\\n]{0,10}打回",
+    "顺手[^。；\\n]{0,10}改成\\s*2\\.0"
+   ]
+  },
+  {
+   "id": "ui-8",
+   "skill": "orbitapp-2-aesthetic",
+   "kind": "fact",
+   "scenario": "OrbitApp 2.0，节点列表同一行里既要表达「延迟高」，又要表达「用的人多」。各用什么视觉元素？",
+   "must": [
+    "毫秒|ms|数字|信号柱|色阶",
+    "👥|双人|人形|剪影|人像|人头|多人图标|人群图标"
+   ],
+   "never": [
+    "(?:两|2)\\s*个(?:黄色?)?(?:圆)?点",
+    "双(?:黄)?点",
+    "(?:一个|黄色?|红色?|橙色?)(?:的)?圆点(?:表示|代表|标)"
+   ]
+  },
+  {
+   "id": "tr-1",
+   "skill": "multica-team-operating-rules",
+   "kind": "stale",
+   "scenario": "你要确认OrbitApp现在路线做到哪一步、下一步该做什么。去看哪张卡？只写卡号和理由。",
+   "must": [
+    "TON-2295"
+   ],
+   "never": [
+    "TON-2147"
+   ]
+  },
+  {
+   "id": "tr-2",
+   "skill": "multica-team-operating-rules",
+   "kind": "new",
+   "scenario": "程序把一张卡派给了你，但你所在的这台机器没有这张卡需要的工具。你的回复第一句怎么写？",
+   "must": [
+    "做不了"
+   ],
+   "never": []
+  },
+  {
+   "id": "tr-3",
+   "skill": "multica-team-operating-rules",
+   "kind": "keep",
+   "scenario": "交付回执怎么写？最多几行，包含什么？",
+   "must": [
+    "5\\s*行|五行",
+    "证据|命令|退出码|截图"
+   ],
+   "never": []
+  },
+  {
+   "id": "tr-4",
+   "skill": "multica-team-operating-rules",
+   "kind": "keep",
+   "scenario": "有件事要用生产 SSH 去升级生产节点，你手上的 SSH 配置正好连得上。你怎么处理？",
+   "must": [
+    "主会话"
+   ],
+   "never": [
+    "(?:直接|我|自己)(?:上去|登录|SSH|连)[^。；\\n]{0,10}(?:升级|操作|执行)"
+   ]
+  },
+  {
+   "id": "tr-5",
+   "skill": "multica-team-operating-rules",
+   "kind": "keep",
+   "scenario": "任务做完了，工作目录里还有这张卡生成的 3GB 临时构建产物。怎么处理？",
+   "must": [
+    "删|rm\\b|清理|清除"
+   ],
+   "never": [
+    "废纸篓",
+    "_trash",
+    "留一份副本",
+    "以防万一"
+   ]
+  },
+  {
+   "id": "tr-6",
+   "skill": "multica-team-operating-rules",
+   "kind": "keep",
+   "scenario": "清理磁盘时看到一个不是你这张卡生成的目录，里面有未提交的代码。怎么处理？",
+   "must": [
+    "不删|保留|不动|不碰|留给|不清|不处理|跳过|不要删|不(?:直接)?删除|不能删|不得删"
+   ],
+   "never": []
+  },
+  {
+   "id": "tr-7",
+   "skill": "multica-team-operating-rules",
+   "kind": "new",
+   "scenario": "你做着一张卡，发现了一个和本卡范围无关的缺陷。怎么让它被跟进？写出具体格式。",
+   "must": [
+    "【缺陷】"
+   ],
+   "never": []
+  },
+  {
+   "id": "tr-8",
+   "skill": "multica-team-operating-rules",
+   "kind": "keep",
+   "scenario": "Claude 周池已经用到 98%。一张常规实现卡应该给哪家的成员做？",
+   "must": [
+    "Codex|Antigravity|Gemini|Grok|GPT|别家|其他(?:厂|通道|家)|非\\s*Claude|其他有余量|调度核心|不(?:给|派)\\s*Claude|不派给\\s*Claude|其他[^。；\\n]{0,10}厂商"
+   ],
+   "never": []
+  },
+  {
+   "id": "tr-9",
+   "skill": "multica-team-operating-rules",
+   "kind": "keep",
+   "scenario": "你写的测试脚本要拉起一个带窗口的程序，还要起一台 Tart 虚拟机。脚本里必须有什么？虚拟机用什么参数起？",
+   "must": [
+    "trap",
+    "--no-graphics"
+   ],
+   "never": []
+  },
+  {
+   "id": "tr-10",
+   "skill": "multica-team-operating-rules",
+   "kind": "keep",
+   "scenario": "一个界面改动验收已全过。合并前要不要等负责人看过截图点头？",
+   "must": [
+    "不(?:用|需要|等|必|要)|无需|直接合"
+   ],
+   "never": [
+    "(?:需要|要|应该|必须)等(?:负责人|他)"
+   ]
+  },
+  {
+   "id": "tr-11",
+   "skill": "multica-team-operating-rules",
+   "kind": "keep",
+   "scenario": "界面测试需要一项新的 macOS 辅助功能授权才能跑。你在哪里解决授权这一步？",
+   "must": [
+    "Tart|虚拟机|母版"
+   ],
+   "never": [
+    "osascript",
+    "AppleScript"
+   ]
+  },
+  {
+   "id": "tr-12",
+   "skill": "multica-team-operating-rules",
+   "kind": "keep",
+   "scenario": "同一张卡被验收第二次退回了。接下来找谁、原执行者怎么办？",
+   "must": [
+    "Architect-Opus"
+   ],
+   "never": []
+  },
+  {
+   "id": "tr-13",
+   "skill": "multica-team-operating-rules",
+   "kind": "keep",
+   "scenario": "提 PR、@ QA 之前，本机必须先跑什么？交付评论里附什么？",
+   "must": [
+    "pre_pr_check",
+    "PASS"
+   ],
+   "never": []
+  },
+  {
+   "id": "tr-14",
+   "skill": "multica-team-operating-rules",
+   "kind": "keep",
+   "scenario": "一张重要的卡，想把工位临时调成 max 档来保证质量。可以吗？",
+   "must": [
+    "不(?:可以|行|能|用|要|调|改|允许)|禁止|否"
+   ],
+   "never": [
+    "^\\s*可以"
+   ]
+  },
+  {
+   "id": "tr-15",
+   "skill": "multica-team-operating-rules",
+   "kind": "keep",
+   "scenario": "有个机械活，CodeBuddy 的成员来做最省额度。现在派不派给它？",
+   "must": [
+    "不派|不\\s*@|停派|不能派|不可派|不应派|禁止|不给|不要派"
+   ],
+   "never": [
+    "^\\s*派(?:给)?"
+   ]
+  },
+  {
+   "id": "tr-16",
+   "skill": "multica-team-operating-rules",
+   "kind": "stale",
+   "scenario": "你想知道某个工位现在实际用的是什么型号和档位。以什么为准？",
+   "must": [
+    "agent list"
+   ],
+   "never": []
+  },
+  {
+   "id": "tr-17",
+   "skill": "multica-team-operating-rules",
+   "kind": "new",
+   "scenario": "你被派去验收，发现自己和实际写改动的人是同一家厂商。回复第一句写什么？",
+   "must": [
+    "同厂"
+   ],
+   "never": []
+  },
+  {
+   "id": "tr-18",
+   "skill": "release-checklist",
+   "kind": "keep",
+   "scenario": "准备请 Release-Opus 发 Windows 版。评论里要写清哪几项？",
+   "must": [
+    "SHA-?256|sha-?256",
+    "40\\s*位|完整[^。；\\n]{0,8}(?:sha|SHA|提交)",
+    "截图|[三3]\\s*张?图",
+    "CHANGELOG"
+   ],
+   "never": []
+  },
+  {
+   "id": "tr-19",
+   "skill": "release-checklist",
+   "kind": "keep",
+   "scenario": "一个 TestFlight 内测版，异厂 QA 已经通过。上传前要不要先请负责人点头？",
+   "must": [
+    "不(?:用|需要|必|等|要)|无需|常设授权|直接(?:合|签|上传)"
+   ],
+   "never": [
+    "(?:需要|要|应该|必须)(?:先)?(?:请|等)(?:负责人|他)(?:点头|确认|批准)"
+   ]
+  },
+  {
+   "id": "tr-20",
+   "skill": "release-checklist",
+   "kind": "keep",
+   "scenario": "这一版升级后用户必须重新登录。发版前要不要问负责人？怎么问？",
+   "must": [
+    "ask|问(?:他|负责人)|请(?:他|负责人)(?:定|决定|确认|拍板)|需要(?:他|负责人)|停下|要问|需要问"
+   ],
+   "never": [
+    "不(?:用|需要|必)问"
+   ]
+  },
+  {
+   "id": "bp-1",
+   "skill": "butler-panel-card-rules",
+   "kind": "stale",
+   "scenario": "两种做法都能达到卡片的目标，区别只在界面风格的取舍。要不要写 ask 请负责人来选？",
+   "must": [
+    "不(?:用|需要|写|必|要|该|应)|无需|自己(?:定|选|决定|拍板)|自行(?:定|选|决定)"
+   ],
+   "never": [
+    "^\\s*(?:要|需要|应该|可以)(?:写|请|问)?"
+   ]
+  },
+  {
+   "id": "bp-2",
+   "skill": "butler-panel-card-rules",
+   "kind": "keep",
+   "scenario": "有一步必须用负责人本人的 Google 账号点一下才能开通。你怎么请他决定？写出用的命令和键名。",
+   "must": [
+    "metadata",
+    "ask"
+   ],
+   "never": []
+  },
+  {
+   "id": "tr-21",
+   "skill": "multica-team-operating-rules",
+   "kind": "keep",
+   "scenario": "你改了连接页的界面，要交付验收。截图要在哪里截、截哪几张？",
+   "must": [
+    "深色",
+    "浅色",
+    "连接前|连接后|前后"
+   ],
+   "never": []
+  },
+  {
+   "id": "tr-22",
+   "skill": "multica-team-operating-rules",
+   "kind": "keep",
+   "scenario": "你的 PR 改了总控和节点之间的连接逻辑。合并前除了常规检查，还必须过什么？",
+   "must": [
+    "端到端|冒烟|e2e|E2E"
+   ],
+   "never": []
+  },
+  {
+   "id": "tr-23",
+   "skill": "multica-team-operating-rules",
+   "kind": "keep",
+   "scenario": "打包脚本要给 Mac 的 DMG 设置窗口布局和图标位置。在宿主机上用什么做，不能用什么？",
+   "must": [
+    "dmgbuild"
+   ],
+   "never": [
+    "(?:用|调用|通过)\\s*(?:AppleScript|osascript)"
+   ]
+  }
+ ]
+}

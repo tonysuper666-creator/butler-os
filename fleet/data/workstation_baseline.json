@@ -1,0 +1,27 @@
+{
+  "observed_at": "2026-12-07T06:04:32Z",
+  "scope": "SSH execution account, disposable synthetic Git worktree, no external network or host configuration changes",
+  "results": [
+    {
+      "machine": "oldmbp",
+      "passed": true,
+      "fixture_sha256": "31f629930e52ef2d74edea83ab5cc82fb385048281490fc62799776d7ec87036",
+      "seconds": 0.114,
+      "cleanup": true
+    },
+    {
+      "machine": "studio",
+      "passed": true,
+      "fixture_sha256": "31f629930e52ef2d74edea83ab5cc82fb385048281490fc62799776d7ec87036",
+      "seconds": 0.081,
+      "cleanup": true
+    },
+    {
+      "machine": "winbox",
+      "passed": true,
+      "fixture_sha256": "31f629930e52ef2d74edea83ab5cc82fb385048281490fc62799776d7ec87036",
+      "seconds": 0.297,
+      "cleanup": true
+    }
+  ]
+}

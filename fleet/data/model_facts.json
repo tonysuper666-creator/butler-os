@@ -1,0 +1,2378 @@
+{
+"checked_on":"2026-12-06",
+"models":[
+{
+"model":"gpt-6.2-astra",
+"vendor":"OpenAI",
+"matched_as":"Exact match: OpenAI API model id 'gpt-6.2-astra' (official model page exists). Confidence: high.",
+"official":{
+"release_date":{
+"value":"2026-11-17",
+"source_url":"https://developers.openai.com/api/docs/changelog",
+"as_of":"2026-12-06",
+"note":"Date of the API changelog entry announcing the model. Knowledge cutoff per model page: 2026-05-18."
+},
+"context_window":{
+"value":1050000,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+"as_of":"2026-12-06"
+},
+"max_output":{
+"value":128000,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+"as_of":"2026-12-06"
+},
+"reasoning_levels":{
+"value":[
+"low",
+"medium",
+"high",
+"xhigh",
+"max"
+],
+"source_url":"https://learn.chatgpt.com/docs/models",
+"as_of":"2026-12-06",
+"note":"The API model page does not print an explicit effort list; it only states that the API rejects reasoning effort 'none'. Level names taken from OpenAI's Codex model doc (Light=low / Medium / High / Extra High / Max, plus an 'Ultra' mode that uses subagents in Codex). Treat the exact API enum as not officially confirmed on the model page."
+},
+"tools":{
+"function_calling":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+"as_of":"2026-12-06",
+"note":"Model page lists as Supported: function calling, structured outputs; Responses-API tools: web search, file search, image generation, code interpreter, hosted shell, apply patch, skills, computer use, MCP, tool search. Input: text + image."
+},
+"computer_use":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+"as_of":"2026-12-06"
+},
+"code_execution":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+"as_of":"2026-12-06",
+"note":"Listed as 'code interpreter' and 'hosted shell' tools."
+},
+"vision_input":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+"as_of":"2026-12-06",
+"note":"Input modalities: text, image."
+}
+},
+"price_per_1m":{
+"input":{
+"value":8.0,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06",
+"note":"Prompts above 272K input tokens are billed at 2x input/cached input and 1.5x output. Cache write is billed at $10 / 1M. Max input 922,000 tokens."
+},
+"cached_input":{
+"value":0.4,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06"
+},
+"output":{
+"value":40.0,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06"
+}
+},
+"use_case":{
+"value":"Our most capable model for your hardest projects, from start to finish.",
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.2-astra",
+"as_of":"2026-12-06"
+}
+},
+"third_party":[
+{
+"board":"Terminal-Bench 4.1",
+"metric":"task resolution rate, +/-95% CI (Codex, effort max)",
+"score":"62.1% +/-2.3",
+"date":"accessed 2026-12-06 (board latest entry 2026-12-02)",
+"url":"https://www.tbench.ai/"
+},
+{
+"board":"Artificial Analysis Intelligence Index v5.0.2",
+"metric":"index score at effort=max (also reported: output speed 38 tok/s; cost per index task USD 4.0)",
+"score":62,
+"date":"accessed 2026-12-06",
+"url":"https://artificialanalysis.ai/models/gpt-6-2-astra"
+},
+{
+"board":"LiveBench 2.0 (release 2026-11-06)",
+"metric":"Coding category score (0-100) [max]; Long Agentic category on same release: 70.8",
+"score":91.9,
+"date":"2026-11-06",
+"url":"https://livebench.ai/data/20261106/table.csv"
+},
+{
+"board":"Arena (formerly LMArena) WebDev leaderboard",
+"metric":"Arena score (Elo-style), config: Max",
+"score":1771,
+"date":"2026-12-04",
+"url":"https://arena.ai/leaderboard/webdev"
+}
+]
+},
+{
+"model":"gpt-6.2-sol",
+"vendor":"OpenAI",
+"matched_as":"Exact match: OpenAI API model id 'gpt-6.2-sol' (official model page exists). Confidence: high.",
+"official":{
+"release_date":{
+"value":"2026-11-17",
+"source_url":"https://developers.openai.com/api/docs/changelog",
+"as_of":"2026-12-06",
+"note":"Date of the API changelog entry announcing the model. Knowledge cutoff per model page: 2026-06-01."
+},
+"context_window":{
+"value":1050000,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+"as_of":"2026-12-06"
+},
+"max_output":{
+"value":128000,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+"as_of":"2026-12-06"
+},
+"reasoning_levels":{
+"value":[
+"low",
+"medium",
+"high",
+"xhigh",
+"max"
+],
+"source_url":"https://learn.chatgpt.com/docs/models",
+"as_of":"2026-12-06",
+"note":"Same caveat as gpt-6.2-astra: API page only states 'none' is rejected; level names from the Codex model doc."
+},
+"tools":{
+"function_calling":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+"as_of":"2026-12-06",
+"note":"Model page lists as Supported: function calling, structured outputs; Responses-API tools: web search, file search, image generation, code interpreter, hosted shell, apply patch, skills, computer use, MCP, tool search. Input: text + image."
+},
+"computer_use":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+"as_of":"2026-12-06"
+},
+"code_execution":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+"as_of":"2026-12-06",
+"note":"Listed as 'code interpreter' and 'hosted shell' tools."
+},
+"vision_input":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+"as_of":"2026-12-06",
+"note":"Input modalities: text, image."
+}
+},
+"price_per_1m":{
+"input":{
+"value":2.0,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06",
+"note":"Prompts above 272K input tokens are billed at 2x input/cached input and 1.5x output. Max input 922,000 tokens."
+},
+"cached_input":{
+"value":0.1,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06"
+},
+"output":{
+"value":10.0,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06"
+}
+},
+"use_case":{
+"value":"Our go-to model for everyday work, from coding to powering agents at scale.",
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.2-sol",
+"as_of":"2026-12-06"
+}
+},
+"third_party":[
+{
+"board":"Terminal-Bench 4.1",
+"metric":"task resolution rate, +/-95% CI (Codex)",
+"score":"61.5% +/-2.8",
+"date":"accessed 2026-12-06 (board latest entry 2026-12-02)",
+"url":"https://www.tbench.ai/"
+},
+{
+"board":"Artificial Analysis Intelligence Index v5.0.2",
+"metric":"index score at effort=max (also reported: output speed 58 tok/s; cost per index task USD 1.01)",
+"score":57,
+"date":"accessed 2026-12-06",
+"url":"https://artificialanalysis.ai/models/gpt-6-2-sol"
+},
+{
+"board":"LiveBench 2.0 (release 2026-11-06)",
+"metric":"Coding category score (0-100); Long Agentic category on same release: 63.6",
+"score":83.7,
+"date":"2026-11-06",
+"url":"https://livebench.ai/data/20261106/table.csv"
+},
+{
+"board":"Arena (formerly LMArena) WebDev leaderboard",
+"metric":"Arena score (Elo-style), config: Max",
+"score":1752,
+"date":"2026-12-04",
+"url":"https://arena.ai/leaderboard/webdev"
+}
+]
+},
+{
+"model":"gpt-6.1-terra",
+"vendor":"OpenAI",
+"matched_as":"Exact match: OpenAI API model id 'gpt-6.1-terra' (official model page exists). Confidence: high.",
+"official":{
+"release_date":{
+"value":"2026-10-26",
+"source_url":"https://developers.openai.com/api/docs/changelog",
+"as_of":"2026-12-06",
+"note":"Date of the API changelog entry announcing the model. Knowledge cutoff per model page: 2026-06-01."
+},
+"context_window":{
+"value":1050000,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+"as_of":"2026-12-06"
+},
+"max_output":{
+"value":128000,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+"as_of":"2026-12-06"
+},
+"reasoning_levels":{
+"value":[
+"none",
+"low",
+"medium",
+"high",
+"xhigh",
+"max"
+],
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+"as_of":"2026-12-06",
+"note":"Default: medium."
+},
+"tools":{
+"function_calling":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+"as_of":"2026-12-06",
+"note":"Model page lists as Supported: function calling, structured outputs; Responses-API tools: web search, file search, image generation, code interpreter, hosted shell, apply patch, skills, computer use, MCP, tool search. Input: text + image."
+},
+"computer_use":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+"as_of":"2026-12-06"
+},
+"code_execution":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+"as_of":"2026-12-06",
+"note":"Listed as 'code interpreter' and 'hosted shell' tools."
+},
+"vision_input":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+"as_of":"2026-12-06",
+"note":"Input modalities: text, image."
+}
+},
+"price_per_1m":{
+"input":{
+"value":1.0,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06",
+"note":"Prompts above 272K input tokens are billed at 2x input/cached input and 1.5x output."
+},
+"cached_input":{
+"value":0.05,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06"
+},
+"output":{
+"value":5.0,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06"
+}
+},
+"use_case":{
+"value":"A fast, efficient model for visual reasoning, precise computer use, and clear, natural writing.",
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.1-terra",
+"as_of":"2026-12-06"
+}
+},
+"third_party":[
+{
+"board":"Terminal-Bench 4.1",
+"metric":"task resolution rate, +/-95% CI (Codex)",
+"score":"53.3% +/-3.1",
+"date":"accessed 2026-12-06 (board latest entry 2026-12-02)",
+"url":"https://www.tbench.ai/"
+},
+{
+"board":"Artificial Analysis Intelligence Index v5.0.2",
+"metric":"index score at effort=top effort (also reported: output speed 54 tok/s; cost per index task USD 0.96)",
+"score":51,
+"date":"accessed 2026-12-06",
+"url":"https://artificialanalysis.ai/models/gpt-6-1-terra"
+},
+{
+"board":"LiveBench 2.0 (release 2026-11-06)",
+"metric":"Coding category score (0-100) [max]; Long Agentic category on same release: 55.3",
+"score":89.2,
+"date":"2026-11-06",
+"url":"https://livebench.ai/data/20261106/table.csv"
+},
+{
+"board":"Arena (formerly LMArena) WebDev leaderboard",
+"metric":"Arena score (Elo-style), config: Max",
+"score":1691,
+"date":"2026-12-04",
+"url":"https://arena.ai/leaderboard/webdev"
+}
+]
+},
+{
+"model":"claude-fable-5-2",
+"vendor":"Anthropic",
+"matched_as":"Exact match: Claude API model id 'claude-fable-5-2' (official model overview page exists). Confidence: high.",
+"official":{
+"release_date":{
+"value":"2026-11-09",
+"source_url":"https://platform.claude.com/docs/en/models/fable-5-2/overview",
+"as_of":"2026-12-06"
+},
+"context_window":{
+"value":1000000,
+"source_url":"https://platform.claude.com/docs/en/models/fable-5-2/overview",
+"as_of":"2026-12-06"
+},
+"max_output":{
+"value":128000,
+"source_url":"https://platform.claude.com/docs/en/models/fable-5-2/overview",
+"as_of":"2026-12-06"
+},
+"reasoning_levels":{
+"value":[
+"low",
+"medium",
+"high",
+"xhigh",
+"max"
+],
+"source_url":"https://platform.claude.com/docs/en/build-with-claude/effort",
+"as_of":"2026-12-06",
+"note":"Effort parameter; default for this model: high (thinking always on)."
+},
+"tools":{
+"function_calling":{
+"value":true,
+"source_url":"https://platform.claude.com/docs/en/models/fable-5-2/overview",
+"as_of":"2026-12-06",
+"note":"Tool use supported."
+},
+"computer_use":{
+"value":true,
+"source_url":"https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+"as_of":"2026-12-06",
+"note":"Via computer_toolset_20260801."
+},
+"code_execution":{
+"value":true,
+"source_url":"https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool",
+"as_of":"2026-12-06"
+},
+"vision_input":{
+"value":true,
+"source_url":"https://platform.claude.com/docs/en/models/fable-5-2/overview",
+"as_of":"2026-12-06",
+"note":"Input: text and image."
+}
+},
+"price_per_1m":{
+"input":{
+"value":8.0,
+"source_url":"https://platform.claude.com/docs/en/about-claude/pricing",
+"as_of":"2026-12-06",
+"note":"Cache writes: 5-minute $10, 1-hour $16 per 1M. Fast mode: $16 in / $80 out. Batch: $4 / $20."
+},
+"cached_input":{
+"value":0.2,
+"source_url":"https://platform.claude.com/docs/en/about-claude/pricing",
+"as_of":"2026-12-06",
+"note":"Cache read (hit/refresh) price."
+},
+"output":{
+"value":40.0,
+"source_url":"https://platform.claude.com/docs/en/about-claude/pricing",
+"as_of":"2026-12-06"
+}
+},
+"use_case":{
+"value":"For demanding reasoning and long-horizon agentic work",
+"source_url":"https://platform.claude.com/docs/en/models/fable-5-2/overview",
+"as_of":"2026-12-06"
+}
+},
+"third_party":[
+{
+"board":"Terminal-Bench 4.1",
+"metric":"task resolution rate, +/-95% CI (Claude Code, effort max)",
+"score":"65.8% +/-2.8",
+"date":"accessed 2026-12-06 (board latest entry 2026-12-02)",
+"url":"https://www.tbench.ai/"
+},
+{
+"board":"Artificial Analysis Intelligence Index v5.0.2",
+"metric":"index score at effort=max (also reported: output speed 110 tok/s; cost per index task USD 26.54)",
+"score":65,
+"date":"accessed 2026-12-06",
+"url":"https://artificialanalysis.ai/models/claude-fable-5-2"
+},
+{
+"board":"LiveBench 2.0 (release 2026-11-06)",
+"metric":"Coding category score (0-100) [xhigh]; Long Agentic category on same release: 82.9",
+"score":79.2,
+"date":"2026-11-06",
+"url":"https://livebench.ai/data/20261106/table.csv"
+},
+{
+"board":"Arena (formerly LMArena) WebDev leaderboard",
+"metric":"Arena score (Elo-style), config: xHigh",
+"score":1818,
+"date":"2026-12-04",
+"url":"https://arena.ai/leaderboard/webdev"
+}
+]
+},
+{
+"model":"claude-opus-5-5",
+"vendor":"Anthropic",
+"matched_as":"Exact match: Claude API model id 'claude-opus-5-5' (official model overview page exists). Confidence: high.",
+"official":{
+"release_date":{
+"value":"2026-09-22",
+"source_url":"https://platform.claude.com/docs/en/models/opus-5-5/overview",
+"as_of":"2026-12-06"
+},
+"context_window":{
+"value":1000000,
+"source_url":"https://platform.claude.com/docs/en/models/opus-5-5/overview",
+"as_of":"2026-12-06"
+},
+"max_output":{
+"value":128000,
+"source_url":"https://platform.claude.com/docs/en/models/opus-5-5/overview",
+"as_of":"2026-12-06"
+},
+"reasoning_levels":{
+"value":[
+"low",
+"medium",
+"high",
+"xhigh",
+"max"
+],
+"source_url":"https://platform.claude.com/docs/en/build-with-claude/effort",
+"as_of":"2026-12-06",
+"note":"Effort parameter; default for this model: medium."
+},
+"tools":{
+"function_calling":{
+"value":true,
+"source_url":"https://platform.claude.com/docs/en/models/opus-5-5/overview",
+"as_of":"2026-12-06",
+"note":"Tool use supported."
+},
+"computer_use":{
+"value":true,
+"source_url":"https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+"as_of":"2026-12-06",
+"note":"Via computer_toolset_20260801."
+},
+"code_execution":{
+"value":true,
+"source_url":"https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool",
+"as_of":"2026-12-06"
+},
+"vision_input":{
+"value":true,
+"source_url":"https://platform.claude.com/docs/en/models/opus-5-5/overview",
+"as_of":"2026-12-06",
+"note":"Input: text and image."
+}
+},
+"price_per_1m":{
+"input":{
+"value":4.0,
+"source_url":"https://platform.claude.com/docs/en/about-claude/pricing",
+"as_of":"2026-12-06",
+"note":"Cache writes: 5-minute $5, 1-hour $8 per 1M. Fast mode: $8 in / $40 out. Batch: $2 / $10."
+},
+"cached_input":{
+"value":0.2,
+"source_url":"https://platform.claude.com/docs/en/about-claude/pricing",
+"as_of":"2026-12-06",
+"note":"Cache read (hit/refresh) price."
+},
+"output":{
+"value":20.0,
+"source_url":"https://platform.claude.com/docs/en/about-claude/pricing",
+"as_of":"2026-12-06"
+}
+},
+"use_case":{
+"value":"For long-running agentic coding and knowledge work",
+"source_url":"https://platform.claude.com/docs/en/models/opus-5-5/overview",
+"as_of":"2026-12-06"
+}
+},
+"third_party":[
+{
+"board":"Terminal-Bench 4.1",
+"metric":"task resolution rate, +/-95% CI (Claude Code, effort max)",
+"score":"65.8% +/-3.1",
+"date":"accessed 2026-12-06 (board latest entry 2026-12-02)",
+"url":"https://www.tbench.ai/"
+},
+{
+"board":"Artificial Analysis Intelligence Index v5.0.2",
+"metric":"index score at effort=max (also reported: output speed 116 tok/s; cost per index task USD 10.04)",
+"score":59,
+"date":"accessed 2026-12-06",
+"url":"https://artificialanalysis.ai/models/claude-opus-5-5"
+},
+{
+"board":"LiveBench 2.0 (release 2026-11-06)",
+"metric":"Coding category score (0-100) [max]; Long Agentic category on same release: 72.8",
+"score":87.1,
+"date":"2026-11-06",
+"url":"https://livebench.ai/data/20261106/table.csv"
+},
+{
+"board":"Arena (formerly LMArena) WebDev leaderboard",
+"metric":"Arena score (Elo-style), config: Max",
+"score":1818,
+"date":"2026-12-04",
+"url":"https://arena.ai/leaderboard/webdev"
+}
+]
+},
+{
+"model":"claude-sonnet-5-5",
+"vendor":"Anthropic",
+"matched_as":"Exact match: Claude API model id 'claude-sonnet-5-5' (official model overview page exists). Confidence: high.",
+"official":{
+"release_date":{
+"value":"2026-09-28",
+"source_url":"https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+"as_of":"2026-12-06"
+},
+"context_window":{
+"value":1000000,
+"source_url":"https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+"as_of":"2026-12-06"
+},
+"max_output":{
+"value":128000,
+"source_url":"https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+"as_of":"2026-12-06"
+},
+"reasoning_levels":{
+"value":[
+"low",
+"medium",
+"high",
+"xhigh",
+"max"
+],
+"source_url":"https://platform.claude.com/docs/en/build-with-claude/effort",
+"as_of":"2026-12-06",
+"note":"Effort parameter; default for this model: high."
+},
+"tools":{
+"function_calling":{
+"value":true,
+"source_url":"https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+"as_of":"2026-12-06",
+"note":"Tool use supported."
+},
+"computer_use":{
+"value":true,
+"source_url":"https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool",
+"as_of":"2026-12-06",
+"note":"Via computer_toolset_20260801."
+},
+"code_execution":{
+"value":true,
+"source_url":"https://platform.claude.com/docs/en/agents-and-tools/tool-use/code-execution-tool",
+"as_of":"2026-12-06"
+},
+"vision_input":{
+"value":true,
+"source_url":"https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+"as_of":"2026-12-06",
+"note":"Input: text and image."
+}
+},
+"price_per_1m":{
+"input":{
+"value":2.0,
+"source_url":"https://platform.claude.com/docs/en/about-claude/pricing",
+"as_of":"2026-12-06",
+"note":"Cache writes: 5-minute $2.50, 1-hour $4 per 1M. Batch: $1 / $5."
+},
+"cached_input":{
+"value":0.1,
+"source_url":"https://platform.claude.com/docs/en/about-claude/pricing",
+"as_of":"2026-12-06",
+"note":"Cache read (hit/refresh) price."
+},
+"output":{
+"value":10.0,
+"source_url":"https://platform.claude.com/docs/en/about-claude/pricing",
+"as_of":"2026-12-06"
+}
+},
+"use_case":{
+"value":"The best combination of speed and intelligence",
+"source_url":"https://platform.claude.com/docs/en/models/sonnet-5-5/overview",
+"as_of":"2026-12-06"
+}
+},
+"third_party":[
+{
+"board":"Terminal-Bench 4.1",
+"metric":"task resolution rate, +/-95% CI (Claude Code, effort max)",
+"score":"63.9% +/-3.0",
+"date":"accessed 2026-12-06 (board latest entry 2026-12-02)",
+"url":"https://www.tbench.ai/"
+},
+{
+"board":"Artificial Analysis Intelligence Index v5.0.2",
+"metric":"index score at effort=max (also reported: output speed 142 tok/s; cost per index task USD 10.02)",
+"score":55,
+"date":"accessed 2026-12-06",
+"url":"https://artificialanalysis.ai/models/claude-sonnet-5-5"
+},
+{
+"board":"LiveBench 2.0 (release 2026-11-06)",
+"metric":"Coding category score (0-100); Long Agentic category on same release: 62.5",
+"score":77.2,
+"date":"2026-11-06",
+"url":"https://livebench.ai/data/20261106/table.csv"
+},
+{
+"board":"Arena (formerly LMArena) WebDev leaderboard",
+"metric":"Arena score (Elo-style), config: xHigh",
+"score":1772,
+"date":"2026-12-04",
+"url":"https://arena.ai/leaderboard/webdev"
+}
+]
+},
+{
+"model":"gemini-4-neon",
+"vendor":"Google",
+"matched_as":"Exact match: Gemini API model id 'gemini-4-neon' (official model page exists; ai.google.dev/gemini-api/docs redirects to aistudio.google.com/docs). Confidence: high.",
+"official":{
+"release_date":{
+"value":"2026-11-18",
+"source_url":"https://aistudio.google.com/docs/changelog",
+"as_of":"2026-12-06",
+"note":"General availability date per changelog."
+},
+"context_window":{
+"value":1048576,
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-neon",
+"as_of":"2026-12-06",
+"note":"Unified input+output token window."
+},
+"max_output":{
+"value":65536,
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-neon",
+"as_of":"2026-12-06",
+"note":"Default output limit 65,536; page states up to 1,048,576 with long decode enabled."
+},
+"reasoning_levels":{
+"value":[
+"low",
+"medium",
+"high",
+"xhigh"
+],
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-neon",
+"as_of":"2026-12-06",
+"note":"Thinking level parameter."
+},
+"tools":{
+"function_calling":{
+"value":true,
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-neon",
+"as_of":"2026-12-06"
+},
+"computer_use":{
+"value":true,
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-neon",
+"as_of":"2026-12-06"
+},
+"code_execution":{
+"value":true,
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-neon",
+"as_of":"2026-12-06"
+},
+"vision_input":{
+"value":true,
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-neon",
+"as_of":"2026-12-06",
+"note":"Multimodal input including images."
+}
+},
+"price_per_1m":{
+"input":{
+"value":3.0,
+"source_url":"https://aistudio.google.com/docs/pricing",
+"as_of":"2026-12-06",
+"note":"Paid tier price."
+},
+"cached_input":{
+"value":0.15,
+"source_url":"https://aistudio.google.com/docs/pricing",
+"as_of":"2026-12-06",
+"note":"Implicit caching only."
+},
+"output":{
+"value":15.0,
+"source_url":"https://aistudio.google.com/docs/pricing",
+"as_of":"2026-12-06"
+}
+},
+"use_case":{
+"value":"Frontier-level intelligence with fast end-to-end task completion across complex software engineering, knowledge work, and science workflows.",
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-neon",
+"as_of":"2026-12-06"
+}
+},
+"third_party":[
+{
+"board":"Terminal-Bench 4.1",
+"metric":"task resolution rate, +/-95% CI (effort xhigh)",
+"score":"61.2% +/-2.8",
+"date":"accessed 2026-12-06 (board latest entry 2026-12-02)",
+"url":"https://www.tbench.ai/"
+},
+{
+"board":"Artificial Analysis Intelligence Index v5.0.2",
+"metric":"index score at effort=xhigh (also reported: output speed 89 tok/s; cost per index task USD 6.44)",
+"score":62,
+"date":"accessed 2026-12-06",
+"url":"https://artificialanalysis.ai/models/gemini-4-neon"
+},
+{
+"board":"LiveBench 2.0 (release 2026-11-06)",
+"metric":"Coding category score (0-100) [xhigh]; Long Agentic category on same release: 82.6",
+"score":89.7,
+"date":"2026-11-06",
+"url":"https://livebench.ai/data/20261106/table.csv"
+},
+{
+"board":"Arena (formerly LMArena) WebDev leaderboard",
+"metric":"Arena score (Elo-style), config: xHigh",
+"score":1759,
+"date":"2026-12-04",
+"url":"https://arena.ai/leaderboard/webdev"
+}
+]
+},
+{
+"model":"gemini-4-carbon",
+"vendor":"Google",
+"matched_as":"Exact match: Gemini API model id 'gemini-4-carbon' (official model page exists; ai.google.dev/gemini-api/docs redirects to aistudio.google.com/docs). Confidence: high.",
+"official":{
+"release_date":{
+"value":"2026-11-10",
+"source_url":"https://aistudio.google.com/docs/changelog",
+"as_of":"2026-12-06",
+"note":"General availability date per changelog. Third-party boards (Artificial Analysis, Terminal-Bench) show 2026-10-28, likely the preview date; not confirmed on an official page."
+},
+"context_window":{
+"value":1048576,
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-carbon",
+"as_of":"2026-12-06",
+"note":"Unified input+output token window."
+},
+"max_output":{
+"value":65536,
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-carbon",
+"as_of":"2026-12-06",
+"note":"Default output limit 65,536; page states up to 1,048,576 with long decode enabled."
+},
+"reasoning_levels":{
+"value":[
+"low",
+"medium",
+"high"
+],
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-carbon",
+"as_of":"2026-12-06",
+"note":"Thinking level parameter."
+},
+"tools":{
+"function_calling":{
+"value":true,
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-carbon",
+"as_of":"2026-12-06"
+},
+"computer_use":{
+"value":true,
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-carbon",
+"as_of":"2026-12-06"
+},
+"code_execution":{
+"value":true,
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-carbon",
+"as_of":"2026-12-06"
+},
+"vision_input":{
+"value":true,
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-carbon",
+"as_of":"2026-12-06",
+"note":"Multimodal input including images."
+}
+},
+"price_per_1m":{
+"input":{
+"value":4.0,
+"source_url":"https://aistudio.google.com/docs/pricing",
+"as_of":"2026-12-06",
+"note":"Paid tier price; introductory pricing ended 2026-11-30. Not available on the free tier."
+},
+"cached_input":{
+"value":0.2,
+"source_url":"https://aistudio.google.com/docs/pricing",
+"as_of":"2026-12-06",
+"note":"Implicit caching only."
+},
+"output":{
+"value":20.0,
+"source_url":"https://aistudio.google.com/docs/pricing",
+"as_of":"2026-12-06"
+}
+},
+"use_case":{
+"value":"Our strongest reasoning model, built for complex software engineering, multimodal knowledge work, scientific reasoning, and cybersecurity defense.",
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-carbon",
+"as_of":"2026-12-06"
+}
+},
+"third_party":[
+{
+"board":"Terminal-Bench 4.1",
+"metric":"task resolution rate, +/-95% CI (Antigravity CLI, effort high)",
+"score":"64.5% +/-3.2",
+"date":"accessed 2026-12-06 (board latest entry 2026-12-02)",
+"url":"https://www.tbench.ai/"
+},
+{
+"board":"Artificial Analysis Intelligence Index v5.0.2",
+"metric":"index score at effort=high (also reported: output speed 55 tok/s; cost per index task USD 7.76)",
+"score":60,
+"date":"accessed 2026-12-06",
+"url":"https://artificialanalysis.ai/models/gemini-4-carbon"
+},
+{
+"board":"LiveBench 2.0 (release 2026-11-06)",
+"metric":"Coding category score (0-100); Long Agentic category on same release: 71.8",
+"score":91.0,
+"date":"2026-11-06",
+"url":"https://livebench.ai/data/20261106/table.csv"
+},
+{
+"board":"Arena (formerly LMArena) WebDev leaderboard",
+"metric":"Arena score (Elo-style), config: High",
+"score":1759,
+"date":"2026-12-04",
+"url":"https://arena.ai/leaderboard/webdev"
+}
+]
+},
+{
+"model":"gemini-4-hydrogen",
+"vendor":"Google",
+"matched_as":"Exact match: Gemini API model id 'gemini-4-hydrogen' (official model page exists; ai.google.dev/gemini-api/docs redirects to aistudio.google.com/docs). Confidence: high.",
+"official":{
+"release_date":{
+"value":"2026-11-12",
+"source_url":"https://aistudio.google.com/docs/changelog",
+"as_of":"2026-12-06",
+"note":"General availability date per changelog."
+},
+"context_window":{
+"value":1048576,
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-hydrogen",
+"as_of":"2026-12-06",
+"note":"Unified input+output token window."
+},
+"max_output":{
+"value":65536,
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-hydrogen",
+"as_of":"2026-12-06",
+"note":"Default output limit 65,536; page states up to 1,048,576 with long decode enabled."
+},
+"reasoning_levels":{
+"value":[
+"low",
+"medium",
+"high",
+"xhigh"
+],
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-hydrogen",
+"as_of":"2026-12-06",
+"note":"Thinking level parameter."
+},
+"tools":{
+"function_calling":{
+"value":true,
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-hydrogen",
+"as_of":"2026-12-06"
+},
+"computer_use":{
+"value":true,
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-hydrogen",
+"as_of":"2026-12-06"
+},
+"code_execution":{
+"value":true,
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-hydrogen",
+"as_of":"2026-12-06"
+},
+"vision_input":{
+"value":true,
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-hydrogen",
+"as_of":"2026-12-06",
+"note":"Multimodal input including images."
+}
+},
+"price_per_1m":{
+"input":{
+"value":1.5,
+"source_url":"https://aistudio.google.com/docs/pricing",
+"as_of":"2026-12-06",
+"note":"Paid tier price; a free tier also exists."
+},
+"cached_input":{
+"value":0.075,
+"source_url":"https://aistudio.google.com/docs/pricing",
+"as_of":"2026-12-06",
+"note":"Implicit caching only."
+},
+"output":{
+"value":7.5,
+"source_url":"https://aistudio.google.com/docs/pricing",
+"as_of":"2026-12-06"
+}
+},
+"use_case":{
+"value":"Brings cutting-edge intelligence to everyone, with speed and efficiency for everyday coding and agentic workflows.",
+"source_url":"https://aistudio.google.com/docs/models/gemini-4-hydrogen",
+"as_of":"2026-12-06"
+}
+},
+"third_party":[
+{
+"board":"Terminal-Bench 4.1",
+"metric":"task resolution rate, +/-95% CI (effort high)",
+"score":"56.4% +/-3.0",
+"date":"accessed 2026-12-06 (board latest entry 2026-12-02)",
+"url":"https://www.tbench.ai/"
+},
+{
+"board":"Artificial Analysis Intelligence Index v5.0.2",
+"metric":"index score at effort=xhigh (also reported: output speed 165 tok/s; cost per index task USD 3.16)",
+"score":54,
+"date":"accessed 2026-12-06",
+"url":"https://artificialanalysis.ai/models/gemini-4-hydrogen"
+},
+{
+"board":"LiveBench 2.0 (release 2026-11-06)",
+"metric":"Coding category score (0-100); Long Agentic category on same release: 61.8",
+"score":78.5,
+"date":"2026-11-06",
+"url":"https://livebench.ai/data/20261106/table.csv"
+},
+{
+"board":"Arena (formerly LMArena) WebDev leaderboard",
+"metric":"Arena score (Elo-style), config: xHigh",
+"score":1701,
+"date":"2026-12-04",
+"url":"https://arena.ai/leaderboard/webdev"
+}
+]
+},
+{
+"model":"grok-4.7",
+"vendor":"xAI",
+"matched_as":"Exact match: xAI API model id 'grok-4.7' (official model page exists; docs.x.ai redirects to docs.grok.com). Confidence: high.",
+"official":{
+"release_date":{
+"value":"2026-09-21",
+"source_url":"https://docs.grok.com/developers/release-notes",
+"as_of":"2026-12-06",
+"note":"Release notes print month and day only; the year 2026 is inferred from surrounding entries, not printed on the page."
+},
+"context_window":{
+"value":500000,
+"source_url":"https://docs.grok.com/developers/models/grok-4.7",
+"as_of":"2026-12-06"
+},
+"max_output":{
+"value":null,
+"source_url":"https://docs.grok.com/developers/models/grok-4.7",
+"as_of":"2026-12-06",
+"note":"Page states 'no text output limit'; no numeric max output is published."
+},
+"reasoning_levels":{
+"value":[
+"low",
+"medium",
+"high",
+"xhigh"
+],
+"source_url":"https://docs.grok.com/developers/models/grok-4.7",
+"as_of":"2026-12-06",
+"note":"Default: high."
+},
+"tools":{
+"function_calling":{
+"value":true,
+"source_url":"https://docs.grok.com/developers/models/grok-4.7",
+"as_of":"2026-12-06"
+},
+"computer_use":null,
+"code_execution":null,
+"vision_input":{
+"value":true,
+"source_url":"https://docs.grok.com/developers/models/grok-4.7",
+"as_of":"2026-12-06",
+"note":"Image input supported."
+}
+},
+"price_per_1m":{
+"input":{
+"value":2.0,
+"source_url":"https://docs.grok.com/developers/models/grok-4.7",
+"as_of":"2026-12-06",
+"note":"Prompts under 200k tokens. At or above 200k: $4 in / $1 cached / $12 out."
+},
+"cached_input":{
+"value":0.5,
+"source_url":"https://docs.grok.com/developers/models/grok-4.7",
+"as_of":"2026-12-06"
+},
+"output":{
+"value":6.0,
+"source_url":"https://docs.grok.com/developers/models/grok-4.7",
+"as_of":"2026-12-06"
+}
+},
+"use_case":{
+"value":"SpaceXSI's frontier model for coding, agentic tasks, and knowledge work.",
+"source_url":"https://docs.grok.com/developers/models/grok-4.7",
+"as_of":"2026-12-06"
+}
+},
+"third_party":[
+{
+"board":"Terminal-Bench 4.1",
+"metric":"task resolution rate, +/-95% CI (Grok Build, effort xhigh)",
+"score":"38.8% +/-3.6",
+"date":"accessed 2026-12-06 (board latest entry 2026-12-02)",
+"url":"https://www.tbench.ai/"
+},
+{
+"board":"Artificial Analysis Intelligence Index v5.0.2",
+"metric":"index score at effort=xhigh (also reported: output speed 83 tok/s; cost per index task USD 7.77)",
+"score":35,
+"date":"accessed 2026-12-06",
+"url":"https://artificialanalysis.ai/models/grok-4-7"
+},
+{
+"board":"LiveBench 2.0 (release 2026-11-06)",
+"metric":"Coding category score (0-100) [xhigh]; Long Agentic category on same release: 45.3",
+"score":73.1,
+"date":"2026-11-06",
+"url":"https://livebench.ai/data/20261106/table.csv"
+}
+]
+},
+{
+"model":"deepseek-v4.1-flash",
+"vendor":"DeepSeek (accessed via Tencent CodeBuddy subscription)",
+"matched_as":"Closest official model: DeepSeek API model 'deepseek-flash', currently DeepSeek-V4.1-Flash-1017 (Tencent TokenHub lists the same model as 'deepseek-v4.1-flash-1017'). Confidence: high for the model family, medium for which snapshot CodeBuddy actually serves (CodeBuddy publishes no catalog entry for this id).",
+"official":{
+"release_date":{
+"value":"2026-09-10",
+"source_url":"https://api-docs.deepseek.com/updates",
+"as_of":"2026-12-06",
+"note":"V4.1 Flash first released 2026-09-10; upgraded to snapshot -1017 on 2026-10-17."
+},
+"context_window":{
+"value":1000000,
+"source_url":"https://api-docs.deepseek.com/quick_start/pricing",
+"as_of":"2026-12-06"
+},
+"max_output":{
+"value":384000,
+"source_url":"https://api-docs.deepseek.com/quick_start/pricing",
+"as_of":"2026-12-06"
+},
+"reasoning_levels":{
+"value":[
+"disabled",
+"low",
+"high",
+"max"
+],
+"source_url":"https://api-docs.deepseek.com/guides/thinking_mode",
+"as_of":"2026-12-06",
+"note":"Thinking is on by default (default effort high) and can be disabled."
+},
+"tools":{
+"function_calling":{
+"value":true,
+"source_url":"https://api-docs.deepseek.com/quick_start/pricing",
+"as_of":"2026-12-06",
+"note":"Tool Calls and JSON output listed as supported."
+},
+"computer_use":null,
+"code_execution":null,
+"vision_input":{
+"value":true,
+"source_url":"https://api-docs.deepseek.com/quick_start/pricing",
+"as_of":"2026-12-06"
+}
+},
+"price_per_1m":{
+"input":{
+"value":0.15,
+"source_url":"https://api-docs.deepseek.com/quick_start/pricing",
+"as_of":"2026-12-06",
+"note":"Off-peak cache-miss price. Peak hours (01:00-04:00 and 06:00-10:00 UTC, Mon-Fri): $0.30. These are DeepSeek's own API prices, not what a CodeBuddy subscription charges."
+},
+"cached_input":{
+"value":0.003,
+"source_url":"https://api-docs.deepseek.com/quick_start/pricing",
+"as_of":"2026-12-06",
+"note":"Off-peak cache-hit price. Peak: $0.006."
+},
+"output":{
+"value":0.6,
+"source_url":"https://api-docs.deepseek.com/quick_start/pricing",
+"as_of":"2026-12-06",
+"note":"Off-peak. Peak: $1.20."
+}
+},
+"use_case":null
+},
+"third_party":[
+{
+"board":"Terminal-Bench 4.1",
+"metric":"task resolution rate, +/-95% CI (listed as DeepSeek V4.1 Flash 1017; Claude Code, effort max)",
+"score":"38.5% +/-3.8",
+"date":"accessed 2026-12-06 (board latest entry 2026-12-02)",
+"url":"https://www.tbench.ai/"
+},
+{
+"board":"Artificial Analysis Intelligence Index v5.0.2",
+"metric":"index score at effort=max (also reported: output speed 184 tok/s; cost per index task USD 0.6)",
+"score":32,
+"date":"accessed 2026-12-06",
+"url":"https://artificialanalysis.ai/models/deepseek-v4-1-flash-1017"
+},
+{
+"board":"LiveBench 2.0 (release 2026-11-06)",
+"metric":"Coding category score (0-100) [deepseek-v4.1-flash-1017, max]; Long Agentic category on same release: 38.8",
+"score":80.4,
+"date":"2026-11-06",
+"url":"https://livebench.ai/data/20261106/table.csv"
+},
+{
+"board":"Arena (formerly LMArena) WebDev leaderboard",
+"metric":"Arena score (Elo-style), config: listed as DeepSeek-V4.1-Flash-20261017, Max",
+"score":1660,
+"date":"2026-12-04",
+"url":"https://arena.ai/leaderboard/webdev"
+}
+]
+},
+{
+"model":"minimax-m4",
+"vendor":"MiniMax (accessed via Tencent CodeBuddy subscription)",
+"matched_as":"Closest official model: MiniMax API model 'MiniMax-M4'. Confidence: high (CodeBuddy publishes no catalog entry for this id).",
+"official":{
+"release_date":{
+"value":"2026-12-03",
+"source_url":"https://platform.minimax.io/docs/release-notes/models",
+"as_of":"2026-12-06"
+},
+"context_window":{
+"value":1000000,
+"source_url":"https://platform.minimax.io/docs/guides/text-generation",
+"as_of":"2026-12-06"
+},
+"max_output":null,
+"reasoning_levels":{
+"value":[
+"low",
+"medium",
+"high",
+"xhigh",
+"max"
+],
+"source_url":"https://platform.minimax.io/docs/guides/text-generation",
+"as_of":"2026-12-06",
+"note":"Default: max. Thinking cannot be disabled."
+},
+"tools":{
+"function_calling":{
+"value":true,
+"source_url":"https://platform.minimax.io/docs/guides/text-generation",
+"as_of":"2026-12-06",
+"note":"Tool use with interleaved thinking documented."
+},
+"computer_use":null,
+"code_execution":null,
+"vision_input":{
+"value":true,
+"source_url":"https://platform.minimax.io/docs/guides/text-generation",
+"as_of":"2026-12-06",
+"note":"Described as natively multimodal."
+}
+},
+"price_per_1m":{
+"input":{
+"value":0.8,
+"source_url":"https://platform.minimax.io/docs/guides/pricing",
+"as_of":"2026-12-06",
+"note":"International platform USD price. Mainland China platform (platform.minimax.cn): CNY 5.00 in / 0.30 cache read / 20.00 out."
+},
+"cached_input":{
+"value":0.05,
+"source_url":"https://platform.minimax.io/docs/guides/pricing",
+"as_of":"2026-12-06",
+"note":"Cache read."
+},
+"output":{
+"value":3.1,
+"source_url":"https://platform.minimax.io/docs/guides/pricing",
+"as_of":"2026-12-06"
+}
+},
+"use_case":{
+"value":"2.74T natively multimodal open-weight flagship with a 1M token context window and major advances in long-horizon coding.",
+"source_url":"https://platform.minimax.io/docs/guides/text-generation",
+"as_of":"2026-12-06"
+}
+},
+"third_party":[
+{
+"board":"Artificial Analysis Intelligence Index v5.0.2",
+"metric":"index score at effort=default (also reported: output speed 150 tok/s; cost per index task USD 1.74)",
+"score":47,
+"date":"accessed 2026-12-06",
+"url":"https://artificialanalysis.ai/models/minimax-m4"
+},
+{
+"board":"LiveBench 2.0 (release 2026-11-06)",
+"metric":"Coding category score (0-100) [max]; Long Agentic category on same release: 50.9",
+"score":79.3,
+"date":"2026-11-06",
+"url":"https://livebench.ai/data/20261106/table.csv"
+},
+{
+"board":"Arena (formerly LMArena) WebDev leaderboard",
+"metric":"Arena score (Elo-style), config: AutoEval tag on board",
+"score":1731,
+"date":"2026-12-04",
+"url":"https://arena.ai/leaderboard/webdev"
+}
+]
+},
+{
+"model":"hy4flash-free",
+"vendor":"Tencent (accessed via Tencent CodeBuddy subscription)",
+"matched_as":"The exact id 'hy4flash-free' does not appear in any official Tencent / CodeBuddy document found. Closest official model: Tencent Hunyuan 'Hy4 flash' (TokenHub model id 'hy4-flash'). Confidence: medium. The '-free' suffix presumably denotes a free quota tier inside CodeBuddy; no official page describing that tier was found.",
+"official":{
+"release_date":null,
+"context_window":{
+"value":1000000,
+"source_url":"https://cloud.tencent.com/document/product/1823/130051",
+"as_of":"2026-12-06",
+"note":"Listed as 1M context, max input 960k. Tencent Cloud doc pages sit behind a JS challenge, so these values were read through a page-summarising fetch tool (two passes, identical results) and could not be checked against raw HTML. Lower confidence than other vendors."
+},
+"max_output":{
+"value":64000,
+"source_url":"https://cloud.tencent.com/document/product/1823/130051",
+"as_of":"2026-12-06",
+"note":"Listed as 64k. Tencent Cloud doc pages sit behind a JS challenge, so these values were read through a page-summarising fetch tool (two passes, identical results) and could not be checked against raw HTML. Lower confidence than other vendors."
+},
+"reasoning_levels":{
+"value":[
+"no_think",
+"high"
+],
+"source_url":"https://huggingface.co/tencent/Hy4-flash",
+"as_of":"2026-12-06",
+"note":"From Tencent's official Hugging Face model card: reasoning_effort 'high' (default) or 'no_think'."
+},
+"tools":{
+"function_calling":{
+"value":true,
+"source_url":"https://cloud.tencent.com/document/product/1823/130051",
+"as_of":"2026-12-06",
+"note":"Tencent Cloud doc pages sit behind a JS challenge, so these values were read through a page-summarising fetch tool (two passes, identical results) and could not be checked against raw HTML. Lower confidence than other vendors."
+},
+"computer_use":null,
+"code_execution":null,
+"vision_input":{
+"value":true,
+"source_url":"https://cloud.tencent.com/document/product/1823/130051",
+"as_of":"2026-12-06",
+"note":"Listed capability: image understanding. Tencent Cloud doc pages sit behind a JS challenge, so these values were read through a page-summarising fetch tool (two passes, identical results) and could not be checked against raw HTML. Lower confidence than other vendors."
+}
+},
+"price_per_1m":{
+"input":null,
+"cached_input":null,
+"output":null
+},
+"price_per_1m_cny_tokenhub":{
+"value":{
+"input":0.5,
+"cached_input":0.02,
+"output":2,
+"currency":"CNY"
+},
+"source_url":"https://cloud.tencent.com/document/product/1823/130055",
+"as_of":"2026-12-06",
+"note":"Tencent TokenHub list price for 'hy4-flash' in CNY per 1M tokens (50% launch discount ran until 2026-11-30 12:00 Beijing time). No official USD price exists, and this is not the price of the CodeBuddy 'free' tier. Tencent Cloud doc pages sit behind a JS challenge, so these values were read through a page-summarising fetch tool (two passes, identical results) and could not be checked against raw HT"
+},
+"use_case":null
+},
+"third_party":[
+{
+"board":"Terminal-Bench 4.1",
+"metric":"task resolution rate, +/-95% CI (listed as Hy4 Flash; mini-swe-agent, reasoning none)",
+"score":"11.8% +/-2.8",
+"date":"accessed 2026-12-06 (board latest entry 2026-12-02)",
+"url":"https://www.tbench.ai/"
+},
+{
+"board":"Artificial Analysis Intelligence Index v5.0.2",
+"metric":"index score at effort=default (also reported: output speed 154 tok/s; cost per index task USD 0.0562)",
+"score":24,
+"date":"accessed 2026-12-06",
+"url":"https://artificialanalysis.ai/models/tencent-hy4-flash"
+}
+]
+},
+{
+"model":"gpt-6.1-sol",
+"vendor":"OpenAI",
+"matched_as":"Exact match: OpenAI API model id 'gpt-6.1-sol' (official model page exists). Confidence: high.",
+"official":{
+"release_date":{
+"value":"2026-09-29",
+"source_url":"https://developers.openai.com/api/docs/changelog",
+"as_of":"2026-12-06",
+"note":"Date of the API changelog entry announcing the model. Knowledge cutoff per model page: 2026-04-30."
+},
+"context_window":{
+"value":1050000,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+"as_of":"2026-12-06",
+"note":"API maximum. Codex and ChatGPT Work default to a 500K context for this model."
+},
+"max_output":{
+"value":128000,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+"as_of":"2026-12-06"
+},
+"reasoning_levels":{
+"value":[
+"low",
+"medium",
+"high",
+"xhigh",
+"max"
+],
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+"as_of":"2026-12-06",
+"note":"Default: medium."
+},
+"tools":{
+"function_calling":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+"as_of":"2026-12-06",
+"note":"Model page lists as Supported: function calling, structured outputs; Responses-API tools: web search, file search, image generation, code interpreter, hosted shell, apply patch, skills, computer use, MCP, tool search. Input: text + image."
+},
+"computer_use":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+"as_of":"2026-12-06"
+},
+"code_execution":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+"as_of":"2026-12-06",
+"note":"Listed as 'code interpreter' and 'hosted shell' tools."
+},
+"vision_input":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+"as_of":"2026-12-06",
+"note":"Input modalities: text, image."
+}
+},
+"price_per_1m":{
+"input":{
+"value":2.0,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06",
+"note":"Prompts above 272K input tokens are billed at 2x input/cached input and 1.5x output."
+},
+"cached_input":{
+"value":0.1,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06"
+},
+"output":{
+"value":10.0,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06"
+}
+},
+"use_case":{
+"value":"Use GPT-6.1 Sol for complex coding, computer use, and professional work.",
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6.1-sol",
+"as_of":"2026-12-06"
+}
+},
+"third_party":[
+{
+"board":"Terminal-Bench 4.1",
+"metric":"task resolution rate, +/-95% CI (Codex)",
+"score":"60.9% +/-3.0",
+"date":"accessed 2026-12-06 (board latest entry 2026-12-02)",
+"url":"https://www.tbench.ai/"
+},
+{
+"board":"Artificial Analysis Intelligence Index v5.0.2",
+"metric":"index score at effort=top effort (also reported: output speed 48 tok/s; cost per index task USD 1.27)",
+"score":55,
+"date":"accessed 2026-12-06",
+"url":"https://artificialanalysis.ai/models/gpt-6-1-sol"
+},
+{
+"board":"LiveBench 2.0 (release 2026-11-06)",
+"metric":"Coding category score (0-100); Long Agentic category on same release: 64.7",
+"score":82.1,
+"date":"2026-11-06",
+"url":"https://livebench.ai/data/20261106/table.csv"
+},
+{
+"board":"Arena (formerly LMArena) WebDev leaderboard",
+"metric":"Arena score (Elo-style), config: Max",
+"score":1747,
+"date":"2026-12-04",
+"url":"https://arena.ai/leaderboard/webdev"
+}
+]
+},
+{
+"model":"gpt-6-astra",
+"vendor":"OpenAI",
+"matched_as":"Exact match: OpenAI API model id 'gpt-6-astra' (official model page exists). Confidence: high.",
+"official":{
+"release_date":{
+"value":"2026-09-03",
+"source_url":"https://developers.openai.com/api/docs/changelog",
+"as_of":"2026-12-06",
+"note":"Date of the API changelog entry announcing the model. Knowledge cutoff per model page: 2026-04-30."
+},
+"context_window":{
+"value":1050000,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-astra",
+"as_of":"2026-12-06"
+},
+"max_output":{
+"value":128000,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-astra",
+"as_of":"2026-12-06"
+},
+"reasoning_levels":{
+"value":[
+"low",
+"medium",
+"high",
+"xhigh",
+"max"
+],
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-astra",
+"as_of":"2026-12-06"
+},
+"tools":{
+"function_calling":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-astra",
+"as_of":"2026-12-06",
+"note":"Model page lists as Supported: function calling, structured outputs; Responses-API tools: web search, file search, image generation, code interpreter, hosted shell, apply patch, skills, computer use, MCP, tool search. Input: text + image."
+},
+"computer_use":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-astra",
+"as_of":"2026-12-06"
+},
+"code_execution":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-astra",
+"as_of":"2026-12-06",
+"note":"Listed as 'code interpreter' and 'hosted shell' tools."
+},
+"vision_input":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-astra",
+"as_of":"2026-12-06",
+"note":"Input modalities: text, image."
+}
+},
+"price_per_1m":{
+"input":{
+"value":10.0,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06",
+"note":"Prompts above 272K input tokens are billed at 2x input/cached input and 1.5x output."
+},
+"cached_input":{
+"value":1.0,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06"
+},
+"output":{
+"value":50.0,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06"
+}
+},
+"use_case":{
+"value":"A reasoning model for complex coding and professional work.",
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-astra",
+"as_of":"2026-12-06"
+}
+},
+"third_party":[
+{
+"board":"Terminal-Bench 4.1",
+"metric":"task resolution rate, +/-95% CI (Codex)",
+"score":"60.3% +/-2.8",
+"date":"accessed 2026-12-06 (board latest entry 2026-12-02)",
+"url":"https://www.tbench.ai/"
+},
+{
+"board":"Artificial Analysis Intelligence Index v5.0.2",
+"metric":"index score at effort=top effort (also reported: output speed 44 tok/s; cost per index task USD 6.24)",
+"score":57,
+"date":"accessed 2026-12-06",
+"url":"https://artificialanalysis.ai/models/gpt-6-astra"
+},
+{
+"board":"LiveBench 2.0 (release 2026-11-06)",
+"metric":"Coding category score (0-100); Long Agentic category on same release: 74.7",
+"score":87.5,
+"date":"2026-11-06",
+"url":"https://livebench.ai/data/20261106/table.csv"
+},
+{
+"board":"Arena (formerly LMArena) WebDev leaderboard",
+"metric":"Arena score (Elo-style), config: Max",
+"score":1763,
+"date":"2026-12-04",
+"url":"https://arena.ai/leaderboard/webdev"
+}
+]
+},
+{
+"model":"gpt-6-sol",
+"vendor":"OpenAI",
+"matched_as":"Exact match: OpenAI API model id 'gpt-6-sol' (official model page exists). Confidence: high.",
+"official":{
+"release_date":{
+"value":"2026-09-22",
+"source_url":"https://developers.openai.com/api/docs/changelog",
+"as_of":"2026-12-06",
+"note":"Date of the API changelog entry announcing the model. Knowledge cutoff per model page: 2026-04-20."
+},
+"context_window":{
+"value":1050000,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-sol",
+"as_of":"2026-12-06"
+},
+"max_output":{
+"value":128000,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-sol",
+"as_of":"2026-12-06"
+},
+"reasoning_levels":{
+"value":[
+"none",
+"low",
+"medium",
+"high",
+"xhigh",
+"max"
+],
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-sol",
+"as_of":"2026-12-06",
+"note":"Default: medium."
+},
+"tools":{
+"function_calling":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-sol",
+"as_of":"2026-12-06",
+"note":"Model page lists as Supported: function calling, structured outputs; Responses-API tools: web search, file search, image generation, code interpreter, hosted shell, apply patch, skills, computer use, MCP, tool search. Input: text + image."
+},
+"computer_use":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-sol",
+"as_of":"2026-12-06"
+},
+"code_execution":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-sol",
+"as_of":"2026-12-06",
+"note":"Listed as 'code interpreter' and 'hosted shell' tools."
+},
+"vision_input":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-sol",
+"as_of":"2026-12-06",
+"note":"Input modalities: text, image."
+}
+},
+"price_per_1m":{
+"input":{
+"value":2.0,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06",
+"note":"Prompts above 272K input tokens are billed at 2x input/cached input and 1.5x output."
+},
+"cached_input":{
+"value":0.2,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06"
+},
+"output":{
+"value":10.0,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06"
+}
+},
+"use_case":{
+"value":"Built for complex coding and agentic workflows (page points to GPT-6.1 Sol as the newer Sol model).",
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-sol",
+"as_of":"2026-12-06"
+}
+},
+"third_party":[
+{
+"board":"Terminal-Bench 4.1",
+"metric":"task resolution rate, +/-95% CI (Codex)",
+"score":"50.3% +/-3.2",
+"date":"accessed 2026-12-06 (board latest entry 2026-12-02)",
+"url":"https://www.tbench.ai/"
+},
+{
+"board":"Artificial Analysis Intelligence Index v5.0.2",
+"metric":"index score at effort=max (also reported: output speed 118 tok/s; cost per index task USD 2.47)",
+"score":44,
+"date":"accessed 2026-12-06",
+"url":"https://artificialanalysis.ai/models/gpt-6-sol"
+}
+]
+},
+{
+"model":"gpt-6-luna",
+"vendor":"OpenAI",
+"matched_as":"Exact match: OpenAI API model id 'gpt-6-luna' (official model page exists). Confidence: high.",
+"official":{
+"release_date":{
+"value":"2026-09-22",
+"source_url":"https://developers.openai.com/api/docs/changelog",
+"as_of":"2026-12-06",
+"note":"Date of the API changelog entry announcing the model. Knowledge cutoff per model page: 2026-05-18."
+},
+"context_window":{
+"value":1050000,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-luna",
+"as_of":"2026-12-06"
+},
+"max_output":{
+"value":128000,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-luna",
+"as_of":"2026-12-06"
+},
+"reasoning_levels":{
+"value":[
+"none",
+"low",
+"medium",
+"high",
+"xhigh",
+"max"
+],
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-luna",
+"as_of":"2026-12-06",
+"note":"Default: medium. Codex doc: supports up to Max, not Ultra."
+},
+"tools":{
+"function_calling":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-luna",
+"as_of":"2026-12-06",
+"note":"Model page lists as Supported: function calling, structured outputs; Responses-API tools: web search, file search, image generation, code interpreter, hosted shell, apply patch, skills, computer use, MCP, tool search. Input: text + image."
+},
+"computer_use":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-luna",
+"as_of":"2026-12-06"
+},
+"code_execution":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-luna",
+"as_of":"2026-12-06",
+"note":"Listed as 'code interpreter' and 'hosted shell' tools."
+},
+"vision_input":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-luna",
+"as_of":"2026-12-06",
+"note":"Input modalities: text, image."
+}
+},
+"price_per_1m":{
+"input":{
+"value":0.1,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06",
+"note":"Prompts above 272K input tokens are billed at 2x input/cached input and 1.5x output."
+},
+"cached_input":{
+"value":0.01,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06"
+},
+"output":{
+"value":0.5,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06"
+}
+},
+"use_case":{
+"value":"Our most efficient model for focused, high-volume tasks.",
+"source_url":"https://developers.openai.com/api/docs/models/gpt-6-luna",
+"as_of":"2026-12-06"
+}
+},
+"third_party":[
+{
+"board":"Terminal-Bench 4.1",
+"metric":"task resolution rate, +/-95% CI (Codex)",
+"score":"15.2% +/-2.7",
+"date":"accessed 2026-12-06 (board latest entry 2026-12-02)",
+"url":"https://www.tbench.ai/"
+},
+{
+"board":"Artificial Analysis Intelligence Index v5.0.2",
+"metric":"index score at effort=max (also reported: output speed 149 tok/s; cost per index task USD 0.15)",
+"score":28,
+"date":"accessed 2026-12-06",
+"url":"https://artificialanalysis.ai/models/gpt-6-luna"
+},
+{
+"board":"LiveBench 2.0 (release 2026-11-06)",
+"metric":"Coding category score (0-100); Long Agentic category on same release: 24.7",
+"score":70.8,
+"date":"2026-11-06",
+"url":"https://livebench.ai/data/20261106/table.csv"
+}
+]
+},
+{
+"model":"gpt-5.6-sol",
+"vendor":"OpenAI",
+"matched_as":"Exact match: OpenAI API model id 'gpt-5.6-sol' (official model page exists). Confidence: high.",
+"official":{
+"release_date":{
+"value":"2026-07-09",
+"source_url":"https://developers.openai.com/api/docs/changelog",
+"as_of":"2026-12-06",
+"note":"Date of the API changelog entry announcing the model. Knowledge cutoff per model page: 2026-02-16."
+},
+"context_window":{
+"value":1050000,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+"as_of":"2026-12-06"
+},
+"max_output":{
+"value":128000,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+"as_of":"2026-12-06"
+},
+"reasoning_levels":{
+"value":[
+"none",
+"low",
+"medium",
+"high",
+"xhigh",
+"max"
+],
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+"as_of":"2026-12-06",
+"note":"Default: medium."
+},
+"tools":{
+"function_calling":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+"as_of":"2026-12-06",
+"note":"Model page lists as Supported: function calling, structured outputs; Responses-API tools: web search, file search, image generation, code interpreter, hosted shell, apply patch, skills, computer use, MCP, tool search. Input: text + image."
+},
+"computer_use":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+"as_of":"2026-12-06"
+},
+"code_execution":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+"as_of":"2026-12-06",
+"note":"Listed as 'code interpreter' and 'hosted shell' tools."
+},
+"vision_input":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+"as_of":"2026-12-06",
+"note":"Input modalities: text, image."
+}
+},
+"price_per_1m":{
+"input":{
+"value":5.0,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06",
+"note":"Prompts above 272K input tokens are billed at 2x input/cached input and 1.5x output."
+},
+"cached_input":{
+"value":0.5,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06"
+},
+"output":{
+"value":30.0,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06"
+}
+},
+"use_case":{
+"value":"GPT-5.6 flagship model for complex professional work",
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-sol",
+"as_of":"2026-12-06"
+}
+},
+"third_party":[
+{
+"board":"Terminal-Bench 4.1",
+"metric":"task resolution rate, +/-95% CI (Codex)",
+"score":"38.5% +/-3.8",
+"date":"accessed 2026-12-06 (board latest entry 2026-12-02)",
+"url":"https://www.tbench.ai/"
+},
+{
+"board":"Vals AI SWE-bench Verified (archived benchmark page, Mini-SWE-agent harness)",
+"metric":"% resolved",
+"score":"96.20%",
+"date":"2026-09-01",
+"url":"https://www.vals.ai/benchmarks/swebench"
+},
+{
+"board":"SWE-rebench (window 2026-05-15 to 2026-07-01, 111 problems)",
+"metric":"resolved rate +/- SEM, effort medium",
+"score":"62.3% +/-1.83",
+"date":"2026-07-01",
+"url":"https://swe-rebench.com/"
+}
+]
+},
+{
+"model":"gpt-5.6-terra",
+"vendor":"OpenAI",
+"matched_as":"Exact match: OpenAI API model id 'gpt-5.6-terra' (official model page exists). Confidence: high.",
+"official":{
+"release_date":{
+"value":"2026-07-09",
+"source_url":"https://developers.openai.com/api/docs/changelog",
+"as_of":"2026-12-06",
+"note":"Date of the API changelog entry announcing the model. Knowledge cutoff per model page: 2026-02-16."
+},
+"context_window":{
+"value":1050000,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-terra",
+"as_of":"2026-12-06"
+},
+"max_output":{
+"value":128000,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-terra",
+"as_of":"2026-12-06"
+},
+"reasoning_levels":{
+"value":[
+"none",
+"low",
+"medium",
+"high",
+"xhigh",
+"max"
+],
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-terra",
+"as_of":"2026-12-06",
+"note":"Default: medium."
+},
+"tools":{
+"function_calling":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-terra",
+"as_of":"2026-12-06",
+"note":"Model page lists as Supported: function calling, structured outputs; Responses-API tools: web search, file search, image generation, code interpreter, hosted shell, apply patch, skills, computer use, MCP, tool search. Input: text + image."
+},
+"computer_use":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-terra",
+"as_of":"2026-12-06"
+},
+"code_execution":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-terra",
+"as_of":"2026-12-06",
+"note":"Listed as 'code interpreter' and 'hosted shell' tools."
+},
+"vision_input":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-terra",
+"as_of":"2026-12-06",
+"note":"Input modalities: text, image."
+}
+},
+"price_per_1m":{
+"input":{
+"value":2.0,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06",
+"note":"Prompts above 272K input tokens are billed at 2x input/cached input and 1.5x output."
+},
+"cached_input":{
+"value":0.2,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06"
+},
+"output":{
+"value":12.0,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06"
+}
+},
+"use_case":{
+"value":"Designed for workloads that balance intelligence and cost",
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-terra",
+"as_of":"2026-12-06"
+}
+},
+"third_party":[
+{
+"board":"Terminal-Bench 4.1",
+"metric":"task resolution rate, +/-95% CI (Codex)",
+"score":"21.5% +/-3.3",
+"date":"accessed 2026-12-06 (board latest entry 2026-12-02)",
+"url":"https://www.tbench.ai/"
+},
+{
+"board":"Artificial Analysis Intelligence Index v5.0.2",
+"metric":"index score at effort=max (also reported: output speed 92 tok/s; cost per index task USD 3.73)",
+"score":32,
+"date":"accessed 2026-12-06",
+"url":"https://artificialanalysis.ai/models/gpt-5-6-terra"
+},
+{
+"board":"LiveBench 2.0 (release 2026-11-06)",
+"metric":"Coding category score (0-100); Long Agentic category on same release: 25.9",
+"score":84.2,
+"date":"2026-11-06",
+"url":"https://livebench.ai/data/20261106/table.csv"
+},
+{
+"board":"Vals AI SWE-bench Verified (archived benchmark page, Mini-SWE-agent harness)",
+"metric":"% resolved",
+"score":"95.40%",
+"date":"2026-09-01",
+"url":"https://www.vals.ai/benchmarks/swebench"
+}
+]
+},
+{
+"model":"gpt-5.6-luna",
+"vendor":"OpenAI",
+"matched_as":"Exact match: OpenAI API model id 'gpt-5.6-luna' (official model page exists). Confidence: high.",
+"official":{
+"release_date":{
+"value":"2026-07-09",
+"source_url":"https://developers.openai.com/api/docs/changelog",
+"as_of":"2026-12-06",
+"note":"Date of the API changelog entry announcing the model. Knowledge cutoff per model page: 2026-02-16."
+},
+"context_window":{
+"value":1050000,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+"as_of":"2026-12-06"
+},
+"max_output":{
+"value":128000,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+"as_of":"2026-12-06"
+},
+"reasoning_levels":{
+"value":[
+"none",
+"low",
+"medium",
+"high",
+"xhigh",
+"max"
+],
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+"as_of":"2026-12-06",
+"note":"Default: medium."
+},
+"tools":{
+"function_calling":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+"as_of":"2026-12-06",
+"note":"Model page lists as Supported: function calling, structured outputs; Responses-API tools: web search, file search, image generation, code interpreter, hosted shell, apply patch, skills, computer use, MCP, tool search. Input: text + image."
+},
+"computer_use":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+"as_of":"2026-12-06"
+},
+"code_execution":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+"as_of":"2026-12-06",
+"note":"Listed as 'code interpreter' and 'hosted shell' tools."
+},
+"vision_input":{
+"value":true,
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+"as_of":"2026-12-06",
+"note":"Input modalities: text, image."
+}
+},
+"price_per_1m":{
+"input":{
+"value":0.2,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06",
+"note":"Prompts above 272K input tokens are billed at 2x input/cached input and 1.5x output."
+},
+"cached_input":{
+"value":0.02,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06"
+},
+"output":{
+"value":1.2,
+"source_url":"https://developers.openai.com/api/docs/pricing",
+"as_of":"2026-12-06"
+}
+},
+"use_case":{
+"value":"Designed for cost-sensitive, high-volume workloads",
+"source_url":"https://developers.openai.com/api/docs/models/gpt-5.6-luna",
+"as_of":"2026-12-06"
+}
+},
+"third_party":[
+{
+"board":"Terminal-Bench 4.1",
+"metric":"task resolution rate, +/-95% CI (Codex)",
+"score":"17.6% +/-2.9",
+"date":"accessed 2026-12-06 (board latest entry 2026-12-02)",
+"url":"https://www.tbench.ai/"
+},
+{
+"board":"Artificial Analysis Intelligence Index v5.0.2",
+"metric":"index score at effort=max (also reported: output speed 97 tok/s; cost per index task USD 0.33)",
+"score":24,
+"date":"accessed 2026-12-06",
+"url":"https://artificialanalysis.ai/models/gpt-5-6-luna"
+},
+{
+"board":"Vals AI SWE-bench Verified (archived benchmark page, Mini-SWE-agent harness)",
+"metric":"% resolved",
+"score":"93.00%",
+"date":"2026-09-01",
+"url":"https://www.vals.ai/benchmarks/swebench"
+},
+{
+"board":"SWE-rebench (window 2026-05-15 to 2026-07-01, 111 problems)",
+"metric":"resolved rate +/- SEM, effort medium",
+"score":"43.6% +/-1.47",
+"date":"2026-07-01",
+"url":"https://swe-rebench.com/"
+}
+]
+},
+{
+"model":"grok-4.5",
+"vendor":"xAI",
+"matched_as":"Exact match: xAI API model id 'grok-4.5' (official model page exists; docs.x.ai redirects to docs.grok.com). Confidence: high.",
+"official":{
+"release_date":{
+"value":"2026-07-08",
+"source_url":"https://docs.grok.com/developers/release-notes",
+"as_of":"2026-12-06",
+"note":"Release notes print month and day only; the year 2026 is inferred from surrounding entries, not printed on the page. EU availability: July 17."
+},
+"context_window":{
+"value":500000,
+"source_url":"https://docs.grok.com/developers/models/grok-4.5",
+"as_of":"2026-12-06"
+},
+"max_output":null,
+"reasoning_levels":{
+"value":[
+"low",
+"medium",
+"high",
+"xhigh"
+],
+"source_url":"https://docs.grok.com/developers/models/grok-4.5",
+"as_of":"2026-12-06",
+"note":"Model page lists low/medium/high/xhigh; the release note for this model lists only low/medium/high (default high). The two official pages disagree on xhigh."
+},
+"tools":{
+"function_calling":{
+"value":true,
+"source_url":"https://docs.grok.com/developers/models/grok-4.5",
+"as_of":"2026-12-06"
+},
+"computer_use":null,
+"code_execution":null,
+"vision_input":{
+"value":true,
+"source_url":"https://docs.grok.com/developers/models/grok-4.5",
+"as_of":"2026-12-06",
+"note":"Image input supported."
+}
+},
+"price_per_1m":{
+"input":{
+"value":2.0,
+"source_url":"https://docs.grok.com/developers/models/grok-4.5",
+"as_of":"2026-12-06",
+"note":"Prompts under 200k tokens. At or above 200k: $4 in / $0.60 cached / $12 out."
+},
+"cached_input":{
+"value":0.3,
+"source_url":"https://docs.grok.com/developers/models/grok-4.5",
+"as_of":"2026-12-06"
+},
+"output":{
+"value":6.0,
+"source_url":"https://docs.grok.com/developers/models/grok-4.5",
+"as_of":"2026-12-06"
+}
+},
+"use_case":{
+"value":"SpaceXSI's intelligent coding model for agentic software, engineering, and workflow tasks.",
+"source_url":"https://docs.grok.com/developers/models/grok-4.5",
+"as_of":"2026-12-06"
+}
+},
+"third_party":[
+{
+"board":"Terminal-Bench 4.1",
+"metric":"task resolution rate, +/-95% CI (effort high)",
+"score":"12.4% +/-2.6",
+"date":"accessed 2026-12-06 (board latest entry 2026-12-02)",
+"url":"https://www.tbench.ai/"
+},
+{
+"board":"Vals AI SWE-bench Verified (archived benchmark page, Mini-SWE-agent harness)",
+"metric":"% resolved",
+"score":"86.60%",
+"date":"2026-09-01",
+"url":"https://www.vals.ai/benchmarks/swebench"
+},
+{
+"board":"SWE-rebench (window 2026-05-15 to 2026-07-01, 111 problems)",
+"metric":"resolved rate +/- SEM, effort high",
+"score":"63.8% +/-0.60",
+"date":"2026-07-01",
+"url":"https://swe-rebench.com/"
+}
+]
+},
+{
+"model":"grok-4.6",
+"vendor":"xAI",
+"matched_as":"Exact match: xAI API model id 'grok-4.6' (official model page exists; docs.x.ai redirects to docs.grok.com). Confidence: high.",
+"official":{
+"release_date":{
+"value":"2026-08-12",
+"source_url":"https://docs.grok.com/developers/release-notes",
+"as_of":"2026-12-06",
+"note":"Release notes print month and day only; the year 2026 is inferred from surrounding entries, not printed on the page."
+},
+"context_window":{
+"value":500000,
+"source_url":"https://docs.grok.com/developers/models/grok-4.6",
+"as_of":"2026-12-06"
+},
+"max_output":{
+"value":null,
+"source_url":"https://docs.grok.com/developers/models/grok-4.6",
+"as_of":"2026-12-06",
+"note":"Page states 'no text output limit'; no numeric max output is published."
+},
+"reasoning_levels":{
+"value":[
+"low",
+"medium",
+"high",
+"xhigh"
+],
+"source_url":"https://docs.grok.com/developers/models/grok-4.6",
+"as_of":"2026-12-06",
+"note":"Default: high."
+},
+"tools":{
+"function_calling":{
+"value":true,
+"source_url":"https://docs.grok.com/developers/models/grok-4.6",
+"as_of":"2026-12-06"
+},
+"computer_use":null,
+"code_execution":null,
+"vision_input":{
+"value":true,
+"source_url":"https://docs.grok.com/developers/models/grok-4.6",
+"as_of":"2026-12-06",
+"note":"Image input supported."
+}
+},
+"price_per_1m":{
+"input":{
+"value":2.0,
+"source_url":"https://docs.grok.com/developers/models/grok-4.6",
+"as_of":"2026-12-06",
+"note":"Prompts under 200k tokens. At or above 200k: $4 in / $1 cached / $12 out."
+},
+"cached_input":{
+"value":0.5,
+"source_url":"https://docs.grok.com/developers/models/grok-4.6",
+"as_of":"2026-12-06"
+},
+"output":{
+"value":6.0,
+"source_url":"https://docs.grok.com/developers/models/grok-4.6",
+"as_of":"2026-12-06"
+}
+},
+"use_case":{
+"value":"SpaceXSI's frontier model for coding, agentic tasks, and knowledge work.",
+"source_url":"https://docs.grok.com/developers/models/grok-4.6",
+"as_of":"2026-12-06",
+"note":"Same wording as the grok-4.7 page."
+}
+},
+"third_party":[
+{
+"board":"Terminal-Bench 4.1",
+"metric":"task resolution rate, +/-95% CI (effort high)",
+"score":"19.7% +/-3.1",
+"date":"accessed 2026-12-06 (board latest entry 2026-12-02)",
+"url":"https://www.tbench.ai/"
+},
+{
+"board":"Artificial Analysis Intelligence Index v5.0.2",
+"metric":"index score at effort=xhigh (also reported: output speed 75 tok/s; cost per index task USD 4.68)",
+"score":31,
+"date":"accessed 2026-12-06",
+"url":"https://artificialanalysis.ai/models/grok-4-6"
+},
+{
+"board":"LiveBench 2.0 (release 2026-11-06)",
+"metric":"Coding category score (0-100); Long Agentic category on same release: 18.7",
+"score":76.7,
+"date":"2026-11-06",
+"url":"https://livebench.ai/data/20261106/table.csv"
+},
+{
+"board":"Vals AI SWE-bench Verified (archived benchmark page, Mini-SWE-agent harness)",
+"metric":"% resolved",
+"score":"95.60%",
+"date":"2026-09-01",
+"url":"https://www.vals.ai/benchmarks/swebench"
+}
+]
+}
+],
+"not_found":[
+"hy4flash-free: exact model id not present in any official Tencent/CodeBuddy doc; matched to 'hy4-flash' with medium confidence",
+"hy4flash-free: what the CodeBuddy 'free' tier includes (quota, limits, price) - no official page found",
+"hy4flash-free: official release date (only a Tencent Cloud developer-community post with an individual byline and third-party boards say 2026-11-16)",
+"hy4flash-free: official USD price (only CNY list price on Tencent TokenHub; Artificial Analysis shows USD 0.07 / 0.28, which is third-party)",
+"hy4flash-free: official one-sentence use case; computer use; code execution",
+"CodeBuddy: official model catalog listing deepseek-v4.1-flash / minimax-m4 / hy4flash-free and their subscription cost (www.codebuddy.ai/docs/cli/models, www.workbuddy.ai/docs/cli/costs, cloud.tencent.com/document/product/1831/134445 have no such listing; codebuddy.ai release notes returned HTTP 403)",
+"minimax-m4: max_output not stated in MiniMax docs (Tencent TokenHub lists 256k for its hosted 'minimax-m4', not adopted as the vendor figure)",
+"minimax-m4: computer use; code execution (not stated)",
+"deepseek-v4.1-flash: computer use; code execution (not stated); official one-sentence use case",
+"grok-4.5 / grok-4.6 / grok-4.7: numeric max_output (4.6 and 4.7 pages say 'no text output limit'; 4.5 page says nothing)",
+"grok-4.5 / grok-4.6 / grok-4.7: computer use and per-model code execution support (the API has server-side tools incl. code execution, but per-model support is not stated)",
+"grok-4.5 / grok-4.6 / grok-4.7: release year is not printed on the xAI release notes (2026 inferred)",
+"gpt-6.2-astra / gpt-6.2-sol: explicit API reasoning-effort enum (API page only says 'none' is rejected; level names taken from the Codex doc)",
+"SWE-bench Verified official leaderboard (swebench.com): none of the 22 models listed (latest entry 2026-02-26)",
+"SWE-bench Pro (labs.scale.com/leaderboard/swe_bench_pro): none of the 22 models listed",
+"Aider Polyglot leaderboard: none of the 22 models listed (last updated 2025-11-20)",
+"METR time horizons (metr.org/time-horizons): none of the 22 models listed (page says no longer actively updated; last update 2026-09-08)",
+"Epoch AI SWE-bench Verified page: none of the 22 models listed",
+"Artificial Analysis Intelligence Index: no score for gpt-5.6-sol and grok-4.5 (pages exist, index N/A)",
+"LiveBench 2.0: gpt-6-sol, gpt-5.6-sol, gpt-5.6-luna, grok-4.5, hy4-flash not listed",
+"Terminal-Bench 4.1: minimax-m4 not listed",
+"Arena WebDev: grok-4.5 / 4.6 / 4.7, hy4-flash, gpt-6-sol, gpt-6-luna, gpt-5.6-* not listed (or not reliably readable)",
+"Arena Text leaderboard: omitted for all models - the site blocks direct download, and values below the top four differed between two reads, so none were recorded"
+],
+"notes":"Method: official fields come only from vendor docs/pricing/changelog pages; key numbers were checked against the raw downloaded page text (not just a summarised fetch) for OpenAI, Anthropic, Google, xAI, DeepSeek and MiniMax. Exceptions: (1) Tencent Cloud doc pages and (2) Arena (arena.ai) are behind bot checks that were not bypassed; their values come from a summarising fetch tool read twice with"
+}

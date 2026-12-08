@@ -1,0 +1,40 @@
+name: Butler CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: butler-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Exam Lock, Invariants & Full Gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository (with history for exam-lock diff)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run full pre-PR & invariant gate (Python + PowerShell + Node 22)
+        env:
+          DISPATCH_NO_DEVICES: "1"
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 tools/pre_pr_check.py --base "${{ github.event_name == 'pull_request' && 'origin/main' || 'HEAD~1' }}" --require-pwsh

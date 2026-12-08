@@ -1,0 +1,558 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D0D10" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Butler">
+  <title>Butler · 工作台</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <link rel="stylesheet" href="/app.css?v=20261208-v5">
+  <link rel="stylesheet" href="/file-delivery.css?v=2">
+  <script src="/file-delivery.js?v=2" defer></script>
+  <script src="/app.js?v=20261208-v5" defer></script>
+</head>
+<body data-tab="chat" data-mid="chat" data-layout="workspace">
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><circle cx="16" cy="9.3" r="1.6"/><path d="M5 21.5a11 11 0 0 1 22 0z"/><rect x="2.5" y="23" width="27" height="2.2" rx="1.1"/></g></svg>
+        <span>Butler</span>
+        <span class="live-pill" id="live-pill" title="实时连接状态"><i class="live-dot"></i><span id="live-text">连接中</span></span>
+      </div>
+
+      <div class="layout-switch" role="tablist" aria-label="视图模式">
+        <button class="layout-btn active" data-layout-btn="workspace" type="button" title="对话（⌘\\）">对话</button>
+        <button class="layout-btn" data-layout-btn="warroom" type="button" title="项目进度">项目</button>
+        <button class="layout-btn" data-layout-btn="cockpit" type="button" title="总览（⌘\\）">总览</button>
+      </div>
+
+      <div class="top-actions">
+        <button class="mini-btn" id="lang-toggle" type="button" title="Switch to English / 切换中英文">EN</button>
+        <details class="compact-menu" id="main-more">
+          <summary class="mini-btn more-summary" aria-label="更多功能"><span class="more-label">更多</span><svg class="more-chevron" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="compact-menu-items">
+            <button class="menu-mobile-only" data-layout-btn="workspace" type="button">对话</button>
+            <button class="menu-mobile-only" data-layout-btn="warroom" type="button">项目</button>
+            <button class="menu-mobile-only" data-layout-btn="cockpit" type="button">总览</button>
+            <button id="btn-vault" type="button">文件</button>
+            <button id="btn-token-hub" type="button">用量统计</button>
+            <button id="rail-digest-btn" type="button">共享摘要</button>
+            <button id="btn-arena" type="button">多模型对比</button>
+            <button id="btn-cmdk" type="button">快捷指令 <kbd>⌘K</kbd></button>
+            <button id="btn-slash-hint" type="button">对话指令 <kbd>/</kbd></button>
+            <button id="privacy-toggle" type="button" aria-pressed="false">防窥模式</button>
+            <button id="btn-install-app" type="button" hidden>安装应用</button>
+          </div>
+        </details>
+        <button class="status" id="status" type="button" aria-label="系统状态"><span class="dot"></span><span class="txt">读取中…</span></button>
+      </div>
+    </div>
+  </header>
+
+  <section id="pending-logins" class="pending-banner" hidden aria-live="assertive"></section>
+
+  <main id="main" class="cockpit">
+    <!-- 专注工作台左侧边栏（仅在 workspace 模式桌面端显示：5 大主控状态 + 跨主控时间线 + 盘面速览） -->
+    <aside class="col col-rail" id="workspace-rail" aria-label="主控会话侧栏">
+      <section class="block rail-card">
+        <div class="rail-head">
+          <h2>对话</h2>
+          <span class="head-meta" id="rail-online-meta">Mac Studio 24/7</span>
+        </div>
+        <div class="rail-list" id="rail-targets"></div>
+        <div class="rail-divider"></div>
+        <details class="rail-history">
+          <summary id="rail-timeline-title">会话动态</summary>
+          <div class="rail-timeline" id="rail-timeline"></div>
+          <button class="mini-btn" id="rail-timeline-toggle" type="button">查看更多</button>
+        </details>
+      </section>
+
+      <section class="block rail-mini-summary" id="rail-summary">
+        <div class="rail-mini-row">
+          <span class="rail-mini-lbl">待拍板</span>
+          <strong id="rail-asks-n">0</strong>
+          <button class="mini-btn" id="rail-open-cockpit" type="button">总览</button>
+        </div>
+        <div class="rail-mini-row">
+          <span class="rail-mini-lbl">7 机在线</span>
+          <strong id="rail-fleet-n">—</strong>
+          <button class="mini-btn" id="rail-tok-n" type="button" title="查看用量统计">—</button>
+        </div>
+      </section>
+    </aside>
+
+    <!-- 左栏：要你决定 + 正在做 + 最近做完 -->
+    <div class="col col-work" data-pane="work">
+      <section id="alerts" hidden></section>
+
+      <section class="block" id="asks-block">
+        <div class="block-head">
+          <h2>要你决定 <span class="count" id="asks-count"></span></h2>
+        </div>
+        <div id="asks" class="priv-mask"></div>
+      </section>
+
+      <section class="block" id="doing-block">
+        <div class="block-head">
+          <h2>正在做 <span class="count" id="doing-count"></span></h2>
+          <span class="head-meta" id="doing-meta"></span>
+        </div>
+        <ul class="list" id="doing"></ul>
+        <p class="note" id="campaigns-title" hidden></p>
+        <div id="campaigns" class="campaigns"></div>
+        <p class="note" id="queue-note"></p>
+      </section>
+
+      <section class="block done-panel" id="done-block" data-pane="done">
+        <div class="block-head">
+          <h2>最近做完 <span class="count" id="done-count"></span></h2>
+        </div>
+        <div id="done" class="priv-mask"></div>
+      </section>
+    </div>
+
+    <!-- 中栏：重型原生级多对象对话工作台 -->
+    <div class="col col-chat" data-pane="chat">
+      <div class="mid-switch" role="tablist" aria-label="右栏视图">
+        <button class="mid-tab active" data-mid-tab="chat" type="button">对话</button>
+        <button class="mid-tab" data-mid-tab="status" type="button">状态</button>
+      </div>
+
+      <section class="block chat-shell" id="chat-shell">
+        <nav class="target-bar" id="target-bar" aria-label="切换对话对象"></nav>
+
+        <div class="chat-sub" id="chat-sub">
+          <div class="chat-sub-main">
+            <div class="chat-sub-title-row">
+              <div class="chat-sub-title" id="chat-sub-title">Butler</div>
+              <span class="model-pill" id="chat-model-pill" hidden></span>
+            </div>
+            <div class="chat-sub-meta" id="chat-sub-meta">读取中…</div>
+          </div>
+          <div class="chat-sub-actions" id="chat-sub-actions"></div>
+        </div>
+
+        <div class="chat-search-bar" id="chat-search-bar" hidden>
+          <input type="search" id="chat-search-input" placeholder="搜索本对话关键词（Enter 下一条，Esc 关闭）…">
+          <span class="search-count" id="chat-search-count"></span>
+          <button class="mini-btn" id="chat-search-prev" type="button">↑</button>
+          <button class="mini-btn" id="chat-search-next" type="button">↓</button>
+          <button class="mini-btn" id="chat-search-close" type="button">关闭</button>
+        </div>
+
+        <div class="topic-strip" id="topic-strip" hidden></div>
+
+        <div class="messages-stage" id="messages-stage">
+          <div class="messages priv-mask" id="messages" aria-live="polite"></div>
+          <button class="jump-bottom" id="jump-bottom" type="button" hidden>↓ 回到最新</button>
+        </div>
+
+        <div class="drop-overlay" id="drop-overlay" hidden>松开即可上传图片或文件</div>
+
+        <div class="readonly-bar" id="readonly-bar" hidden>
+          <span class="readonly-txt" id="readonly-txt">此窗口为本机只读同步（每 1 分钟自动更新）</span>
+          <button class="mini-btn" id="readonly-to-butler" type="button">去 Butler 聊</button>
+        </div>
+
+        <form class="composer chat-composer" id="chat-form" autocomplete="off">
+          <div class="slash-menu" id="slash-menu" hidden role="listbox" aria-label="快捷斜杠指令"></div>
+          <div class="quote-chip" id="quote-chip" hidden>
+            <span class="quote-txt" id="quote-txt"></span>
+            <button type="button" id="quote-clear" aria-label="取消引用">×</button>
+          </div>
+          <div class="files" id="chat-files"></div>
+          <div class="relay-bar" id="relay-bar" hidden>
+            <label class="relay-opt"><input type="checkbox" id="forward-butler"> <span>该会话离线 · 转给 Butler 代收处理</span></label>
+          </div>
+          <div class="composer-row">
+            <label class="ghost attach" title="添加图片或文件（也支持直接粘贴截图 / 拖拽）">
+              <input type="file" id="chat-file" multiple accept="image/*,.pdf,.txt,.md,.zip,.csv,.json,.doc,.docx,.xls,.xlsx,.ppt,.pptx" hidden>
+              <span>＋</span>
+            </label>
+            <textarea id="chat-text" rows="1" placeholder="发消息…" maxlength="8000"></textarea>
+            <button class="stop-btn composer-stop" id="chat-stop" type="button" hidden title="立即停止当前执行（Esc）">■ 停止</button>
+            <button class="ghost queue-send-btn" id="chat-queue-btn" type="button" hidden title="不打断当前执行，排队等本轮跑完再处理（Alt+Enter）">排队</button>
+            <button class="primary send-btn" id="chat-send" type="submit">发送</button>
+          </div>
+          <div class="composer-foot">
+            <div class="composer-hints">
+              <button class="foot-chip is-steer-chip" id="busy-mode-toggle" type="button" hidden title="点击切换运行中按 Enter 的默认行为（立即引导 vs 排队等待）">⚡ 运行中默认：引导插话</button>
+            </div>
+            <button class="send-mode-btn" id="send-mode-toggle" type="button" title="切换发送快捷键">Enter 发送 · Shift+Enter 换行</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+    <!-- 右侧滑出 Artifact / 长方案大屏阅读抽屉 -->
+    <aside class="artifact-drawer" id="artifact-drawer" hidden aria-label="文档与方案大屏阅读">
+      <div class="artifact-head">
+        <div class="artifact-head-main">
+          <div class="artifact-kicker" id="artifact-kicker">文档审阅</div>
+          <h3 class="artifact-title" id="artifact-title">长文档预览</h3>
+        </div>
+        <div class="artifact-acts">
+          <button class="mini-btn" id="artifact-pin" type="button" hidden title="标为关键里程碑永久留存，不被定期清理">☆ 留存</button>
+          <a class="mini-btn" id="artifact-download" href="#" download hidden>⬇ 下载</a>
+          <button class="mini-btn" id="artifact-copy" type="button">复制</button>
+          <button class="mini-btn" id="artifact-close" type="button" aria-label="关闭文档抽屉">关闭 ✕</button>
+        </div>
+      </div>
+      <div class="artifact-tabs" id="artifact-tabs" hidden role="tablist" aria-label="共享摘要"></div>
+      <nav class="artifact-toc" id="artifact-toc" hidden></nav>
+      <div class="artifact-body priv-mask" id="artifact-body"></div>
+      <div class="artifact-foot" id="artifact-foot">
+        <button class="ghost" id="artifact-comment" type="button">引用并提意见</button>
+        <button class="primary" id="artifact-approve" type="button">✓ 认可方案，直接执行</button>
+      </div>
+    </aside>
+
+    <!-- 右栏：设备 + 订阅额度 + 用量 + 服务状态 -->
+    <div class="col col-status" data-pane="status">
+      <section class="block" id="fleet-block">
+        <div class="block-head">
+          <h2>设备 <span class="count" id="fleet-count"></span></h2>
+          <span class="head-meta" id="fleet-asof"></span>
+        </div>
+        <div class="fleet-grid" id="fleet"></div>
+
+      </section>
+
+      <section class="block" id="quota-block">
+        <div class="block-head">
+          <h2>订阅额度</h2>
+          <span class="head-meta" id="quota-asof"></span>
+        </div>
+        <div id="quota"></div>
+        <p class="note quota-legend">竖线为当前时间进度基准线：实条在左偏闲，超右偏快。</p>
+      </section>
+
+      <section class="block" id="token-block">
+        <div class="block-head">
+          <h2>用量</h2>
+          <span class="head-meta" id="token-asof"></span>
+        </div>
+        <div id="token-report" class="priv-mask"></div>
+      </section>
+
+      <section class="block" id="health-block">
+        <div class="block-head">
+          <h2>服务状态</h2>
+          <span class="head-meta" id="updated"></span>
+        </div>
+        <ul class="health" id="health"></ul>
+
+        <details class="advanced-settings" id="advanced-settings">
+          <summary>高级设置</summary>
+          <details class="devices-box" id="devices-box">
+            <summary>已登录设备 <span class="count" id="devices-count"></span></summary>
+            <div id="devices-list" class="devices-list"></div>
+          </details>
+
+          <div class="health-foot">
+            <button class="link" id="logout" type="button">退出当前设备</button>
+          </div>
+          <details class="ops-deck" id="ops-deck">
+            <summary>手动维护</summary>
+            <div class="ops-btns" id="ops-btns">
+              <button class="mini-btn" data-ops="cutover_claude_studio" type="button" title="检测旧 MBP 会话空闲后，无损同步 Opus/Fable 至 Mac Studio 24/7 常驻">同步 Claude 会话至 Studio</button>
+              <button class="mini-btn" data-ops="refresh_digest" type="button" title="同步会话并刷新摘要">刷新会话摘要</button>
+              <button class="mini-btn" data-ops="check_logins" type="button" title="巡检 Studio 上 Claude / Codex / Gemini / Grok / GitHub 登录态">检查登录状态</button>
+              <button class="mini-btn" data-ops="sync_tokens" type="button" title="立即执行跨 7 机增量算力账本扫描">刷新用量</button>
+              <button class="mini-btn" data-ops="restart_relays" type="button" title="重启 Studio 会话中继服务">重启会话中继</button>
+            </div>
+            <pre class="ops-output" id="ops-output" hidden></pre>
+          </details>
+        </details>
+      </section>
+    </div>
+
+    <!-- 项目进度页视图（data-layout="warroom"） -->
+    <section class="warroom-stage" id="warroom-stage" hidden aria-label="项目进度">
+      <div class="wr-header block">
+        <div class="wr-proj-tabs" id="wr-proj-tabs" role="tablist" aria-label="切换项目"></div>
+        <div class="wr-head-acts">
+          <button class="mini-btn" id="wr-open-vault-btn" type="button">项目文件</button>
+          <details class="compact-menu">
+            <summary class="mini-btn more-summary"><span class="more-label">更多</span><svg class="more-chevron" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+            <div class="compact-menu-items">
+              <button id="wr-manage-proj-btn" type="button">管理项目</button>
+              <button id="wr-refresh-btn" type="button">刷新</button>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="wr-grid" id="wr-grid"></div>
+    </section>
+  </main>
+
+  <!-- 手机竖屏底部 4 标签导航（< 760px 显示） -->
+  <nav class="tabbar" id="tabbar" aria-label="主导航">
+    <button class="tab" data-tab-btn="work" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      <span>拍板</span>
+      <em class="tab-badge" id="badge-work" hidden></em>
+    </button>
+    <button class="tab active" data-tab-btn="chat" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.5 8.5 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 8.5-8.5h.5a8.5 8.5 0 0 1 8 8v.5z"/></svg>
+      <span>对话</span>
+      <em class="tab-badge" id="badge-chat" hidden></em>
+    </button>
+    <button class="tab" data-tab-btn="status" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+      <span>状态</span>
+      <em class="tab-badge" id="badge-status" hidden></em>
+    </button>
+    <button class="tab" data-tab-btn="done" type="button">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
+      <span>已交付</span>
+    </button>
+  </nav>
+
+  <!-- Cmd+K 快捷命令与频道切换器 -->
+  <div class="cmdk-backdrop" id="cmdk-modal" hidden role="dialog" aria-modal="true" aria-label="快捷切换与指令">
+    <div class="cmdk-panel">
+      <div class="cmdk-input-wrap">
+        <input type="text" id="cmdk-input" placeholder="搜索对话或功能…" autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <div class="cmdk-list" id="cmdk-list"></div>
+    </div>
+  </div>
+
+  <!-- 跨主控一键转交弹层 -->
+  <div class="handoff-backdrop" id="handoff-modal" hidden role="dialog" aria-modal="true" aria-label="转交给其他主控">
+    <div class="handoff-panel">
+      <div class="handoff-head">
+        <h3>转交给其他主控</h3>
+        <button class="mini-btn" id="handoff-close" type="button">取消</button>
+      </div>
+      <p class="note" id="handoff-preview"></p>
+      <input type="text" id="handoff-note" class="action-note" placeholder="附带一句指示（如：请独立红队复核 / 直接按这个改）…">
+      <div class="handoff-targets" id="handoff-targets"></div>
+    </div>
+  </div>
+
+  <!-- 用量统计弹层 -->
+  <div class="tok-modal-backdrop" id="token-modal" hidden role="dialog" aria-modal="true" aria-label="用量统计">
+    <div class="tok-modal-panel">
+      <div class="tok-modal-head">
+        <div class="tok-modal-titles">
+          <div class="tok-kicker" id="tok-modal-kicker">跨设备汇总 · 重复会话已去重</div>
+          <h2>用量统计</h2>
+        </div>
+        <div class="tok-modal-head-acts">
+          <button class="mini-btn" id="tok-proj-mgr-btn" type="button" title="新增、改名或置顶主战项目（如 数据分析 / StudyApp）">管理项目</button>
+          <button class="mini-btn" id="tok-refresh-btn" type="button">刷新</button>
+          <button class="mini-btn" id="tok-close-btn" type="button">关闭 ESC</button>
+        </div>
+      </div>
+
+      <!-- 动态项目注册表配置面板（按需展开：改名、置顶 StudyApp、新增项目） -->
+      <div class="tok-proj-mgr" id="tok-proj-mgr" hidden></div>
+
+      <!-- 顶部多粒度与时间区间控制栏 -->
+      <div class="tok-toolbar">
+        <div class="tok-seg" id="tok-range-seg" role="group" aria-label="时间范围">
+          <button class="tok-seg-btn" data-range="72h" type="button">72 小时</button>
+          <button class="tok-seg-btn" data-range="7d" type="button">近 7 天</button>
+          <button class="tok-seg-btn active" data-range="30d" type="button">近 30 天</button>
+          <button class="tok-seg-btn" data-range="90d" type="button">近 90 天</button>
+          <button class="tok-seg-btn" data-range="all" type="button">全部历史</button>
+        </div>
+
+        <div class="tok-seg" id="tok-gran-seg" role="group" aria-label="聚合粒度">
+          <button class="tok-seg-btn" data-gran="hour" type="button">按小时</button>
+          <button class="tok-seg-btn active" data-gran="day" type="button">按日</button>
+          <button class="tok-seg-btn" data-gran="week" type="button">按周</button>
+          <button class="tok-seg-btn" data-gran="month" type="button">按月</button>
+        </div>
+
+        <div class="tok-seg" id="tok-metric-seg" role="group" aria-label="统计口径">
+          <button class="tok-seg-btn active" data-metric="total" type="button" title="总吞吐（新输入 + 缓存复用 + 净输出）">总 Token（含缓存）</button>
+          <button class="tok-seg-btn" data-metric="output" type="button" title="剔除 90%+ 重复读缓存水分，只看各模型真正生成的干货输出与推理 Token">输出 Token</button>
+          <button class="tok-seg-btn" data-metric="usd" type="button" title="历史估算，仅供参考；不是订阅账单或额度占比">API 估算（非账单）</button>
+        </div>
+
+        <div class="tok-seg" id="tok-stack-seg" role="group" aria-label="图表分色">
+          <button class="tok-seg-btn active" data-stack="vendor" type="button">按厂商</button>
+          <button class="tok-seg-btn" data-stack="project" type="button">按项目</button>
+          <button class="tok-seg-btn" data-stack="io" type="button">净输出 vs 缓存</button>
+        </div>
+
+        <div class="tok-dates">
+          <input type="date" id="tok-date-from" aria-label="起始日期">
+          <span>—</span>
+          <input type="date" id="tok-date-to" aria-label="结束日期">
+        </div>
+      </div>
+
+      <!-- 已选筛选条件 -->
+      <div class="tok-filters-bar" id="tok-filters-bar" hidden></div>
+
+      <div class="tok-modal-body" id="tok-modal-body">
+        <div class="tok-kpi-grid" id="tok-kpis"></div>
+
+        <div class="tok-charts-grid">
+          <section class="tok-card tok-ts-card">
+            <div class="tok-card-head">
+              <div>
+                <h3 id="tok-ts-title">用量趋势</h3>
+                <span class="tok-card-sub" id="tok-ts-sub">悬浮柱体看当日结构，点击柱体锁定下钻</span>
+              </div>
+              <div class="tok-hover-readout" id="tok-hover-readout"></div>
+            </div>
+            <div class="tok-svg-wrap" id="tok-ts-svg"></div>
+            <div class="tok-legend-row" id="tok-ts-legend"></div>
+          </section>
+
+          <section class="tok-card tok-donut-card">
+            <div class="tok-card-head">
+              <div>
+                <h3>各厂商用量</h3>
+                <span class="tok-card-sub">点击任一厂家联动过滤全盘</span>
+              </div>
+            </div>
+            <div class="tok-donut-stage" id="tok-donut-stage"></div>
+          </section>
+        </div>
+
+        <section class="tok-card tok-detail-card">
+          <div class="tok-detail-head">
+            <div class="tok-tabs" id="tok-detail-tabs" role="tablist">
+              <button class="tok-tab active" data-tab="roi" type="button">任务与用量</button>
+              <button class="tok-tab" data-tab="model" type="button">按模型</button>
+              <button class="tok-tab" data-tab="project" type="button">按项目</button>
+              <button class="tok-tab" data-tab="machine" type="button">按设备</button>
+            </div>
+            <span class="tok-card-sub" id="tok-detail-sub">实心色条为真实净输出（Output + 推理），底条为总吞吐</span>
+          </div>
+          <div class="tok-detail-body" id="tok-detail-body"></div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- 跨 7 机统一产物柜（支持定期定量自动清理 + ★ 里程碑永久保留 + 原生 PDF/图表在线预览下载） -->
+  <div class="tok-modal-backdrop" id="vault-modal" hidden role="dialog" aria-modal="true" aria-label="文件">
+    <div class="tok-modal-panel vault-panel">
+      <div class="tok-modal-head">
+        <div class="tok-modal-titles">
+          <div class="tok-kicker" id="vault-kicker">查看和下载项目文件</div>
+          <h2>文件</h2>
+        </div>
+        <div class="tok-modal-head-acts">
+          <button class="mini-btn" id="vault-purge-btn" type="button" title="立即按保留策略清理过期或超额的未标星临时文件（★ 里程碑绝不删除）">清理过期文件</button>
+          <button class="mini-btn" id="vault-refresh-btn" type="button">刷新</button>
+          <button class="mini-btn" id="vault-close-btn" type="button">关闭 ESC</button>
+        </div>
+      </div>
+      <div class="tok-toolbar vault-toolbar">
+        <div class="tok-seg" id="vault-filter-seg" role="group">
+          <button class="tok-seg-btn active" data-vfilter="all" type="button">全部文件</button>
+          <button class="tok-seg-btn" data-vfilter="pinned" type="button">★ 里程碑永久保留</button>
+          <button class="tok-seg-btn" data-vfilter="deliverable" type="button">交付文件</button>
+          <button class="tok-seg-btn" data-vfilter="upload" type="button">上传附件</button>
+        </div>
+        <select id="vault-proj-select" class="vault-select" aria-label="按项目筛选产物"></select>
+        <div class="vault-policy-bar" id="vault-policy-bar">
+          <span class="tok-card-sub">未标星自动清理：</span>
+          <select id="vault-ttl-select" class="vault-select" title="未标星文件保留天数">
+            <option value="7">超 7 天清</option>
+            <option value="14">超 14 天清</option>
+            <option value="30" selected>超 30 天清</option>
+            <option value="90">超 90 天清</option>
+          </select>
+          <select id="vault-cap-select" class="vault-select" title="未标星总容量上限">
+            <option value="200">上限 200 MB</option>
+            <option value="500" selected>上限 500 MB</option>
+            <option value="1024">上限 1 GB</option>
+            <option value="2048">上限 2 GB</option>
+          </select>
+        </div>
+      </div>
+      <div class="tok-modal-body" id="vault-body"></div>
+    </div>
+  </div>
+
+  <!-- 多模型对比弹层 -->
+  <div class="tok-modal-backdrop" id="arena-modal" hidden role="dialog" aria-modal="true" aria-label="多模型对比">
+    <div class="tok-modal-panel arena-panel">
+      <div class="tok-modal-head">
+        <div class="tok-modal-titles">
+          <div class="tok-kicker">同一问题发给多个模型独立回答，可自动汇总</div>
+          <h2 id="arena-modal-title">多模型对比</h2>
+        </div>
+        <div class="tok-modal-head-acts">
+          <button class="mini-btn" id="arena-recommend-btn" type="button" title="结合问题复杂度与剩余额度自动挑选合适的模型">推荐模型</button>
+          <button class="mini-btn" id="arena-close-btn" type="button">取消 ESC</button>
+        </div>
+      </div>
+      <div class="tok-modal-body arena-body">
+        <div class="arena-anchor-box" id="arena-anchor-box" hidden></div>
+        <div class="arena-input-row">
+          <textarea id="arena-prompt" rows="3" placeholder="输入要对比的问题、设计想法或审查要求（勾选的模型会收到同一份背景，跑完可自动汇总结论）…"></textarea>
+          <button class="primary arena-run-btn" id="arena-run-btn" type="button">开始对比</button>
+        </div>
+        <div class="arena-presets-row" id="arena-presets-row">
+          <span class="tok-card-sub">常用方案：</span>
+          <button class="mini-btn arena-preset-btn" data-preset="aesthetic6" type="button">设计 · 6 个模型</button>
+          <button class="mini-btn arena-preset-btn" data-preset="arch4" type="button">架构 · 4 个模型</button>
+          <button class="mini-btn arena-preset-btn" data-preset="duel3" type="button">方案对比</button>
+          <button class="mini-btn arena-preset-btn" data-preset="redteam3" type="button">独立审查</button>
+          <button class="mini-btn arena-preset-btn" data-preset="council4" type="button">盲评</button>
+          <button class="mini-btn arena-preset-btn" data-preset="delusional4" type="button">多轮讨论（最多 3 轮）</button>
+          <span class="tok-card-sub" id="arena-quota-asof" style="margin-left:auto"></span>
+        </div>
+        <div class="arena-rec-banner" id="arena-rec-banner" hidden></div>
+        <div class="arena-models-grid" id="arena-models-grid"></div>
+        <div class="arena-controls-row">
+          <div class="arena-mode-group">
+            <div class="tok-seg" id="arena-mode-seg" role="group">
+              <button class="tok-seg-btn active" data-amode="diverge" type="button">多份方案</button>
+              <button class="tok-seg-btn" data-amode="council" type="button">交叉评审</button>
+              <button class="tok-seg-btn" data-amode="parallel" type="button">独立方案</button>
+              <button class="tok-seg-btn" data-amode="redteam" type="button">撰写与审查</button>
+            </div>
+            <select id="arena-variants-select" class="vault-select" title="每个模型独立输出几个梯度版本">
+              <option value="3" selected>每个模型 3 份方案</option>
+              <option value="2">每个模型 2 份方案</option>
+              <option value="1">每个模型 1 份方案</option>
+            </select>
+          </div>
+          <div class="arena-opt-checks">
+            <label class="arena-cap-opt" title="各模型跑完后，自动由当前频道的主控亲自提炼融合定案与横向对照矩阵">
+              <input type="checkbox" id="arena-synthesize" checked>
+              <span>自动汇总结论</span>
+            </label>
+            <label class="arena-cap-opt">
+              <input type="checkbox" id="arena-inc-capsule" checked>
+              <span>带入共享摘要</span>
+            </label>
+          </div>
+        </div>
+        <div class="arena-results-stage" id="arena-results-stage" hidden></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 全屏图片灯箱 -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="查看大图">
+    <button class="lb-close" id="lb-close" type="button" aria-label="关闭">×</button>
+    <button class="lb-nav lb-prev" id="lb-prev" type="button" aria-label="上一张">‹</button>
+    <figure class="lb-stage">
+      <img id="lb-img" alt="">
+      <figcaption id="lb-cap"></figcaption>
+    </figure>
+    <button class="lb-nav lb-next" id="lb-next" type="button" aria-label="下一张">›</button>
+  </div>
+
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

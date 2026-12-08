@@ -1,0 +1,40 @@
+Copyright (c) 2026 Butler Authors. All Rights Reserved.
+
+========================================================================
+PUBLIC REFERENCE ARCHIVE — NO OPEN-SOURCE LICENSE GRANTED
+公开代码留档与参考声明 —— 未授予任何开源或商用许可
+========================================================================
+
+[简体中文]
+
+本仓库仅作为作者个人多智能体调度与控制面板工程实践的公开留档，方便同行与朋友查阅代码、交流架构思路。
+
+1. 允许的范围：
+   您可以直接在 GitHub 上阅读本仓库源码与文档，参考其中的工程思路独立设计自己的工具。
+
+2. 未经书面许可严禁的行为：
+   - 复制、搬运、二次分发本仓库的全部或部分源码、提示词、测试脚本或界面资源；
+   - 基于本仓库代码修改、打包或发布衍生项目；
+   - 将本仓库任何内容用于商业产品、公司内部部署、付费服务或托管 SaaS。
+
+本代码仅按“现状”公开展示，不附带任何明示或暗示担保。
+
+------------------------------------------------------------------------
+
+[English]
+
+This repository is published solely as a public archive and readable engineering
+reference of the author's multi-agent scheduling and control panel setup.
+
+1. Permitted Viewing:
+   You may read this repository on GitHub for personal study and architectural
+   reference, and implement your own tools independently from scratch.
+
+2. Prohibited Without Prior Written Permission:
+   - Copying, reproducing, or redistributing any source code, prompts, test
+     suites, or UI assets in whole or in part;
+   - Modifying, adapting, or publishing derivative works based on this codebase;
+   - Using any part of this repository in commercial products, internal company
+     systems, hosted SaaS offerings, or paid services.
+
+THE CODE IS DISPLAYED "AS IS" FOR REFERENCE ONLY, WITHOUT WARRANTY OF ANY KIND.

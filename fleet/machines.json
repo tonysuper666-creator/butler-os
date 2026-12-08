@@ -1,0 +1,561 @@
+{
+ "version": 1,
+ "updated_at": "2026-12-07T20:09:11Z",
+ "identity": "机器身份 = 守护进程编号（daemon_id）。不要用主机名：旧MBP 和 Studio 的主机名都是 Mac.lan。运行环境的备注名统一为 <机器>-<厂商>。",
+ "machines": {
+  "studio": {
+   "name": "Studio",
+   "ssh": "studio",
+   "os": "macos",
+   "arch": "arm64",
+   "ram_gb": 36,
+   "cores": 18,
+   "platforms": [
+    "apple",
+    "server",
+    "any"
+   ],
+   "caps": [
+    "xcode",
+    "ios-simulator",
+    "tart-vm",
+    "release-gate",
+    "go"
+   ],
+   "wip": 6,
+   "yield_to_owner": false,
+   "role": "苹果主工位；生产的告警、备份、续期和发版门也在这台",
+   "daemons": {
+    "00000000-0000-4000-8000-000000000001": {
+     "profile": "default",
+     "runtimes": [
+      {
+       "id": "00000000-0000-4000-8000-000000000002",
+       "provider": "antigravity",
+       "label": "Studio-antigravity"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000003",
+       "provider": "codex",
+       "label": "Studio-codex"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000004",
+       "provider": "claude",
+       "label": "Studio-claude"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000005",
+       "provider": "grok",
+       "label": "Studio-grok"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000006",
+       "provider": "mcode",
+       "label": "Studio-mcode"
+      }
+     ]
+    },
+    "00000000-0000-4000-8000-000000000007": {
+     "profile": "release-gate",
+     "runtimes": [
+      {
+       "id": "00000000-0000-4000-8000-000000000008",
+       "provider": "claude",
+       "label": "Studio-发版门-claude"
+      }
+     ]
+    }
+   },
+   "agents": [
+    "Builder-Astra-S",
+    "Builder-ClaudeG-S",
+    "Builder-M4-S",
+    "Builder-Neon",
+    "Builder-Opus",
+    "Expert-ClaudeG-S",
+    "Lead-Hydrogen",
+    "QA-ClaudeG-S",
+    "QA-M4-S",
+    "QA-Neon-S",
+    "QA-Sol-S",
+    "Release-Opus"
+   ],
+   "vendors": [
+    "antigravity",
+    "claude",
+    "codex",
+    "mcode",
+    "minimax"
+   ],
+   "squad": {
+    "id": "00000000-0000-4000-8000-000000000009",
+    "name": "Studio小队",
+    "leader": "Lead-Hydrogen"
+   }
+  },
+  "oldmbp": {
+   "name": "旧MBP",
+   "ssh": "oldmbp",
+   "os": "macos",
+   "arch": "arm64",
+   "ram_gb": 48,
+   "cores": 18,
+   "platforms": [
+    "apple",
+    "server",
+    "any"
+   ],
+   "caps": [
+    "xcode",
+    "ios-simulator",
+    "ios-device",
+    "tart-vm",
+    "go"
+   ],
+   "wip": 6,
+   "yield_to_owner": true,
+   "role": "苹果第二工位；总控重启从它取签名历史，它关机或没登录时总控起不来（备份和快照已在 Studio；TON-2559 统一后不再是生产依赖）",
+   "daemons": {
+    "00000000-0000-4000-8000-000000000010": {
+     "profile": "default",
+     "runtimes": [
+      {
+       "id": "00000000-0000-4000-8000-000000000011",
+       "provider": "codex",
+       "label": "旧MBP-codex"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000012",
+       "provider": "grok",
+       "label": "旧MBP-grok"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000013",
+       "provider": "claude",
+       "label": "旧MBP-claude"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000014",
+       "provider": "codebuddy",
+       "label": "旧MBP-codebuddy"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000015",
+       "provider": "antigravity",
+       "label": "旧MBP-antigravity"
+      }
+     ]
+    },
+    "00000000-0000-4000-8000-000000000016": {
+     "profile": "team",
+     "runtimes": [
+      {
+       "id": "00000000-0000-4000-8000-000000000017",
+       "provider": "codebuddy",
+       "label": "旧MBP-team-codebuddy"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000018",
+       "provider": "codex",
+       "label": "旧MBP-team-codex"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000019",
+       "provider": "antigravity",
+       "label": "旧MBP-team-antigravity"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000020",
+       "provider": "grok",
+       "label": "旧MBP-team-grok"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000021",
+       "provider": "claude",
+       "label": "旧MBP-team-claude"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000022",
+       "provider": "mcode",
+       "label": "旧MBP-team-mcode"
+      }
+     ]
+    }
+   },
+   "agents": [
+    "Builder-Astra-M",
+    "Builder-M4-M",
+    "Draft-Grok-M",
+    "Draft-Grok46",
+    "QA-ClaudeG-M",
+    "QA-Grok-M",
+    "QA-Neon-M",
+    "QA-Sol-M",
+    "Runner-Hydrogen"
+   ],
+   "vendors": [
+    "antigravity",
+    "codex",
+    "grok",
+    "mcode",
+    "minimax"
+   ],
+   "squad": {
+    "id": "00000000-0000-4000-8000-000000000023",
+    "name": "旧MBP小队",
+    "leader": "Lead-Hydrogen"
+   }
+  },
+  "newmbp": {
+   "name": "新MBP",
+   "ssh": "newmbp",
+   "os": "macos",
+   "arch": "arm64",
+   "ram_gb": 48,
+   "cores": 18,
+   "platforms": [
+    "server",
+    "any"
+   ],
+   "caps": [],
+   "wip": 4,
+   "yield_to_owner": true,
+   "role": "苹果备用工位（装 Xcode 后可接 iOS）",
+   "daemons": {
+    "00000000-0000-4000-8000-000000000024": {
+     "profile": "default",
+     "runtimes": [
+      {
+       "id": "00000000-0000-4000-8000-000000000025",
+       "provider": "codex",
+       "label": "新MBP-codex"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000026",
+       "provider": "antigravity",
+       "label": "新MBP-antigravity"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000027",
+       "provider": "claude",
+       "label": "新MBP-claude"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000028",
+       "provider": "grok",
+       "label": "新MBP-grok"
+      }
+     ]
+    }
+   },
+   "agents": [
+    "Burst-Sol-N",
+    "Draft-Grok-N",
+    "QA-Neon-N",
+    "QA-Sonnet-N"
+   ],
+   "vendors": [
+    "antigravity",
+    "claude",
+    "codex",
+    "grok"
+   ],
+   "squad": {
+    "id": "00000000-0000-4000-8000-000000000029",
+    "name": "新MBP小队",
+    "leader": "Lead-Hydrogen"
+   }
+  },
+  "winbox": {
+   "name": "WinBox",
+   "ssh": "winbox",
+   "os": "windows",
+   "arch": "x64",
+   "ram_gb": 32,
+   "cores": 16,
+   "platforms": [
+    "windows",
+    "android",
+    "server",
+    "any"
+   ],
+   "caps": [
+    "dotnet",
+    "android-build",
+    "android-emulator",
+    "windows-real-machine",
+    "desktop-ui",
+    "go"
+   ],
+   "wip": 8,
+   "yield_to_owner": false,
+   "role": "Windows x64 与安卓主工位（Butler-Desktop-Bridge 已连通桌面会话）",
+   "daemons": {
+    "00000000-0000-4000-8000-000000000030": {
+     "profile": "default",
+     "runtimes": [
+      {
+       "id": "00000000-0000-4000-8000-000000000031",
+       "provider": "claude",
+       "label": "WinBox-claude"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000032",
+       "provider": "codex",
+       "label": "WinBox-codex"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000033",
+       "provider": "codebuddy",
+       "label": "WinBox-codebuddy"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000034",
+       "provider": "grok",
+       "label": "WinBox-grok"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000035",
+       "provider": "antigravity",
+       "label": "WinBox-antigravity"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000036",
+       "provider": "mcode",
+       "label": "WinBox-mcode"
+      }
+     ]
+    }
+   },
+   "agents": [
+    "Architect-Opus",
+    "Builder-Astra",
+    "Builder-ClaudeG-W",
+    "Builder-M4-W",
+    "Builder-Neon-W",
+    "Builder-Sol-W",
+    "Builder-Sonnet-W",
+    "Builder-Terra",
+    "Chore-Hunyuan",
+    "Coder-DeepSeek",
+    "Draft-Grok",
+    "Draft-Grok46-W",
+    "Expert-Astra",
+    "QA-Astra",
+    "QA-ClaudeG-W",
+    "QA-Grok-W",
+    "QA-Neon-W",
+    "QA-Sonnet",
+    "Reviewer-Kimi",
+    "Sage-Fable"
+   ],
+   "vendors": [
+    "antigravity",
+    "claude",
+    "codebuddy",
+    "codex",
+    "grok",
+    "mcode",
+    "minimax"
+   ],
+   "squad": {
+    "id": "00000000-0000-4000-8000-000000000037",
+    "name": "WinBox小队",
+    "leader": "Lead-Hydrogen"
+   }
+  },
+  "tonii": {
+   "name": "5090",
+   "ssh": "tonii",
+   "os": "windows",
+   "arch": "x64",
+   "ram_gb": 32,
+   "cores": 16,
+   "platforms": [
+    "windows",
+    "any"
+   ],
+   "caps": [
+    "dotnet",
+    "gpu-rtx5090",
+    "windows-real-machine"
+   ],
+   "wip": 4,
+   "yield_to_owner": true,
+   "role": "Windows x64 第二工位，兼显卡任务",
+   "daemons": {
+    "00000000-0000-4000-8000-000000000038": {
+     "profile": "default",
+     "runtimes": [
+      {
+       "id": "00000000-0000-4000-8000-000000000039",
+       "provider": "codex",
+       "label": "5090-codex"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000040",
+       "provider": "antigravity",
+       "label": "5090-antigravity"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000041",
+       "provider": "claude",
+       "label": "5090-claude"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000042",
+       "provider": "grok",
+       "label": "5090-grok"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000043",
+       "provider": "codebuddy",
+       "label": "5090-codebuddy"
+      }
+     ]
+    }
+   },
+   "agents": [
+    "Compute-Astra-T",
+    "Draft-Grok-T",
+    "QA-Neon-T",
+    "QA-Sonnet-T"
+   ],
+   "vendors": [
+    "antigravity",
+    "claude",
+    "codex",
+    "grok"
+   ],
+   "squad": {
+    "id": "00000000-0000-4000-8000-000000000044",
+    "name": "5090小队",
+    "leader": "Lead-Hydrogen"
+   }
+  },
+  "zenbook": {
+   "name": "骁龙本",
+   "ssh": "zenbook",
+   "os": "windows",
+   "arch": "arm64",
+   "ram_gb": 48,
+   "cores": 18,
+   "platforms": [
+    "windows",
+    "any"
+   ],
+   "caps": [
+    "dotnet-arm64",
+    "windows-arm64-real-machine",
+    "desktop-ui"
+   ],
+   "wip": 3,
+   "yield_to_owner": true,
+   "role": "Windows ARM64 原生测试",
+   "daemons": {
+    "00000000-0000-4000-8000-000000000045": {
+     "profile": "default",
+     "runtimes": [
+      {
+       "id": "00000000-0000-4000-8000-000000000046",
+       "provider": "codex",
+       "label": "骁龙本-codex"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000047",
+       "provider": "antigravity",
+       "label": "骁龙本-antigravity"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000048",
+       "provider": "codebuddy",
+       "label": "骁龙本-codebuddy"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000049",
+       "provider": "claude",
+       "label": "骁龙本-claude"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000050",
+       "provider": "grok",
+       "label": "骁龙本-grok"
+      }
+     ]
+    }
+   },
+   "agents": [
+    "Builder-Sol-Z",
+    "Draft-Grok-Z",
+    "QA-Neon-Z",
+    "QA-Sonnet-Z"
+   ],
+   "vendors": [
+    "antigravity",
+    "claude",
+    "codex",
+    "grok"
+   ],
+   "squad": {
+    "id": "00000000-0000-4000-8000-000000000051",
+    "name": "骁龙本小队",
+    "leader": "Lead-Hydrogen"
+   }
+  },
+  "macmini": {
+   "name": "mini",
+   "ssh": "macmini",
+   "os": "macos",
+   "arch": "arm64",
+   "ram_gb": 16,
+   "cores": 12,
+   "platforms": [
+    "any"
+   ],
+   "caps": [
+    "mini-sandbox-jobs"
+   ],
+   "wip": 2,
+   "yield_to_owner": false,
+   "role": "文档、调研、沙箱任务；不跑虚拟机",
+   "daemons": {
+    "00000000-0000-4000-8000-000000000052": {
+     "profile": "default",
+     "runtimes": [
+      {
+       "id": "00000000-0000-4000-8000-000000000053",
+       "provider": "codex",
+       "label": "mini-codex"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000054",
+       "provider": "antigravity",
+       "label": "mini-antigravity"
+      },
+      {
+       "id": "00000000-0000-4000-8000-000000000055",
+       "provider": "grok",
+       "label": "mini-grok"
+      }
+     ]
+    }
+   },
+   "agents": [
+    "Editor-Carbon",
+    "Mika-Sol",
+    "Scout-Grok"
+   ],
+   "vendors": [
+    "antigravity",
+    "codex",
+    "grok"
+   ],
+   "squad": {
+    "id": "00000000-0000-4000-8000-000000000056",
+    "name": "mini小队",
+    "leader": "Lead-Hydrogen"
+   }
+  }
+ }
+}

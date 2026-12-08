@@ -1,0 +1,13 @@
+[
+  {"id":"anthropics/skills#frontend-design","source":"https://github.com/anthropics/skills/tree/main/skills/frontend-design","licence":"逐技能核对","why":"界面审美、视觉层级和原创设计；用现有OrbitApp样机做盲评，不以风格复杂度计分","priority":1,"baseline":"现有 Carbon 设计流程；同一需求、同一模型；可读性与任务完成率必须不降"},
+  {"id":"vercel-labs/agent-skills#web-design-guidelines","source":"https://github.com/vercel-labs/agent-skills/tree/main/skills/web-design-guidelines","licence":"逐技能核对","why":"将审美判断与可访问性、交互、响应式检查分离；验证能否发现实际 UI 缺陷","priority":2,"baseline":"现有 UI 验收清单；仅本地、固定版本的规则文件，不动态执行在线指令"},
+  {"id":"dequelabs/axe-core","source":"https://github.com/dequelabs/axe-core","licence":"MPL-2.0","why":"自动发现对比度、可访问名称等可测缺陷；与 Playwright 组合而非替换浏览器工具","priority":3,"baseline":"现有网页截图/人工验收；固定无敏感数据的 UI 夹具"},
+  {"id":"agentskills/agentskills","source":"https://github.com/agentskills/agentskills","licence":"Apache-2.0","why":"官方规范校验与渐进加载；对比现有静态检查，避免多装一套技能管理器","priority":4,"baseline":"本仓库 skill_lab 的有界检查，使用合法与非法的合成 SKILL.md 夹具"},
+  {"id":"vercel-labs/skills","source":"https://github.com/vercel-labs/skills","licence":"MIT","why":"技能锁定、来源追踪、精确更新；仅试可审计的管理功能，不允许批量全局安装","priority":5,"baseline":"现有多厂技能目录和版本指纹；独立临时 HOME"},
+  {"id":"vercel-labs/agent-skills#react-best-practices","source":"https://github.com/vercel-labs/agent-skills/tree/main/skills/react-best-practices","licence":"逐技能核对","why":"React 前端性能和渲染知识；只在有 React 的项目启用，不向原生端灌入","priority":6,"baseline":"同一 React 任务和性能测试，测瓶颈、质量、时间、token"},
+  {"id":"devcontainers/cli","source":"https://github.com/devcontainers/cli","licence":"MIT","why":"可复现 Linux 环境配方；在 WinBox 的独立实验环境比较冷启动与重建时间","priority":7,"baseline":"现有项目安装说明与独立工作目录；容器不足以隔离不可信代码"},
+  {"id":"jdx/mise","source":"https://github.com/jdx/mise","licence":"MIT","why":"每个项目固定工具链和复现版本；不修改全局 shell 和现有客户端更新器","priority":8,"baseline":"现有项目自带工具链配置"},
+  {"id":"astral-sh/uv","source":"https://github.com/astral-sh/uv","licence":"Apache-2.0 OR MIT","why":"Python 环境锁定和构建效率；已有 uv 的项目使用原配置，不强制迁移","priority":9,"baseline":"相同 Python 依赖锁定与构建测试、冷暖缓存分开"},
+  {"id":"ast-grep/ast-grep","source":"https://github.com/ast-grep/ast-grep","licence":"MIT","why":"结构化代码检索与机械重构；与 git grep、ripgrep、现有语言工具比较","priority":10,"baseline":"固定测试仓库与有金标准的检索任务；不修改真实生产代码"},
+  {"id":"storybookjs/storybook","source":"https://github.com/storybookjs/storybook","licence":"MIT","why":"组件状态、视觉回归和设计交接；仅在复用价值超过维护开销的网页项目试用","priority":11,"baseline":"现有 UI 样机与截图测试"}
+]

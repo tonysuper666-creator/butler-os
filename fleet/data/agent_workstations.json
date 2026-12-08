@@ -1,0 +1,9 @@
+{
+  "version":1,
+  "policy":"建议角色和初始资源护栏；不覆盖 machines.json 的实跑能力及并发，不自动配置系统或启动 VM。",
+  "machines":{
+    "studio":{"role":"控制面、主控、真机、共享产物","preferred_work":["coordination","artifact","real-device","light-native"],"reserve_ram_gib":16,"proposed_guest_slots":1,"proposed_guest_ram_gib":12,"needs_review":["控制面响应和内存压力实测"]},
+    "oldmbp":{"role":"Mac 原生重构建、模拟器、Tart 隔离验收","preferred_work":["mac-native","ios-simulator","mac-isolated"],"reserve_ram_gib":12,"proposed_guest_slots":1,"proposed_guest_ram_gib":12,"needs_review":["team 实际执行账户自检","雷电网桥地址和直连 SSH 恢复","现有 CI 槽位与黄金镜像实跑"]},
+    "winbox":{"role":"Windows x64 原生、Android、授权桌面、候选 Linux 工位","preferred_work":["windows-native","android","desktop-qa","linux-pilot"],"reserve_ram_gib":12,"proposed_guest_slots":1,"proposed_guest_ram_gib":10,"needs_review":["WSL2 发行版与真实构建尚未验证","桌面执行身份与 VM 管理能力自检","专用工作盘用途核实"]}
+  }
+}

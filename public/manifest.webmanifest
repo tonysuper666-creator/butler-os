@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Butler · 全主控工作台",
+  "short_name": "Butler",
+  "description": "多会话工作台与任务总览",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "background_color": "#0D0D10",
+  "theme_color": "#0D0D10",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ],
+  "shortcuts": [
+    { "name": "专注对话工作台", "short_name": "对话工作台", "url": "/#workspace" },
+    { "name": "三栏总览", "short_name": "总览", "url": "/#cockpit" }
+  ]
+}

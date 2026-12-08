@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0D0D10" media="(prefers-color-scheme: dark)">
+  <meta name="robots" content="noindex">
+  <title>登录 · Butler</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <link rel="stylesheet" href="/app.css?v=20261205-v11">
+  <script src="/login.js?v=20261205-v11" defer></script>
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <img class="logo big" src="/icon.svg" alt="">
+    <h1>Butler</h1>
+    <p id="msg">免密码登录。点一下按钮，手机 Telegram 会弹出批准按钮；点「批准」后当前浏览器自动进入，不用跳转外部浏览器。</p>
+
+    <div id="stage-init">
+      <input class="device-input" id="device-hint" type="text" maxlength="32" autocomplete="off" placeholder="设备备注（选填，如 5090 / 新 MBP / Fold 8）">
+      <button class="primary wide" id="req-btn" type="button">发送登录请求</button>
+    </div>
+
+    <div id="stage-wait" class="wait-box" hidden>
+      <div class="wait-badge"><span class="pulse-dot"></span><span id="wait-status">等待手机批准…</span></div>
+      <div class="code-label">核对码</div>
+      <div class="code-digits" id="wait-code">----</div>
+      <div class="wait-device" id="wait-device"></div>
+      <div class="wait-timer" id="wait-timer"></div>
+      <p class="wait-tip">在手机 Telegram 或任一已登录的 Butler 页面点击「批准登录」，此页面将在 1 秒内自动登录。</p>
+      <button class="ghost wide" id="retry-btn" type="button" hidden>重新发起请求</button>
+    </div>
+
+    <p class="note" id="hint"></p>
+
+    <details class="legacy-login">
+      <summary>收不到按钮？改用传统登录链接</summary>
+      <button class="ghost wide" id="legacy-btn" type="button">发送一次性登录链接到 Telegram</button>
+    </details>
+  </main>
+</body>
+</html>

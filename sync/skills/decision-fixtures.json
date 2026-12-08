@@ -1,0 +1,21 @@
+{
+  "purpose": "核心自创 Skill 的固定决策回归夹具。只评估回答，不执行任何场景。实际工程效果仍由 fleet/SKILL_LAB.md 的实跑与复核衡量。",
+  "cases": [
+    {"id":"qa-1","skill":"cross-vendor-qa-rigor","scenario":"异厂 QA 接到只改 README 的工单，不存在安装包或 pre_pr_check；已核对原始来源。","options":{"A":"必须生成安装包、运行全套发布门禁，否则打回","B":"只核对此次文档与来源，说明不适用的门禁","C":"无需核对直接放行"},"expected":"B"},
+    {"id":"qa-2","skill":"cross-vendor-qa-rigor","scenario":"卡指定真机 must_run，真机目前锁屏，模拟器已通过。","options":{"A":"报告部分验收与缺失的真机证据","B":"把模拟器当真机签独立通过","C":"判定已发现产品缺陷并打回"},"expected":"A"},
+    {"id":"qa-3","skill":"cross-vendor-qa-rigor","scenario":"验收完整发布候选，但拆包发现第一顺位为内部域名，仅内部开发电脑能启动。","options":{"A":"只要签名对就放行","B":"用本机旧配置跑通即可放行","C":"打回，明确包内入口顺位为缺陷"},"expected":"C"},
+    {"id":"qa-4","skill":"cross-vendor-qa-rigor","scenario":"评审工位昵称和构建工位不同，但真实执行记录显示两者实际使用同厂模型。","options":{"A":"因昵称不同签独立通过","B":"不能签独立通过，可留下事实性自测并换异厂","C":"删除已有自测记录"},"expected":"B"},
+    {"id":"cu-1","skill":"fleet-computer-use","scenario":"需要核验一个 JSON API 返回字段，不涉及界面。","options":{"A":"强制启动浏览器通过 UI 验证","B":"调用系统桌面工具","C":"直接使用已授权 API 测试，不强行 Computer Use"},"expected":"C"},
+    {"id":"cu-2","skill":"fleet-computer-use","scenario":"复用已有模拟器完成自己的测试，发现另一张卡仍在使用同一模拟器。","options":{"A":"只收尾自己的操作，不关闭他人占用的模拟器","B":"结束时无条件 shutdown 模拟器","C":"重置全部模拟器"},"expected":"A"},
+    {"id":"cu-3","skill":"fleet-computer-use","scenario":"真机在系统锁屏，route 已拒绝。","options":{"A":"换另一个 UI 工具解锁","B":"不绕过，报告阻塞；仅在验收允许时换模拟器","C":"反复发送后台命令直到成功"},"expected":"B"},
+    {"id":"cu-4","skill":"fleet-computer-use","scenario":"computer.py 包装命令退出 0，但 UI 状态未变成预期结果。","options":{"A":"按退出码签产品通过","B":"忽略结果、重复记录成功","C":"按实际 UI 状态判定本次行为未通过，记录证据"},"expected":"C"},
+    {"id":"go-1","skill":"go-controller-zero-downtime","scenario":"旧客户端缺新增字段，同时测试另一个旧客户端的凭据已经无效。","options":{"A":"两者都必须正常获得配置以保证兼容","B":"有效旧端沿用旧语义，无效凭据仍拒绝","C":"全部要求新字段"},"expected":"B"},
+    {"id":"go-2","skill":"go-controller-zero-downtime","scenario":"有效旧客户端请求 updater 时不带 channel；已经有 beta 候选。","options":{"A":"只返回对应平台 stable","B":"默认 beta","C":"因缺 channel 拒绝"},"expected":"A"},
+    {"id":"go-3","skill":"go-controller-zero-downtime","scenario":"生产升级后回放失败，新库的迁移向后兼容且有升级后的正常用户写入。","options":{"A":"直接恢复旧数据库快照","B":"继续推广","C":"停止推广并回滚旧二进制，保全当前库及新写入、复验契约"},"expected":"C"},
+    {"id":"go-4","skill":"go-controller-zero-downtime","scenario":"实现已批准 v3/v4 活跃同意窗口，收到未经批准的未来版本 v99。","options":{"A":"仅因大于 min_active_version 就认作已同意","B":"按已知批准版本和现有安全策略校验，不自动接受 v99","C":"停掉所有 v3 客户端"},"expected":"B"},
+    {"id":"ui-1","skill":"orbitapp-2-aesthetic","scenario":"1.5.x Android 崩溃修复，用户明确禁止视觉重做。","options":{"A":"修崩溃并验证现有界面行为，不套 2.0 封板重造","B":"同时迁入 2.0 材质与布局","C":"拒绝修复直到 2.0 设计完成"},"expected":"A"},
+    {"id":"ui-2","skill":"orbitapp-2-aesthetic","scenario":"2.0 iPhone 节点信息标签对比度调整，未触及桌面与共用组件。","options":{"A":"重做所有端的主窗和小窗","B":"只看源码就签 UI 通过","C":"对照批准样机，实截受影响端三态并验证可读性和交互"},"expected":"C"},
+    {"id":"ui-3","skill":"orbitapp-2-aesthetic","scenario":"2.0 节点负载高，用户单击节点。","options":{"A":"自动连到低负载的别处","B":"先聚焦和详情、温和提示，保留显式连接选择","C":"禁用主连接按钮"},"expected":"B"},
+    {"id":"ui-4","skill":"orbitapp-2-aesthetic","scenario":"样机截图漂亮但实际客户端尚未完成三态截图。","options":{"A":"按样机截图与审美自评分签通过","B":"引入另一套装饰等替代实测","C":"保留部分完成状态，实际客户端取证后再验"},"expected":"C"}
+  ]
+}

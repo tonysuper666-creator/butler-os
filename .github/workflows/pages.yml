@@ -1,0 +1,59 @@
+name: Deploy Interactive Preview Page
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build live interactive static preview bundle
+        run: |
+          mkdir -p _site/assets
+          cp -r public/* _site/
+          cp site/demo-standalone.js _site/demo-standalone.js
+          cp assets/*.png _site/assets/
+          python3 - << 'PY'
+          import pathlib
+          p = pathlib.Path("_site/index.html")
+          h = p.read_text(encoding="utf-8")
+          for asset in ("manifest.webmanifest", "icon.svg", "icon-180.png", "app.css", "file-delivery.css", "file-delivery.js", "app.js"):
+              h = h.replace(f'"/{asset}', f'"./{asset}')
+          # Inject standalone mock API before app.js and add subtle GitHub source link in top brand bar
+          h = h.replace('<script src="./app.js', '<script src="./demo-standalone.js"></script>\n  <script src="./app.js')
+          h = h.replace(
+              '<span class="live-pill" id="live-pill" title="实时连接状态"><i class="live-dot"></i><span id="live-text">连接中</span></span>',
+              '<span class="live-pill" id="live-pill" title="实时连接状态"><i class="live-dot"></i><span id="live-text">连接中</span></span>'
+              '<a class="live-pill" href="https://github.com/tonysuper666-creator/butler-os" target="_blank" rel="noopener" style="text-decoration:none;margin-left:4px;">GitHub ↗</a>'
+          )
+          p.write_text(h, encoding="utf-8")
+          PY
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
