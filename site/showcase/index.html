@@ -1,0 +1,340 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'none'; worker-src 'none'; font-src 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Butler · Daybook</title><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="workspace.css">
+<script defer="" src="demo.js"></script><script defer="" src="workspace.js"></script>
+</head><body data-tab="chat" data-mid="chat" data-layout="workspace">
+  <svg class="desk-sprites" aria-hidden="true">
+    <defs>
+      <symbol id="desk-side" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M8.5 4v16"></path></symbol>
+      <symbol id="desk-chat" viewBox="0 0 24 24"><path d="M4 4.5h16v12H9l-5 4z"></path></symbol>
+      <symbol id="desk-projects" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"></path></symbol>
+      <symbol id="desk-outcomes" viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6zM14 3v5h4M9 12h6M9 16h4"></path></symbol>
+      <symbol id="desk-work" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"></rect><path d="M9 5V3h6v2M8 10h8M8 14h6"></path></symbol>
+      <symbol id="desk-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.3"></circle><path d="m15 15 5 5"></path></symbol>
+      <symbol id="desk-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"></circle><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle></symbol>
+      <symbol id="desk-bell" viewBox="0 0 24 24"><path d="M3 17a9 9 0 0 1 18 0zM1.8 20h20.4M12 6V4"></path></symbol>
+      <symbol id="desk-cube" viewBox="0 0 24 24"><path d="m12 2 8.5 5v10L12 22l-8.5-5V7zM4 7.5l8 5 8-5M12 12.5V22"></path></symbol>
+      <symbol id="desk-loop" viewBox="0 0 24 24"><path d="M4 16c2-5 8-15 11-12s-6 16-9 15 10-17 13-14-2 13-5 14"></path></symbol>
+      <symbol id="desk-wave" viewBox="0 0 24 24"><path d="M2 13h4l3-5 4 9 3-7 2 3h4"></path></symbol>
+      <symbol id="desk-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.5"></circle><path d="M12 1.5v4M12 18.5v4M1.5 12h4m13 0h4M4.5 4.5l3 3m9 9 3 3M4.5 19.5l3-3m9-9 3-3"></path></symbol>
+      <symbol id="desk-scope" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"></circle><path d="M14.5 14.5 20 20M7.5 10h5M10 7.5v5"></path></symbol>
+      <symbol id="desk-steps" viewBox="0 0 24 24"><path d="M3 19h5v-5h5V9h5V4h3M4 13l9-9M12 20l8-8"></path></symbol>
+      <symbol id="desk-prism" viewBox="0 0 24 24"><path d="m12 3 10 17H2L12 3Zm0 0v11m0 0 10 6M2 20l10-6"></path></symbol>
+      <symbol id="desk-orbit" viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="5" ry="10" transform="rotate(42 12 12)"></ellipse><circle cx="12" cy="12" r="7.7"></circle><circle cx="12" cy="12" r="1"></circle></symbol>
+      <symbol id="desk-score" viewBox="0 0 24 24"><path d="M3 14v-4m4 8V6m5 15V3m5 14V7m4 6v-2"></path></symbol>
+    </defs>
+  </svg>
+  <div id="desk-frame">
+    <aside class="studio-sidebar" id="workspace-rail" aria-label="主控会话侧栏">
+      <div class="desk-wordmark"><svg viewBox="0 0 32 32" class="logo" aria-hidden="true"><g fill="currentColor"><circle cx="16" cy="8.9" r="1.6"></circle><path d="M4.3 22a11.7 11.7 0 0 1 23.4 0z"></path><rect x="2" y="24" width="28" height="2" rx="1"></rect></g></svg><strong>Butler</strong>
+        <button type="button" id="desk-nav-dismiss" aria-label="关闭导航"><svg class="desk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"></path></svg></button>
+      </div>
+      <nav class="layout-switch" aria-label="工作区">
+        <h2 class="desk-nav-label">工作区</h2>
+        <button type="button" class="layout-btn active" data-layout-btn="workspace"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#desk-chat"></use></svg><span>对话</span></button>
+        <button type="button" class="layout-btn" data-layout-btn="warroom"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#desk-projects"></use></svg><span>项目</span></button>
+        <button type="button" class="layout-btn" data-layout-btn="outcomes"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#desk-outcomes"></use></svg><span>成果</span></button>
+        <button type="button" class="layout-btn" data-layout-btn="cockpit"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#desk-work"></use></svg><span>总览</span></button>
+  </nav>
+      <section class="block rail-card">
+        <div class="rail-head">
+          <h2>主控会话</h2>
+          <span class="head-meta" id="rail-online-meta"></span>
+        </div>
+        <div class="rail-list" id="rail-targets"></div>
+        <div class="rail-divider"></div>
+        <details class="rail-history">
+          <summary id="rail-timeline-title">会话动态</summary>
+          <div class="rail-timeline" id="rail-timeline"></div>
+          <button class="mini-btn" id="rail-timeline-toggle" type="button">查看更多</button>
+        </details>
+      </section>
+
+      <details class="block rail-mini-summary" id="rail-summary">
+        <summary>工作区详情</summary>
+        <div class="rail-mini-row">
+          <span class="rail-mini-lbl">待拍板</span>
+          <strong id="rail-asks-n">0</strong>
+          <button class="mini-btn" id="rail-open-cockpit" type="button">总览</button>
+        </div>
+        <div class="rail-mini-row">
+          <span class="rail-mini-lbl">在线设备</span>
+          <strong id="rail-fleet-n">—</strong>
+          <button class="mini-btn" id="rail-tok-n" type="button" title="查看用量统计">—</button>
+        </div>
+      </details>
+    </aside>
+
+    <button type="button" id="desk-nav-scrim" aria-label="关闭导航" hidden=""></button>
+  <header class="top">
+    <div class="top-inner">
+      <div class="desk-breadcrumb">
+        <button id="desk-nav-toggle" type="button" aria-label="会话与导航" aria-controls="workspace-rail" aria-expanded="false"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#desk-side"></use></svg></button>
+        <div class="panel-mobile-brand"><svg viewBox="0 0 32 32" class="logo" aria-hidden="true"><g fill="currentColor"><circle cx="16" cy="8.9" r="1.6"></circle><path d="M4.3 22a11.7 11.7 0 0 1 23.4 0z"></path><rect x="2" y="24" width="28" height="2" rx="1"></rect></g></svg><strong>Butler</strong></div>
+        <span class="desk-path-root">工作区</span><span class="desk-path-sep" aria-hidden="true">/</span><strong id="desk-location">对话</strong>
+        <nav class="target-bar" id="target-bar" aria-label="切换对话对象"></nav>
+      </div>
+      <nav class="desk-cockpit-nav" aria-label="工作区">
+        <button type="button" class="layout-btn" data-layout-btn="workspace"><span>对话</span></button>
+        <button type="button" class="layout-btn" data-layout-btn="warroom"><span>项目</span></button>
+        <button type="button" class="layout-btn" data-layout-btn="outcomes"><span>成果</span></button>
+        <button type="button" class="layout-btn" data-layout-btn="cockpit"><span>总览</span></button>
+      </nav>
+      <div class="top-actions">
+
+
+        <button id="current-work-toggle" type="button" aria-labelledby="desk-work-label badge-work" aria-label="当前工作" aria-expanded="false" aria-controls="current-work-rail"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#desk-work"></use></svg><span id="desk-work-label">当前工作</span><em class="tab-badge" id="badge-work" hidden=""></em></button>
+        <details class="compact-menu" id="main-more">
+          <summary class="mini-btn more-summary" aria-label="更多功能"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#desk-more"></use></svg></summary>
+          <div class="compact-menu-items">
+
+            <button id="btn-vault" type="button">文件与成果</button>
+            <button id="btn-token-hub" type="button">用量统计</button>
+            <button id="rail-digest-btn" type="button">共享摘要</button>
+
+
+
+            <button class="status" id="status" type="button" aria-label="系统状态"><span class="dot"></span><span class="txt">读取中…</span></button>
+            <button id="privacy-toggle" type="button" aria-pressed="false">防窥模式</button>
+
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+
+
+
+  <main id="main" class="cockpit">
+    <header id="desk-intro">
+      <div>
+        <h1 class="desk-title">工作总览</h1>
+        <p class="desk-purpose">项目推进 · 多设备、智能体协作</p>
+        <time id="desk-date" class="desk-date"></time>
+      </div>
+      <button type="button" class="desk-chat-link" data-layout-btn="workspace">进入对话</button>
+    </header>
+    <div id="desk-overview" class="desk-focus-grid" role="group" aria-label="工单摘要"></div>
+
+    <div class="col col-work" data-pane="work">
+      <section id="alerts" hidden=""></section>
+
+      <section class="block" id="asks-block">
+        <div class="block-head">
+          <h2>待你决定 <span class="count" id="asks-count"></span></h2>
+        </div>
+        <div id="asks" class="priv-mask"></div>
+      </section>
+
+      <section class="block" id="doing-block">
+        <div class="block-head">
+          <h2>正在做 <span class="count" id="doing-count"></span></h2>
+          <span class="head-meta" id="doing-meta"></span>
+        </div>
+        <ul class="list" id="doing"></ul>
+        <p class="note" id="campaigns-title" hidden=""></p>
+        <div id="campaigns" class="campaigns"></div>
+        <p class="note" id="queue-note"></p>
+      </section>
+
+
+      <section class="block done-panel" id="done-block" data-pane="done">
+        <div class="block-head">
+          <h2>工单完成记录 <span class="count" id="done-count"></span></h2>
+        </div>
+        <div id="done" class="priv-mask"></div>
+      </section>
+    </div>
+
+
+    <div class="col col-chat" data-pane="chat">
+
+      <section class="block chat-shell" id="chat-shell">
+
+        <div class="chat-sub" id="chat-sub">
+          <span class="panel-channel-glyph" aria-hidden="true"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#desk-bell"></use></svg></span>
+          <div class="chat-sub-main">
+            <div class="chat-sub-title-row">
+              <div class="chat-sub-title" id="chat-sub-title">Butler</div>
+              <button id="panel-channel-toggle" type="button" aria-controls="workspace-rail" aria-label="切换会话"><svg class="desk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button>
+              <span class="model-pill" id="chat-model-pill" hidden=""></span>
+            </div>
+            <div class="chat-sub-meta" id="chat-sub-meta">读取中…</div>
+          </div>
+          <div class="chat-sub-actions" id="chat-sub-actions"></div>
+        </div>
+
+        <div class="chat-search-bar" id="chat-search-bar" hidden="">
+          <input type="search" id="chat-search-input" placeholder="搜索本对话关键词（Enter 下一条，Esc 关闭）…">
+          <span class="search-count" id="chat-search-count"></span>
+          <button class="mini-btn" id="chat-search-prev" type="button">↑</button>
+          <button class="mini-btn" id="chat-search-next" type="button">↓</button>
+          <button class="mini-btn" id="chat-search-close" type="button">关闭</button>
+        </div>
+
+        <div class="topic-strip" id="topic-strip" hidden=""></div>
+
+        <div class="messages-stage" id="messages-stage">
+          <div class="messages priv-mask" id="messages" aria-live="polite"></div>
+          <button class="jump-bottom" id="jump-bottom" type="button" hidden="">↓ 回到最新</button>
+        </div>
+
+
+
+
+
+        <form class="composer chat-composer" id="chat-form" autocomplete="off">
+
+          <div class="quote-chip" id="quote-chip" hidden="">
+            <span class="quote-txt" id="quote-txt"></span>
+            <button type="button" id="quote-clear" aria-label="取消引用">×</button>
+          </div>
+
+
+          <div class="composer-row">
+
+            <textarea id="chat-text" rows="1" placeholder="发消息…" maxlength="8000"></textarea>
+
+
+            <button class="primary send-btn" id="chat-send" type="submit">发送</button>
+          </div>
+          <div class="composer-foot">
+
+            <button class="send-mode-btn" id="send-mode-toggle" type="button" title="切换发送快捷键">Enter 发送 · Shift+Enter 换行</button>
+          </div>
+        </form>
+      </section>
+    </div>
+
+
+    <aside class="artifact-drawer" id="artifact-drawer" hidden="" aria-label="文档与方案大屏阅读">
+      <div class="artifact-head">
+        <div class="artifact-head-main">
+          <div class="artifact-kicker" id="artifact-kicker">文档审阅</div>
+          <h3 class="artifact-title" id="artifact-title">长文档预览</h3>
+        </div>
+        <div class="artifact-acts">
+
+
+          <button class="mini-btn" id="artifact-copy" type="button">复制</button>
+          <button class="mini-btn" id="artifact-close" type="button" aria-label="关闭文档抽屉">关闭 ✕</button>
+        </div>
+      </div>
+      <div class="artifact-tabs" id="artifact-tabs" hidden="" role="tablist" aria-label="共享摘要"></div>
+      <nav class="artifact-toc" id="artifact-toc" hidden=""></nav>
+      <div class="artifact-body priv-mask" id="artifact-body"></div>
+      <div class="artifact-foot" id="artifact-foot">
+
+
+      </div>
+    </aside>
+
+
+    <div class="col col-status" data-pane="status">
+      <details class="desk-resources" id="desk-resources" open="">
+        <summary>设备与服务</summary>
+        <div class="panel-resource-list">
+      <section class="block" id="fleet-block">
+        <div class="block-head">
+          <h2>设备 <span class="count" id="fleet-count"></span></h2>
+          <span class="head-meta" id="fleet-asof"></span>
+        </div>
+        <div class="fleet-grid" id="fleet"></div>
+
+      </section>
+
+      <section class="block" id="quota-block">
+        <div class="block-head">
+          <h2>订阅额度</h2>
+          <span class="head-meta" id="quota-asof"></span>
+        </div>
+        <div id="quota"></div>
+
+
+      </section>
+
+      <section class="block" id="token-block">
+        <div class="block-head">
+          <h2>用量</h2>
+          <span class="head-meta" id="token-asof"></span>
+        </div>
+        <div id="token-report" class="priv-mask"></div>
+      </section>
+
+      <section class="block" id="health-block">
+        <div class="block-head">
+          <h2>服务状态</h2>
+          <span class="head-meta" id="updated"></span>
+        </div>
+        <ul class="health" id="health"></ul>
+
+
+      </section>
+        </div>
+      </details>
+    </div>
+
+
+    <section class="warroom-stage" id="warroom-stage" hidden="" aria-label="项目进度">
+      <div class="wr-header block">
+        <div class="wr-proj-tabs" id="wr-proj-tabs" role="tablist" aria-label="切换项目"></div>
+        <div class="wr-head-acts">
+
+          <details class="compact-menu">
+            <summary class="mini-btn more-summary"><span class="more-label">更多</span><svg class="more-chevron" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"></path></svg></summary>
+            <div class="compact-menu-items">
+              <button id="wr-open-vault-btn" type="button">项目文件</button>
+
+              <button id="wr-refresh-btn" type="button">刷新</button>
+            </div>
+          </details>
+        </div>
+      </div>
+      <div class="wr-grid" id="wr-grid"></div>
+    </section>
+    <section id="outcomes-stage" hidden="" aria-label="成果"></section>
+  </main>
+  <aside id="current-work-rail" aria-label="当前工作" hidden=""></aside>
+  <nav class="tabbar" id="tabbar" aria-label="工作区">
+    <button type="button" class="tab active" data-layout-btn="workspace"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#desk-chat"></use></svg><span>对话</span><em class="tab-badge" id="badge-chat" hidden=""></em></button>
+    <button type="button" class="tab" data-layout-btn="warroom"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#desk-projects"></use></svg><span>项目</span></button>
+    <button type="button" class="tab" data-layout-btn="outcomes"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#desk-outcomes"></use></svg><span>成果</span></button>
+    <button type="button" class="tab" data-layout-btn="cockpit"><svg class="desk-icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#desk-work"></use></svg><span>总览</span></button>
+  </nav>
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <dialog id="target-order-dialog" aria-labelledby="target-order-title">
+    <h2 id="target-order-title">调整会话顺序</h2>
+    <p>调整仅在本页生效。</p>
+    <ol id="target-order-list"></ol>
+    <form method="dialog"><button type="submit" class="target-order-done">完成</button></form>
+  </dialog>
+  <div class="toast" id="toast" role="status" hidden=""></div>
+
+
+<footer id="showcase">
+<strong id="showcase-mode">Offline demo</strong>
+<span id="showcase-note">Daybook is a fictional product shown for illustration. Any resemblance to actual products is coincidental.</span>
+<a href="https://github.com/tonysuper666-creator/butler-os" target="_blank" rel="noreferrer noopener">GitHub</a>
+<a id="showcase-lang" href="index.html?lang=zh" lang="zh-CN">中文</a>
+</footer></body></html>

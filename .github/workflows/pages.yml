@@ -24,26 +24,27 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Build live interactive static preview bundle
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify and stage site/showcase
         run: |
-          mkdir -p _site/assets
-          cp -r public/* _site/
-          cp site/demo-standalone.js _site/demo-standalone.js
-          cp assets/*.png _site/assets/
-          python3 - << 'PY'
-          import pathlib
-          p = pathlib.Path("_site/index.html")
-          h = p.read_text(encoding="utf-8")
-          for asset in ("manifest.webmanifest", "icon.svg", "icon-180.png", "app.css", "file-delivery.css", "file-delivery.js", "app.js"):
-              h = h.replace(f'"/{asset}', f'"./{asset}')
-          # Inject standalone mock API before app.js and add subtle GitHub source link in top brand bar
-          h = h.replace('<script src="./app.js', '<script src="./demo-standalone.js"></script>\n  <script src="./app.js')
-          h = h.replace(
-              '<span class="live-pill" id="live-pill" title="实时连接状态"><i class="live-dot"></i><span id="live-text">连接中</span></span>',
-              '<span class="live-pill" id="live-pill" title="实时连接状态"><i class="live-dot"></i><span id="live-text">连接中</span></span>'
-              '<a class="live-pill" href="https://github.com/tonysuper666-creator/butler-os" target="_blank" rel="noopener" style="text-decoration:none;margin-left:4px;">GitHub ↗</a>'
-          )
-          p.write_text(h, encoding="utf-8")
+          node scripts/check-showcase.mjs --stage
+          # Apply the CI checks to the entire artifact, even on multi-commit pushes.
+          python3 -B - <<'PY'
+          from pathlib import Path
+          from tools.pre_pr_check import check_crlf
+          from tools.verify_test_lock import scan_source_for_secrets
+
+          files = list(Path("_site").iterdir())
+          ok, detail = check_crlf(Path.cwd(), [str(p) for p in files])
+          if not ok:
+              raise SystemExit(detail)
+          for path in files:
+              issues = scan_source_for_secrets(str(path), path.read_text(encoding="utf-8"))
+              if issues:
+                  raise SystemExit("\n".join(issues))
           PY
 
       - name: Setup Pages
