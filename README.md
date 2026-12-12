@@ -14,7 +14,7 @@ When several agents work on a release, a decision in one conversation can change
 
 The team now knows the rule. It still has to import the two photos and check that neither original changed.
 
-1. Open the [demo](https://tonysuper666-creator.github.io/butler-os/?lang=en). Under **Current work → Needs your decision**, find Vale’s Windows question, **DAY-27**. Click **Review decision** and choose **Keep both**.
+1. Open the [demo](https://tonysuper666-creator.github.io/butler-os/?lang=en). Under **Current work → Needs your decision**, find Vale’s question about duplicate filenames on Windows. Expand **Evidence** to see DAY-27. Click **Review decision**, choose **Keep both**, then click **Confirm · Keep both**.
 2. In the same tab, open **Projects → Windows**. Windows still needs evidence. The release stays at **5 of 9 checks**.
 3. Read Aurora’s report in **Chat**. Renaming and reimporting 120 photos added zero copies. That covers the reverse case, where the **same photo has different names**.
 
