@@ -42,7 +42,7 @@ FLEET_COMPUTER_PY = REPO_ROOT / "fleet" / "computer.py"
 STATUS_OUT_DEFAULT = HOME / ".local/state/butler-work-eta/agent-appliance-status.json"
 LOCK_FILE = HOME / ".local/state/butler-work-eta/agent-appliance.lock"
 
-GITHUB_NETBUTLER_URL = "https://github.com/example-org/orbitapp"
+GITHUB_ORBITAPP_URL = "https://github.com/example-org/orbitapp"
 STUDIO_MIRROR_DIR = pathlib.Path("/Users/Shared/butler/git-mirrors/orbitapp.git")
 STUDIO_FALLBACK_MIRROR_DIR = HOME / ".butler/git-mirrors/orbitapp.git"
 OLDMBP_MIRROR_DIR = "/Users/Shared/butler/git-mirrors/orbitapp.git"
@@ -901,11 +901,11 @@ def provision_git_mirrors() -> Dict[str, Any]:
     studio_mirror.parent.mkdir(parents=True, exist_ok=True)
     if not (studio_mirror / "HEAD").exists():
         seed_repo = HOME / "brain-hub/android-dev/orbitapp"
-        src = str(seed_repo) if (seed_repo / ".git").exists() else GITHUB_NETBUTLER_URL
+        src = str(seed_repo) if (seed_repo / ".git").exists() else GITHUB_ORBITAPP_URL
         run_local(["git", "clone", "--bare", "--no-hardlinks", src, str(studio_mirror)], timeout=180)
 
     run_local(["git", "-C", str(studio_mirror), "config", "core.sharedRepository", "everybody"], timeout=10)
-    run_local(["git", "-C", str(studio_mirror), "config", "remote.origin.url", GITHUB_NETBUTLER_URL], timeout=10)
+    run_local(["git", "-C", str(studio_mirror), "config", "remote.origin.url", GITHUB_ORBITAPP_URL], timeout=10)
     run_local(
         ["git", "-C", str(studio_mirror), "config", "--replace-all", "remote.origin.fetch", "+refs/heads/*:refs/heads/*"],
         timeout=10,
@@ -961,9 +961,9 @@ def provision_git_mirrors() -> Dict[str, Any]:
         f"$m = '{WINBOX_MIRROR_DIR}'; "
         "New-Item -ItemType Directory -Force -Path (Split-Path -Parent $m) | Out-Null; "
         "if (-not (Test-Path -LiteralPath ($m + '\\HEAD'))) { "
-        f"  git clone --bare '{GITHUB_NETBUTLER_URL}' $m | Out-Null "
+        f"  git clone --bare '{GITHUB_ORBITAPP_URL}' $m | Out-Null "
         "}; "
-        f"git -C $m config remote.origin.url '{GITHUB_NETBUTLER_URL}'; "
+        f"git -C $m config remote.origin.url '{GITHUB_ORBITAPP_URL}'; "
         "git -C $m config --replace-all remote.origin.fetch '+refs/heads/*:refs/heads/*'; "
         "git -C $m config --add remote.origin.fetch '+refs/tags/*:refs/tags/*'; "
         "git -C $m fetch --prune --quiet origin; "
@@ -1629,7 +1629,7 @@ def verify_winbox(status_out: pathlib.Path) -> Dict[str, Any]:
     probe = _probe_winbox()
     config = next(t for t in CODEX_TARGETS if t["id"] == "winbox")
     config_ok, config_detail = _verify_codex_configs([dict(config, kind="local")])
-    rc, upstream, _ = run_local(["git", "ls-remote", "--exit-code", GITHUB_NETBUTLER_URL, "refs/heads/main"])
+    rc, upstream, _ = run_local(["git", "ls-remote", "--exit-code", GITHUB_ORBITAPP_URL, "refs/heads/main"])
     head = probe.get("git_mirror_head", "")
     computer = probe.get("computer_py") or {}
     disks = probe.get("disks_free_gb") or {}
@@ -1666,7 +1666,7 @@ def verify_all(status_out: pathlib.Path = STATUS_OUT_DEFAULT) -> Dict[str, Any]:
 
     # Upstream orbitapp main commit (for freshness comparison)
     rc_up, up_out, _ = run_local(
-        ["git", "ls-remote", GITHUB_NETBUTLER_URL, "refs/heads/main"],
+        ["git", "ls-remote", GITHUB_ORBITAPP_URL, "refs/heads/main"],
         timeout=15,
     )
     upstream_head = up_out.split()[0].strip() if (rc_up == 0 and up_out.strip()) else ""

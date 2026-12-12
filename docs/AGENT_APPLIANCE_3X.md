@@ -1,6 +1,6 @@
 # 三机 Agent 专用电脑与自愈底座架构规范（Agent Appliance 3X）
 
-> 追踪工单：`TON-2717` · 适用范围：`studio`（Mac Studio）+ `oldmbp`（旧 MacBook Pro）+ `winbox`（Windows 11 专用工位机）
+> 工位配置示例 · 适用范围：`studio`（Mac Studio）+ `oldmbp`（旧 MacBook Pro）+ `winbox`（Windows 11 专用工位机）
 > 巡检与编排入口：`sync/agent_appliance.py` · 常驻守护：`~/Library/LaunchAgents/com.butler.agent-appliance-doctor.plist`（15 分钟周期）
 > 实时体检状态落盘：`~/.local/state/butler-work-eta/agent-appliance-status.json`
 
@@ -141,6 +141,6 @@ git clone --reference-if-able D:\butler\git-mirrors\orbitapp.git https://github.
 1. **OldMBP Tart 免弹窗预授权桌面 UI 母版固化**：
    - 借鉴 Studio `nb-studio-macos-1/2` 的 `softnet` + Tart 一次性克隆机制，在 OldMBP（776 GB 可用磁盘）制作已完成 TCC（Screen Recording / Accessibility / Automation）离线预授权的黄金母版 VM。每次需要 macOS 客户端真实 GUI 交互测试时，`tart clone` 秒级拉起一次性实例，在 VM 内部闭环点击与截屏，宿主机零弹窗、跑完即毁。
 2. **WinBox Windows Sandbox / Hyper-V 差分盘一次性净室安装流水线**：
-   - 针对 MSI 安装/卸载、Wintun/虚拟网卡驱动与网络栈接管类高危测试（如 `TON-2464`），在 WinBox `D:` 盘构建基于 Hyper-V 差分 VHDX 或 Windows Sandbox (`.wsb`) 的一次性测试净室，每次测试从干净网卡快照启动，彻底消除宿主 Windows 网络栈残留风险。
+   - 针对 MSI 安装/卸载、Wintun/虚拟网卡驱动与网络栈接管类高危测试（如虚拟网卡卸载后的网络恢复验证），在 WinBox `D:` 盘构建基于 Hyper-V 差分 VHDX 或 Windows Sandbox (`.wsb`) 的一次性测试净室，每次测试从干净网卡快照启动，彻底消除宿主 Windows 网络栈残留风险。
 3. **跨工位只读编译缓存预热池（Shared Build Cache Warm Pool）**：
    - 在 `/Users/Shared/butler/build-caches` 与 `D:\butler\build-caches` 扩展由定时医生单写、各工位只读命中的 Go Module Cache / Gradle Cache / Xcode Swift Module 预热层，将多工位冷启动编译耗时再压缩 50% 以上。

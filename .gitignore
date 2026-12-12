@@ -2,3 +2,11 @@
 node_modules/
 __pycache__/
 *.pyc
+
+# Local server overrides and private runtime state
+.env
+.env.*
+!.env.example
+/butler-local/
+/secrets/
+/data/sessions.json

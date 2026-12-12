@@ -1,7 +1,7 @@
-# WinBox 宿主变更授权包（TON-2809）
+# WinBox 宿主变更授权包示例
 
 本包只做**授权准备**：前态快照、只读预检、逐项实施/回滚命令对照、故障注入时序与停止条件。
-变更本体由负责人在 TON-2810 确认窗口后，在有宿主维护权限的工位执行；本卡不执行变更。
+负责人确认变更范围和时间窗口后，才可在有宿主维护权限的工位执行变更。本示例不授予变更权限。
 
 - 目标宿主：`example-org`（Windows 11 Pro，PowerShell 5.1，Python 3.12.10）
 - 采集时间：2026-12-08T01:24:20Z（UTC），采集工具全部为**已合入版本**
@@ -124,7 +124,7 @@ powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File sync/winbox_
 
 ## 5. 前置条件与依赖
 
-- 负责人确认：实施与回滚均需 `-ApprovedBy` 与 `-ApprovalRef`（TON-2810 的范围与窗口确认），缺任一则脚本 exit 2 且不写任何东西。
+- 负责人确认：实施与回滚均需 `-ApprovedBy` 与 `-ApprovalRef`（记录变更范围与时间窗口的审批凭据），缺任一则脚本 exit 2 且不写任何东西。
 - **WinBox 上还没有 butler-panel 的长期检出**：实测 `D:\butler\butler-panel` 不存在，而注册任务的执行路径依赖它。需先建立长期检出，或用 `-RepoRoot` 指向已有长期路径。【后续】
 - **Studio 侧 900 s doctor 任务的接线未验证**：`docs/AGENT_APPLIANCE_3X.md` 描述的 `com.butler.agent-appliance-doctor` LaunchAgent 需要追加 `--repair-winbox`，但该 plist 在 WinBox 上读不到也改不了（`ssh studio` 主机名不可解析）。本包的定时修复因此自洽地落在 WinBox 的计划任务上，Studio 侧接线作为依赖项留待可访问该机器的工位处理。【后续】
 - 现有 `\NQ-LiveWatch` 为 Running：注入演练必须避开 NQ 交易窗口。
