@@ -9,6 +9,62 @@ PAYLOAD = b'Butler native attachment fixture\n'
 START = time.monotonic()
 saved = {}
 ready_at = [0.0]
+SNAPSHOT_TIMEOUT = 15.0
+SNAPSHOT_INTERVAL = 0.15
+CLICK_ATTEMPTS = 3
+
+
+def find_label_line(output: str, label: str) -> str:
+    """Snapshot line whose accessible name is exactly `label`, or '' when it is not there."""
+    needle = '"' + label + '"'
+    for line in output.splitlines():
+        if needle in line:
+            return line
+    return ''
+
+
+def wait_for_label(cmd, label: str, timeout: float = SNAPSHOT_TIMEOUT, interval: float = SNAPSHOT_INTERVAL) -> str:
+    """Poll interactive snapshots until `label` shows up.
+
+    A single snapshot is not enough: while the app page is still loading, or while the
+    document is being replaced after a navigation, the snapshot legitimately does not
+    contain the control yet (agent-browser even fails the capture outright). Waiting here
+    keeps a slow machine from turning that timing into a missing element.
+    """
+    deadline = time.monotonic() + timeout
+    last = ''
+    while True:
+        try:
+            last = cmd('snapshot', '-i')
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired):
+            last = ''
+        line = find_label_line(last, label)
+        if line:
+            return line
+        if time.monotonic() >= deadline:
+            raise AssertionError(
+                f'「{label}」在 {timeout:g}s 内没有出现在页面快照里；最后一次快照：{(last or "(空)").strip()[:400]}'
+            )
+        time.sleep(interval)
+
+
+def click_label(cmd, label: str, timeout: float = SNAPSHOT_TIMEOUT, interval: float = SNAPSHOT_INTERVAL) -> None:
+    """Click the control named `label`, taking a fresh snapshot when a ref goes stale."""
+    last_error = None
+    for _ in range(CLICK_ATTEMPTS):
+        line = wait_for_label(cmd, label, timeout, interval)
+        found = re.search(r'(?:ref=|@)(e\d+)', line)
+        if not found:
+            last_error = f'快照行里没有可点击的 ref：{line.strip()[:200]}'
+            time.sleep(interval)
+            continue
+        try:
+            cmd('click', '@' + found.group(1))
+            return
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired) as exc:
+            last_error = exc
+            time.sleep(interval)
+    raise AssertionError(f'点击「{label}」连续 {CLICK_ATTEMPTS} 次失败：{last_error}')
 
 
 class Handler(http.server.BaseHTTPRequestHandler):
@@ -63,6 +119,10 @@ class Handler(http.server.BaseHTTPRequestHandler):
 
 def run_pwa_e2e() -> None:
     chrome = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
+    # Chrome/agent-browser require the OS home on macOS; the browser profile
+    # and downloads are separately isolated below. Keep provider paths isolated.
+    import pwd
+    browser_env = dict(os.environ, HOME=pwd.getpwuid(os.getuid()).pw_dir)
     server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), Handler)
     threading.Thread(target=server.serve_forever, daemon=True).start()
     url = f'http://127.0.0.1:{server.server_port}'
@@ -79,8 +139,9 @@ def run_pwa_e2e() -> None:
             [chrome, '--headless=new', '--no-first-run', '--no-default-browser-check', '--remote-debugging-address=127.0.0.1', '--remote-debugging-port=0', '--user-data-dir=' + str(profile), '--app=' + url + '/'],
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
+            env=browser_env,
         )
-        sid = 'sol-native-download-test-' + str(os.getpid())
+        sid = 'pwa-download-test-' + str(os.getpid())
         a = ['agent-browser', '--session', sid]
         try:
             for _ in range(70):
@@ -90,16 +151,15 @@ def run_pwa_e2e() -> None:
                     raise RuntimeError('Test Chrome exited')
                 time.sleep(.15)
             port = (profile / 'DevToolsActivePort').read_text().splitlines()[0]
-            subprocess.run(a + ['connect', port], check=True, capture_output=True, text=True, timeout=15)
+            subprocess.run(a + ['connect', port], check=True, capture_output=True, text=True, timeout=15, env=browser_env)
 
             def cmd(*args):
-                return subprocess.check_output(a + list(args), text=True, stderr=subprocess.DEVNULL, timeout=15)
+                return subprocess.check_output(a + list(args), text=True, stderr=subprocess.DEVNULL, timeout=15, env=browser_env)
 
             def click(label):
-                output = cmd('snapshot', '-i')
-                line = next(l for l in output.splitlines() if '"' + label + '"' in l)
-                ref = '@' + re.search(r'(?:ref=|@)(e\d+)', line).group(1)
-                cmd('click', ref)
+                # CDP can attach before the app document has committed, so wait for
+                # the actual visible control instead of trusting one snapshot.
+                click_label(cmd, label)
 
             def check_saved():
                 for _ in range(40):
@@ -111,7 +171,6 @@ def run_pwa_e2e() -> None:
 
             print('Chrome app display mode:', cmd('eval', 'JSON.stringify({standalone:matchMedia("(display-mode: standalone)").matches,minimal:matchMedia("(display-mode: minimal-ui)").matches})').strip(), flush=True)
             click('打开文件分发')
-            time.sleep(.3)
             click('浏览器下载 · 保存文件')
             assert check_saved(), 'Cached native download did not save'
             print('Cached attachment: actual file saved by one trusted button click', flush=True)
@@ -126,7 +185,7 @@ def run_pwa_e2e() -> None:
             assert check_saved(), 'Prepared native download did not save'
             print('Delayed attachment: no synthetic download, fresh trusted click saved actual file', flush=True)
         finally:
-            subprocess.run(a + ['close'], capture_output=True, timeout=15)
+            subprocess.run(a + ['close'], capture_output=True, timeout=15, env=browser_env)
             proc.terminate()
             try:
                 proc.wait(timeout=10)
@@ -134,6 +193,7 @@ def run_pwa_e2e() -> None:
                 proc.kill()
                 proc.wait()
             server.shutdown()
+            server.server_close()
 
 
 class PwaStandaloneDownloadTest(unittest.TestCase):
@@ -142,6 +202,73 @@ class PwaStandaloneDownloadTest(unittest.TestCase):
         if not os.path.isfile(chrome) or not shutil.which('agent-browser'):
             self.skipTest('macOS Chrome + agent-browser required for standalone PWA E2E')
         run_pwa_e2e()
+
+
+class _FakeBrowser:
+    """Offline stand-in for the agent-browser command wrapper."""
+
+    def __init__(self, snapshots=(), steady=None, click_failures=0):
+        self.snapshots = list(snapshots)
+        self.steady = steady
+        self.click_failures = click_failures
+        self.clicks = []
+        self.snapshots_taken = 0
+
+    def __call__(self, *args):
+        if args[0] == 'snapshot':
+            self.snapshots_taken += 1
+            if self.snapshots:
+                item = self.snapshots.pop(0)
+                if isinstance(item, BaseException):
+                    raise item
+                return item
+            return self.steady if self.steady is not None else ''
+        if args[0] == 'click':
+            self.clicks.append(args[1])
+            if self.click_failures:
+                self.click_failures -= 1
+                raise subprocess.CalledProcessError(1, 'click')
+            return ''
+        raise AssertionError('unexpected command ' + repr(args))
+
+
+class ClickWaitTest(unittest.TestCase):
+    """Regression: a control that is not in the snapshot yet must not fail the run."""
+
+    LABEL = '打开文件分发'
+    LINE = '- button "打开文件分发" [ref=e7]'
+    FAST = dict(timeout=0.4, interval=0.01)
+
+    def test_find_label_line_matches_only_the_quoted_name(self):
+        output = '\n'.join(['- heading "文件分发" [ref=e1]', self.LINE, '- button "关闭" [ref=e9]'])
+        self.assertEqual(find_label_line(output, self.LABEL), self.LINE)
+        self.assertEqual(find_label_line(output, '准备浏览器下载'), '')
+
+    def test_late_element_is_found_by_waiting(self):
+        browser = _FakeBrowser(['', '', self.LINE])
+        self.assertEqual(wait_for_label(browser, self.LABEL, **self.FAST), self.LINE)
+        self.assertEqual(browser.snapshots_taken, 3)
+
+    def test_missing_element_reports_the_label_instead_of_stopiteration(self):
+        browser = _FakeBrowser()
+        with self.assertRaises(AssertionError) as caught:
+            wait_for_label(browser, self.LABEL, **self.FAST)
+        self.assertIn(self.LABEL, str(caught.exception))
+
+    def test_snapshot_failing_mid_navigation_is_retried(self):
+        browser = _FakeBrowser([subprocess.CalledProcessError(1, 'snapshot'), self.LINE])
+        self.assertEqual(wait_for_label(browser, self.LABEL, **self.FAST), self.LINE)
+
+    def test_stale_ref_click_takes_a_fresh_snapshot(self):
+        browser = _FakeBrowser(['- button "打开文件分发" [ref=e1]', self.LINE], steady=self.LINE, click_failures=1)
+        click_label(browser, self.LABEL, **self.FAST)
+        self.assertEqual(browser.clicks, ['@e1', '@e7'])
+
+    def test_repeated_click_failure_reports_the_label(self):
+        browser = _FakeBrowser(steady=self.LINE, click_failures=99)
+        with self.assertRaises(AssertionError) as caught:
+            click_label(browser, self.LABEL, **self.FAST)
+        self.assertIn(self.LABEL, str(caught.exception))
 
 
 if __name__ == '__main__':
