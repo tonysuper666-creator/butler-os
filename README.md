@@ -1,63 +1,104 @@
 <h1 align="center">Butler</h1>
 
-<p align="center">Coordinate AI coding agents across machines. Follow each build through review.</p>
+<p align="center"><strong>Your AI coding team in one browser tab</strong></p>
 
 <p align="center">
-  <strong><a href="https://tonysuper666-creator.github.io/butler-os/?lang=en">Demo&nbsp;↗</a></strong>&thinsp; <a href="./docs/FIVE-CHANGES.md">Updates</a>&thinsp; <a href="./docs/ARCHITECTURE.md">Internals</a>&thinsp; <a href="./docs/DESIGN-DECISIONS.md">Design</a>&thinsp; <a href="./README.zh-CN.md">中文</a>
+  <strong><a href="https://tonysuper666-creator.github.io/butler-os/?lang=en">Try the demo ↗</a></strong>　<a href="#how-the-team-works">How it works</a>　<a href="./README.zh-CN.md">简体中文</a>
 </p>
 
-![Butler showing Aurora’s recovery tests and a Windows decision in the Daybook demo](./docs/images/butler-hero-en.png)
+Butler is a self-hosted workspace for independent developers and small software teams. It brings coding agents from different providers together with the computers and test devices they use. From a laptop, tablet or phone, you can assign work, follow a release and inspect what the team delivers.
 
-*Daybook is a fictional product shown for illustration. Any resemblance to actual products is coincidental.*
+You set the release goal and the criteria for accepting it. Butler schedules independent tasks in parallel, matching each one to an agent with the right tools and hardware. It also checks the development environment, tracks updates to shared skills and tests whether newly connected models respond.
 
-**New**　[Offline work](#what-happens-if-the-test-machine-goes-offline) · [Handoffs](#trace-a-handoff-in-the-public-code) · [Usage](./docs/FIVE-CHANGES.md#04-resource-allocation)
+![The Butler workspace with separate agent conversations, an inline test report and a decision waiting in Current work.](./docs/images/butler-hero-en.png)
 
-## Two photos, one filename
+*The demo uses sample data. This repository contains selected parts of the implementation. Daybook is a fictional photo library. Any resemblance to actual products is coincidental.*
 
-In the demo, four agents are preparing Daybook 2.0, a photo library for four platforms. Two cameras have saved different photos as `IMG_001.jpg`. Vale asks whether Windows should keep both by default or ask every time. You choose **Keep both**. Has the Windows build passed?
+## How the team works
 
-The team now knows the rule. It still has to import the two photos and check that neither original changed.
+### Work on several tasks at once
 
-1. Open the [demo](https://tonysuper666-creator.github.io/butler-os/?lang=en). Under **Current work → Needs your decision**, find Vale’s question about duplicate filenames on Windows. Expand **Evidence** to see DAY-27. Click **Review decision**, choose **Keep both**, then click **Confirm · Keep both**.
-2. In the same tab, open **Projects → Windows**. Windows still needs evidence. The release stays at **5 of 9 checks**.
-3. Read Aurora’s report in **Chat**. Renaming and reimporting 120 photos added zero copies. That covers the reverse case, where the **same photo has different names**.
+You can discuss a desktop design with one agent while another investigates a crash on a phone. Each conversation keeps its own history. Shared summaries and the decisions behind them help the next person or agent pick up the work. When a decision needs your input, Current work shows the options and the reasoning behind them. For a difficult design choice, you can ask several models for independent proposals and have them review the options anonymously.
 
-The demo uses sample data and scripted replies. It runs in your browser without calling models or assigning work to machines. Reload to start over.
+A Mac can build the iOS app while a Windows PC tests the installer. While a test phone is offline, a developer can fix a layout issue in the simulator. The device check stays open until a reviewer can test the fix on the phone.
 
-![Daybook 2.0 with separate checks for iOS, Android, macOS and Windows](./docs/images/butler-project-en.png)
+### See what stands between a build and a release
 
-## What’s holding up 2.0?
+The Projects view puts the release goal alongside the checks for iOS, Android, macOS and Windows. Open a check to see the tasks and test records behind it. A requirement that spans platforms counts once toward the release.
 
-The [project view](https://tonysuper666-creator.github.io/butler-os/?lang=en#warroom) shows why each platform is at a different point.
+Take Daybook 2.0. People should be able to import photos on a phone and then on a computer without losing an original or creating duplicates. A successful first import leaves several questions open. What survives a locked screen? What if a drive disconnects mid-write? What if two cameras use the same filename?
 
-| Platform | What the team knows |
+![The Daybook 2.0 roadmap with separate progress and outstanding checks for each platform.](./docs/images/butler-project-en.png)
+
+### Inspect the work from anywhere
+
+When one agent submits a change, another can check it independently. Butler connects each result to the agent, the code revision and the run that produced it. If work moves to another machine, you can still tell which version the reviewer tested and what remains open.
+
+Read a report in the conversation, or open Outcomes to find a design, an installer or the underlying data. If you get a message on your phone that the import test passed, open the attached report to see which platforms and sample files the team tested.
+
+<img src="./docs/images/butler-mobile-en.png" width="100%" alt="Conversations, release checks and project files in the Butler mobile website.">
+
+## How Butler keeps the workspace running
+
+Keeping a development environment healthy takes work, especially when the machines run different tools. Butler schedules routine maintenance alongside project tasks and keeps a record of what changed.
+
+- **Development environments.** Butler checks machine availability, disk space and client versions. It waits for active jobs to finish before updating an approved client. Agents on other machines can keep working.
+- **Skills and tools.** Butler looks for new tools, tracks upstream changes and inventories installed skills. Candidates go through side-by-side trials and review on real tasks. A new revision stays separate from the version the team already relies on.
+- **Models and quotas.** Butler checks that a new model can respond. The team uses dated public benchmarks to assess capabilities. The scheduler considers task type and available quota, and records turnaround time and rework for future comparisons. The Overview shows usage and machine status.
+
+## Make a decision in the demo
+
+Two cameras have each saved a different photo as `IMG_001.jpg`. Daybook can already recognize the same photo after someone renames it. Vale, the desktop developer, has a different question.
+
+> When two different photos have the same name, should Windows keep both by default or ask every time?
+
+Open [the interactive demo](https://tonysuper666-creator.github.io/butler-os/?lang=en) and find the question in **Current work**. Select **Review decision**, choose **Keep both** and confirm. Your choice appears in Vale’s conversation. Now open **Projects** in the same tab. The release is still at **5 of 9 checks**.
+
+The [sample verification report in Outcomes](https://tonysuper666-creator.github.io/butler-os/?lang=en#outcomes) explains why. All four apps preserved all 120 originals on the first import. The team still needs to try the filename collision on Windows, open both photos and import them again. Your answer defines what the test should prove. The release count changes when the team has that result.
+
+<details>
+<summary><strong>See the checks for all four platforms</strong></summary>
+
+| Platform | Daybook 2.0 progress |
 | --- | --- |
-| iOS | Live Photos still play after the library reopens. |
-| Android | Offline import passed. The battery saver log ends when the screen locks. |
-| macOS | Three recovery trials resumed at photo 61. The last trial interrupts a write. |
-| Windows | The team still needs to test the rule with two different originals. |
+| iOS | Live Photos still play after the album reopens. This check passed. |
+| Android | Offline import passed. The battery saver log ends when the screen locks, leaving background import unverified. |
+| macOS | Three recovery trials resumed at photo 61. One trial remains, disconnecting the drive during a write. |
+| Windows | Both originals must survive the filename collision. Importing them again should add no copies. |
 
-For **DAY-28**, Iris will compare the groups of duplicates found by each app. Two libraries can both contain 120 photos and still disagree about which ones to keep. This shared check counts once toward the release.
+Iris will also compare the groups of duplicates across platforms. Two libraries can each contain 120 photos and still disagree about which photos to keep. This comparison counts once toward the release.
 
-**What would clear Windows?** Import the pair, open both saved files and compare each with its original. Repeat the import. Both originals should still be there, with no extra copies. A reviewer can then mark this check as passed for that Windows build. Android, macOS and the shared comparison still need evidence.
+[Open the demo project](https://tonysuper666-creator.github.io/butler-os/?lang=en#project-daybook)
 
-## Following a build from a phone
+</details>
 
-On the mobile website you can read a test result, check another platform and open the report.
+The demo uses sample data and scripted replies. It runs in your browser without signing in, calling a model or assigning work to real devices. Reload to start over.
 
-<img src="./docs/images/butler-mobile-en.png" width="100%" alt="Chat, project checks and files on the mobile web">
+## Roadmap and engineering notes
 
-## What happens if the test machine goes offline?
+The [product roadmap](./docs/ROADMAP.md) explains where Butler is headed and how we plan to judge the results. The [design notes](./docs/DESIGN-DECISIONS.md) explain the trade-offs behind the product. [Architecture](./docs/ARCHITECTURE.md) shows how the web interface, session relays and scheduler fit together.
 
-Imagine the export screen cuts off a filename on a phone. A developer can fix the layout while the phone is unavailable, provided the task allows offline work. The reviewer still needs the phone to check the fix. If the team replaces the build, the earlier test result stays with the file the reviewer actually opened.
+Our [latest engineering report](./docs/FIVE-CHANGES.md) covers handoffs, release tracking, recovery, model quotas and memory. It distinguishes observations from live work, results from isolated tests and questions that still need field testing.
 
-![Daybook example. Build 42 passed a phone test. Build 43 has a different package and needs a fresh test.](./docs/images/build-handoff-en.svg)
+<details>
+<summary><strong>Why does a replacement build need a fresh review?</strong></summary>
 
-[Read the handoff notes](./docs/FIVE-CHANGES.md) to see what the next agent inherits and why an eight-hour report counts assignments, completed runs and accepted work separately.
+Suppose a long filename gets cut off on Daybook’s export screen. Build 42 fixes the layout and a reviewer confirms it on a phone. Then the team produces build 43. The earlier report still tells you what happened on build 42. To clear build 43, the reviewer needs to check the new package and record a separate result.
 
-## Trace a handoff in the public code
+![Build 42 passed a phone test. Build 43 has a different package and needs its own test.](./docs/images/build-handoff-en.svg)
 
-Suppose a machine drops offline just after an agent posts a result. Before assigning the work again, I want to know whether that result belongs to the latest attempt. These are the three places I’d start in the public code.
+</details>
+
+## About this repository
+
+This public reference archive includes the [web interface](./public/), [Node.js server](./server.mjs), [session relay](./sync/relay_common.py) and [scheduler](./fleet/dispatch_shadow.py). The [interactive demo](./site/showcase/) uses a newer interface with its own sample data. The archive omits the full private deployment, live conversations and access to machines.
+
+<details>
+<summary><strong>Explore the scheduler and local examples</strong></summary>
+
+### Trace a handoff in the public code
+
+If a machine drops offline just after an agent posts a result, the next agent needs to know which run that result belongs to. Three parts of the public code handle this handoff.
 
 - [Assignment records](./fleet/core_store.py) track who holds a task. The [scheduler tests](./fleet/tests/test_core.py) check that restarting the scheduler can’t give the same task two active assignments.
 - [Matching a reply to a run](./fleet/beads.py) happens in `bound_receipts`. It checks the task, the message that started the run, the agent and the time of the reply. An earlier run’s success can’t fill a gap in a later report.
@@ -71,12 +112,6 @@ python -B -m unittest discover -s fleet/tests -p test_beads.py
 
 Look for `OK`. The handoff test first refuses a second agent while the original assignment is active. Once it expires, the new agent recovers the saved revision and next step. The other test checks that standing decisions retain their priority as routine notes age.
 
-See [Design decisions](./docs/DESIGN-DECISIONS.md) for follow-ups and changes of direction, and [Five backend changes](./docs/FIVE-CHANGES.md) for how to compare reasoning settings using actual review outcomes, time and usage.
-
-## What’s in this repository
-
-This is a public reference implementation. It includes the [web interface](./public/), [Node.js server](./server.mjs), [session relay](./sync/relay_common.py) and [scheduling code](./fleet/dispatch_shadow.py). The [interactive demo](./site/showcase/) uses the newer interface. Its [preflight check](./scripts/check-showcase.mjs) limits the Pages build to five static files. The design notes also cover parts of my private installation that aren’t included here. The repository doesn’t include the live conversations, machine access or running services behind that installation.
-
 ### Local preview for authorized maintainers
 
 With written permission and a local checkout, run the following from the repository root with Node.js 22. The [local preview](./preview_mock.mjs) uses built-in modules and its own sample data, so it differs from the Daybook demo.
@@ -86,6 +121,8 @@ PREVIEW_LANG=en node preview_mock.mjs
 ```
 
 In PowerShell, set `$env:PREVIEW_LANG = "en"` before running `node preview_mock.mjs`. Open [the local panel](http://127.0.0.1:18090/?lang=en). For verification, see the [check script](./tools/pre_pr_check.py) and [CI workflow](./.github/workflows/ci.yml).
+
+</details>
 
 [Report a demo or documentation issue](https://github.com/tonysuper666-creator/butler-os/issues) with the language, page and steps to reproduce it. Please use sample data and omit private logs and credentials.
 
