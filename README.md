@@ -2,7 +2,9 @@
 
 [简体中文](./README.zh-CN.md)  ·  [Try the demo](https://tonysuper666-creator.github.io/butler-os/?lang=en)  ·  [Architecture](./docs/ARCHITECTURE.md)  ·  [Design decisions](./docs/DESIGN-DECISIONS.md)
 
-Butler coordinates AI coding agents across machines. Follow a build from the conversation that started it to the test that cleared it for release.
+**Four apps, one release. What’s ready to ship?**
+
+Butler coordinates AI coding agents across machines. In the Daybook demo, the team is building a photo importer that keeps every original without creating duplicates. Make a decision for the team, follow the checks on each platform and see which tests still stand between the team and release.
 
 ![Butler showing Aurora’s recovery tests and a Windows decision in the Daybook demo](./docs/images/butler-hero-en.png)
 
@@ -10,7 +12,7 @@ Butler coordinates AI coding agents across machines. Follow a build from the con
 
 ## Two photos, one filename
 
-When several agents work on a release, a decision in one conversation can change a test on another machine. Try it with a photo importer. Two different photos arrive on Windows, both called `IMG_001.jpg`. Vale asks which one to keep. You say both. **Has the Windows build passed?**
+Two different photos arrive on Windows, both called `IMG_001.jpg`. Vale asks which one to keep. You say both. **Has the Windows build passed?**
 
 The team now knows the rule. It still has to import the two photos and check that neither original changed.
 
@@ -35,21 +37,37 @@ The [project view](https://tonysuper666-creator.github.io/butler-os/?lang=en#war
 
 For **DAY-28**, Iris will compare the groups of duplicates found by each app. Two libraries can both contain 120 photos and still disagree about which ones to keep. This shared check counts once toward the release.
 
+**What would clear Windows?** Import the pair, open both saved files and compare each with its original. Repeat the import. Both originals should still be there, with no extra copies. A reviewer can then record that result against the tested build. The checks on the other platforms stay open until they have their own evidence.
+
 ## Following a build from a phone
 
 On the mobile website you can read a test result, check another platform and open the report.
 
 <img src="./docs/images/butler-mobile-en.png" width="100%" alt="Chat, project checks and files on the mobile web">
 
-## How the scheduler handles a handoff
+## What happens if the test machine goes offline?
+
+Imagine the export screen cuts off a filename on a phone. A developer can fix the layout while the phone is unavailable, provided the task allows offline work. The reviewer still needs the phone to check the fix. If the team replaces the build, the earlier test result stays with the file the reviewer actually opened.
+
+The demo shows progress by platform. The [backend design notes](./docs/FIVE-CHANGES.md) follow this fictional export through a handoff and explain why counting assignments, finished runs and accepted work gives three different answers.
+
+## Trace a handoff in the public code
 
 Suppose a machine drops offline just after an agent posts a result. Before assigning the work again, I want to know whether that result belongs to the latest attempt. These are the three places I’d start in the public code.
 
 - [Assignment records](./fleet/core_store.py) track who holds a task. The [scheduler tests](./fleet/tests/test_core.py) check that restarting the scheduler can’t give the same task two active assignments.
 - [Matching a reply to a run](./fleet/beads.py) happens in `bound_receipts`. It checks the task, the message that started the run, the agent and the time of the reply. An earlier run’s success can’t fill a gap in a later report.
-- [Choosing a reviewer](./fleet/dispatch_shadow.py) starts with `qa_author_vendors`. For independent review, Butler checks which providers contributed to the change before choosing another provider to verify it.
+- [Choosing a reviewer](./fleet/dispatch_shadow.py) starts with `qa_author_vendors`. This public snapshot checks which providers contributed to the change before choosing another provider to verify it.
 
-[Design decisions](./docs/DESIGN-DECISIONS.md) explains how Butler handles follow-ups and changes of direction. [Five backend changes](./docs/FIVE-CHANGES.md) follows a fictional export bug through a handoff. It covers what we verified through records, simulations and isolated restores, and what still needs a live test.
+**Try the handoff locally.** Authorized maintainers can run the [checkpoint tests](./fleet/tests/test_beads.py) from the repository root with Python 3.12. They use an in-memory database and need no model access.
+
+```sh
+python -B -m unittest discover -s fleet/tests -p test_beads.py
+```
+
+Look for `OK`. The handoff test first refuses a second agent while the original assignment is active. Once it expires, the new agent recovers the saved revision and next step. The other test checks that standing decisions retain their priority as routine notes age.
+
+See [Design decisions](./docs/DESIGN-DECISIONS.md) for follow-ups and changes of direction, and [Five backend changes](./docs/FIVE-CHANGES.md) for how to compare reasoning settings using actual review outcomes, time and usage.
 
 ## What’s in this repository
 
