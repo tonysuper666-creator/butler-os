@@ -3,14 +3,14 @@
 <p align="center">Coordinate AI coding agents across machines and track each build from assignment to review.</p>
 
 <p align="center">
-  <strong><a href="https://tonysuper666-creator.github.io/butler-os/?lang=en">Try the demo ↗</a></strong> &nbsp; · &nbsp; <a href="./docs/FIVE-CHANGES.md">Backend updates</a> &nbsp; · &nbsp; <a href="./docs/ARCHITECTURE.md">Architecture</a> &nbsp; · &nbsp; <a href="./docs/DESIGN-DECISIONS.md">Design decisions</a> &nbsp; · &nbsp; <a href="./README.zh-CN.md">简体中文</a>
+  <strong><a href="https://tonysuper666-creator.github.io/butler-os/?lang=en">Demo&nbsp;↗</a></strong>&ensp; <a href="./docs/FIVE-CHANGES.md">Updates</a>&ensp; <a href="./docs/ARCHITECTURE.md">Architecture</a>&ensp; <a href="./docs/DESIGN-DECISIONS.md">Design</a>&ensp; <a href="./README.zh-CN.md">中文</a>
 </p>
 
 ![Butler showing Aurora’s recovery tests and a Windows decision in the Daybook demo](./docs/images/butler-hero-en.png)
 
 *Daybook is a fictional product shown for illustration. Any resemblance to actual products is coincidental.*
 
-**Backend highlights**　[Offline development](#what-happens-if-the-test-machine-goes-offline) · [Replay a handoff](#trace-a-handoff-in-the-public-code) · [Usage per accepted change](./docs/FIVE-CHANGES.md#04-resource-allocation)
+**New**　[Offline work](#what-happens-if-the-test-machine-goes-offline) · [Handoff test](#trace-a-handoff-in-the-public-code) · [Model usage](./docs/FIVE-CHANGES.md#04-resource-allocation)
 
 ## Two photos, one filename
 

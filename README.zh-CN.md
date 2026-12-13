@@ -1,16 +1,16 @@
 <h1 align="center">Butler</h1>
 
-<p align="center">让不同机器上的 AI 一起开发软件。谁在做、哪一版测过、离发布还差什么，都能在这里查到。</p>
+<p align="center">让不同机器上的 AI 一起开发软件。随时查看谁在做、哪版测过、离发布还差什么。</p>
 
 <p align="center">
-  <strong><a href="https://tonysuper666-creator.github.io/butler-os/?lang=zh">打开演示 ↗</a></strong>　 · 　<a href="./docs/FIVE-CHANGES.zh-CN.md">后端新进展</a>　 · 　<a href="./docs/ARCHITECTURE.zh-CN.md">架构</a>　 · 　<a href="./docs/DESIGN-DECISIONS.zh-CN.md">设计取舍</a>　 · 　<a href="./README.md">English</a>
+  <strong><a href="https://tonysuper666-creator.github.io/butler-os/?lang=zh">演示&nbsp;↗</a></strong>　<a href="./docs/FIVE-CHANGES.zh-CN.md">后端进展</a>　<a href="./docs/ARCHITECTURE.zh-CN.md">架构</a>　<a href="./docs/DESIGN-DECISIONS.zh-CN.md">设计</a>　<a href="./README.md">English</a>
 </p>
 
 ![Butler 里 Aurora 的断盘恢复报告和等待决定的 Windows 同名照片问题](./docs/images/butler-hero-zh.png)
 
-*拾光为虚构产品，仅作演示。如有雷同，纯属巧合。*
+*「拾光」为虚构示例，如有雷同纯属巧合。*
 
-**这次更新**　[手机离线时怎么接着做](#测试机离线了哪些工作还能继续) · [复现一次交接](#在公开代码里追踪一次交接) · [按实际交付看模型用量](./docs/FIVE-CHANGES.zh-CN.md#04-额度与资源调度)
+**这次更新**　[离线开发](#测试机离线了哪些工作还能继续) · [交接测试](#在公开代码里追踪一次交接) · [模型用量](./docs/FIVE-CHANGES.zh-CN.md#04-额度与资源调度)
 
 ## 两张照片，一个文件名
 
