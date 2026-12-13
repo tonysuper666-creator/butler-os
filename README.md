@@ -1,18 +1,20 @@
-# Butler
+<h1 align="center">Butler</h1>
 
-[简体中文](./README.zh-CN.md)  ·  [Try the demo](https://tonysuper666-creator.github.io/butler-os/?lang=en)  ·  [Architecture](./docs/ARCHITECTURE.md)  ·  [Design decisions](./docs/DESIGN-DECISIONS.md)
+<p align="center">Coordinate AI coding agents across machines and track each build from assignment to review.</p>
 
-**Four apps, one release. What’s ready to ship?**
-
-Butler coordinates AI coding agents across machines. In the Daybook demo, the team is building a photo importer that keeps every original without creating duplicates. Make a decision for the team, follow the checks on each platform and see which tests still stand between the team and release.
+<p align="center">
+  <strong><a href="https://tonysuper666-creator.github.io/butler-os/?lang=en">Try the demo ↗</a></strong> &nbsp; · &nbsp; <a href="./docs/FIVE-CHANGES.md">Backend updates</a> &nbsp; · &nbsp; <a href="./docs/ARCHITECTURE.md">Architecture</a> &nbsp; · &nbsp; <a href="./docs/DESIGN-DECISIONS.md">Design decisions</a> &nbsp; · &nbsp; <a href="./README.zh-CN.md">简体中文</a>
+</p>
 
 ![Butler showing Aurora’s recovery tests and a Windows decision in the Daybook demo](./docs/images/butler-hero-en.png)
 
 *Daybook is a fictional product shown for illustration. Any resemblance to actual products is coincidental.*
 
+**Backend highlights**　[Offline development](#what-happens-if-the-test-machine-goes-offline) · [Replay a handoff](#trace-a-handoff-in-the-public-code) · [Usage per accepted change](./docs/FIVE-CHANGES.md#04-resource-allocation)
+
 ## Two photos, one filename
 
-Two different photos arrive on Windows, both called `IMG_001.jpg`. Vale asks which one to keep. You say both. **Has the Windows build passed?**
+In the demo, four agents are preparing Daybook 2.0, a photo library for four platforms. Two cameras have saved different photos as `IMG_001.jpg`. Vale asks whether Windows should keep both by default or ask every time. You choose **Keep both**. Has the Windows build passed?
 
 The team now knows the rule. It still has to import the two photos and check that neither original changed.
 
@@ -37,7 +39,7 @@ The [project view](https://tonysuper666-creator.github.io/butler-os/?lang=en#war
 
 For **DAY-28**, Iris will compare the groups of duplicates found by each app. Two libraries can both contain 120 photos and still disagree about which ones to keep. This shared check counts once toward the release.
 
-**What would clear Windows?** Import the pair, open both saved files and compare each with its original. Repeat the import. Both originals should still be there, with no extra copies. A reviewer can then record that result against the tested build. The checks on the other platforms stay open until they have their own evidence.
+**What would clear Windows?** Import the pair, open both saved files and compare each with its original. Repeat the import. Both originals should still be there, with no extra copies. A reviewer can then mark this check as passed for that Windows build. Android, macOS and the shared comparison still need evidence.
 
 ## Following a build from a phone
 
@@ -49,7 +51,9 @@ On the mobile website you can read a test result, check another platform and ope
 
 Imagine the export screen cuts off a filename on a phone. A developer can fix the layout while the phone is unavailable, provided the task allows offline work. The reviewer still needs the phone to check the fix. If the team replaces the build, the earlier test result stays with the file the reviewer actually opened.
 
-The demo shows progress by platform. The [backend design notes](./docs/FIVE-CHANGES.md) follow this fictional export through a handoff and explain why counting assignments, finished runs and accepted work gives three different answers.
+![Daybook example. Build 42 passed a phone test. Build 43 has a different package and needs a fresh test.](./docs/images/build-handoff-en.svg)
+
+[Read the handoff notes](./docs/FIVE-CHANGES.md) to see what the next agent inherits and why an eight-hour report counts assignments, completed runs and accepted work separately.
 
 ## Trace a handoff in the public code
 

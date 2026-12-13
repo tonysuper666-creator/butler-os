@@ -34,7 +34,9 @@ First match the project and release. Then separate platform requirements from sh
 
 Building, uploading, download availability, independent verification and user trials are separate events. The recipient checks the actual file. If a submission has an uncertain outcome, look up the original request first.
 
-**Device handoff in an isolated replay.** A long filename gets clipped on the phone’s export screen. The task explicitly allows an offline layout fix and requires an independent check on a phone. The developer can start immediately. The reviewer checks the build receipt, source revision and file checksum before testing. A replacement package needs fresh evidence. An emulator is an option only when the original instructions allow it and no later instruction rules it out.
+**Device handoff in an isolated replay.** A long filename gets clipped on the phone’s export screen. The task explicitly allows an offline layout fix and requires an independent check on a phone. The developer can start immediately. The reviewer checks the build receipt, source revision and file checksum before testing. A replacement package needs fresh evidence. This example still requires a physical phone.
+
+Some Android tasks allow emulator testing. The original instructions must explicitly permit it, that permission must still hold and the package must match the delivery record.
 
 **Reading a delivery report.** Pick a fixed eight-hour window in UTC. Count assignments and distinct tasks separately. A retry adds an assignment. A finished run needs an explicit review result tied to the same assignment before it counts as accepted. A review can arrive in this window for work assigned earlier, so report that overlap separately. A change of machine can be a routine handoff. Without a record of human intervention, the report cannot establish unattended operation.
 
