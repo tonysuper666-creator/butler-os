@@ -14,9 +14,9 @@ You can work with agents in separate conversations, follow progress by platform 
 
 ### A lead agent for the whole team
 
-**Work on this has started. It is not available in the demo yet.** The goal is one place to bring every new request. You hand over scattered ideas, the lead agent assigns each one to the right team and follows it through to a result. Each piece of work keeps its own conversation, and you can always skip the lead agent and talk to the team directly.
+**The Butler lead conversation is in development; you can try it in the interactive demo.** The goal is one place to bring every new request. You hand over scattered ideas, the lead agent assigns each one to the right team and follows it through to a result. Each piece of work keeps its own conversation, and you can always skip the lead agent and talk to the team directly.
 
-![The lead agent takes your ideas and assigns them to three teams. Health probes feed it facts about machines, background jobs, builds and quota. You can also talk to any team directly.](./images/supervisor-en.jpg)
+![Butler takes your scattered ideas and assigns them to focused work threads with handoff records. Health probes feed it verified facts about hosts, jobs, builds and quotas. You can also skip Butler and chat with any thread directly.](./images/supervisor-en.png)
 
 The lead agent is a fixed role with a replaceable model. When the main model runs out of quota, a backup model takes over the role, and the role keeps its memory, decisions and open tasks. Background services continue to collect routine status and progress, so the more expensive model only spends effort on understanding, judgement and coordination.
 
@@ -24,7 +24,7 @@ The lead agent is a fixed role with a replaceable model. When the main model run
 |---|---|---|
 | Watch | Reads the state of the whole team on a schedule and flags stalls, contradictions and promises that were never kept | Live, read-only |
 | Health probes | Give the lead agent facts about machines, background jobs, builds and quota, with evidence anyone can re-check for every finding | Built, awaiting independent review |
-| Conversation | Takes your ideas, assigns the work, records each handoff and reports back once there is a result | In design |
+| Conversation | Takes your ideas, assigns the work, records each handoff and reports back once there is a result | In development (preview in demo) |
 
 #### Why health probes come first
 

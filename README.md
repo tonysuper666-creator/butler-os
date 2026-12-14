@@ -6,7 +6,7 @@
   <strong><a href="https://tonysuper666-creator.github.io/butler-os/?lang=en">Try the demo ↗</a></strong>　<a href="#how-the-team-works">How it works</a>　<a href="./README.zh-CN.md">简体中文</a>
 </p>
 
-Open Butler and you land in a conversation with **Butler**, the lead agent for the workspace. Send scattered ideas, scope changes or issues to investigate; Butler splits the work, assigns each item to the right lead, leaves a handoff record and follows it through to a result. The role stays fixed even when the underlying model changes, so decisions, memory and open tasks stay with the seat.
+Open Butler and you land in a conversation with **Butler**, the lead agent for the workspace. Send scattered ideas, scope changes or issues to investigate; Butler splits the work, assigns each item to the right lead, leaves a handoff record and follows it through to a result. The role stays fixed even when the underlying model changes, so decisions, memory and open tasks stay with the seat. The Butler lead conversation is in development; you can try it in the interactive demo.
 
 Each piece of work keeps its own **lead and working conversation**, and you can skip Butler at any time to talk to any lead directly. Butler is a self-hosted browser workspace that brings coding agents from different providers together with the computers and test devices they use: independent builds and tests run in parallel, dependent tasks follow order, and background checks keep machines, skills and quotas in line.
 
@@ -87,7 +87,7 @@ Our [latest engineering report](./docs/FIVE-CHANGES.md) covers handoffs, release
 
 Suppose a long filename gets cut off on Daybook’s export screen. Build 42 fixes the layout and a reviewer confirms it on a phone. Then the team produces build 43. The earlier report still tells you what happened on build 42. To clear build 43, the reviewer needs to check the new package and record a separate result.
 
-![Build 42 passed a phone test. Build 43 has a different package and needs its own test.](./docs/images/build-handoff-en.svg)
+![Build 42 passed a phone test. Build 43 has a different package and needs its own test.](./docs/images/build-handoff-en.png)
 
 </details>
 
