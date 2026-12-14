@@ -6,19 +6,19 @@
   <strong><a href="https://tonysuper666-creator.github.io/butler-os/?lang=en">Try the demo ↗</a></strong>　<a href="#how-the-team-works">How it works</a>　<a href="./README.zh-CN.md">简体中文</a>
 </p>
 
-Butler is a self-hosted workspace for independent developers and small software teams. It brings coding agents from different providers together with the computers and test devices they use. From a laptop, tablet or phone, you can assign work, follow a release and inspect what the team delivers.
+Open Butler and you land in a conversation with **Butler**, the lead agent for the workspace. Send scattered ideas, scope changes or issues to investigate; Butler splits the work, assigns each item to the right lead, leaves a handoff record and follows it through to a result. The role stays fixed even when the underlying model changes, so decisions, memory and open tasks stay with the seat.
 
-You set the release goal and the criteria for accepting it. Butler schedules independent tasks in parallel, matching each one to an agent with the right tools and hardware. It also checks the development environment, tracks updates to shared skills and tests whether newly connected models respond.
+Each piece of work keeps its own **lead and working conversation**, and you can skip Butler at any time to talk to any lead directly. Butler is a self-hosted browser workspace that brings coding agents from different providers together with the computers and test devices they use: independent builds and tests run in parallel, dependent tasks follow order, and background checks keep machines, skills and quotas in line.
 
-![The Butler workspace with separate agent conversations, an inline test report and a decision waiting in Current work.](./docs/images/butler-hero-en.png)
+![Butler opens on the pinned Butler lead conversation alongside separate agent sessions, an inline test report and Current work.](./docs/images/butler-hero-en.png)
 
 *The demo uses sample data. This repository contains selected parts of the implementation. Daybook is a fictional photo library. Any resemblance to actual products is coincidental.*
 
 ## How the team works
 
-### Work on several tasks at once
+### From the lead conversation to focused work threads
 
-You can discuss a desktop design with one agent while another investigates a crash on a phone. Each conversation keeps its own history. Shared summaries and the decisions behind them help the next person or agent pick up the work. When a decision needs your input, Current work shows the options and the reasoning behind them. For a difficult design choice, you can ask several models for independent proposals and have them review the options anonymously.
+Send several unrelated requests to Butler and each one moves into its own conversation, while the main thread keeps handoff records, summaries and decisions waiting on you. You can open one lead's conversation to discuss a desktop design while another agent investigates a crash on a phone. Shared summaries carry settled decisions across threads. When a decision needs your input, Current work shows the options and the reasoning behind them; for a difficult design choice, you can ask several models for independent proposals and have them review the options anonymously.
 
 A Mac can build the iOS app while a Windows PC tests the installer. While a test phone is offline, a developer can fix a layout issue in the simulator. The device check stays open until a reviewer can test the fix on the phone.
 
