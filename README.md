@@ -78,6 +78,8 @@ The demo uses sample data and scripted replies. It runs in your browser without 
 
 The [product roadmap](./docs/ROADMAP.md) explains where Butler is headed and how we plan to judge the results. The [design notes](./docs/DESIGN-DECISIONS.md) explain the trade-offs behind the product. [Architecture](./docs/ARCHITECTURE.md) shows how the web interface, session relays and scheduler fit together.
 
+**Latest: work has begun on the lead agent, its health probes are built and awaiting review, and build capacity is up by half.** See the [updates](./docs/UPDATES.md).
+
 Our [latest engineering report](./docs/FIVE-CHANGES.md) covers handoffs, release tracking, recovery, model quotas and memory. It distinguishes observations from live work, results from isolated tests and questions that still need field testing.
 
 <details>

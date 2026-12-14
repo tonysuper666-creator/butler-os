@@ -78,6 +78,8 @@ Butler 是一套面向独立开发者和小型软件团队的自托管工作台�
 
 [产品路线图](./docs/ROADMAP.zh-CN.md)说明 Butler 接下来要解决的问题，以及我们打算怎样验证这些改进。[设计问答](./docs/DESIGN-DECISIONS.zh-CN.md)记录产品取舍，[系统架构](./docs/ARCHITECTURE.zh-CN.md)介绍网页、会话中继和调度程序如何协作。
 
+**最新进展：超级主控已经开始建设，体检探针开发完成、等待复核，构建容量增加了一半。**详见[更新记录](./docs/UPDATES.zh-CN.md)。
+
 [近期的五项后端改造](./docs/FIVE-CHANGES.zh-CN.md)涵盖会话交接、版本进度、持续交付、模型额度和长期记忆。文档分别列出了已有运行记录、只做过模拟验证和仍待实测的部分。
 
 <details>
