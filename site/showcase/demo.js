@@ -38,7 +38,7 @@ window.demoProjects = function(en, now) {
         queued: []
     });
     const agents = {
-        Aurora: route(t("版本协调", "Release lead"), "build-01", "openai", "GPT", "OpenAI", "GPT", "openai"),
+        [t("管家", "Butler")]: route(t("版本协调", "Release lead"), "build-01", "openai", "GPT", "OpenAI", "GPT", "openai"),
         Reed: route(t("移动端验证", "Mobile testing"), "build-02", "google", "Gemini", "Gemini", "Gemini", "gemini"),
         Vale: route(t("桌面端体验", "Desktop design"), "build-03", "codebuddy", "MiniMax M4 · CodeBuddy", "CodeBuddy", "MiniMax", "codebuddy"),
         Iris: route(t("独立复核", "Independent review"), "build-04", "minimax", "MiniMax M4", "MiniMax", "MiniMax", "mcode")
@@ -62,7 +62,7 @@ window.demoProjects = function(en, now) {
     }) ];
     const active = [ issue(20, "shared", "Iris", t("四端归档后保留原图", "Keep originals intact on all four platforms"), t("120 张样片逐一校验，归档前后文件一致。", "All 120 archived samples match the originals."), {
         covers: clients
-    }), issue(21, "shared", "Vale", t("识别改名后重复导入的原图", "Recognize renamed originals on reimport"), t("再次导入同一批样片，新增 0 张。", "Reimporting the same set added no photos.")), issue(22, "ios", "Reed", t("实况照片保留动静配对", "Preserve Live Photo pairs"), t("重新打开相册后，实况照片可正常播放。", "Live Photos play after reopening the album.")), issue(23, "android", "Reed", t("离线导入本地照片", "Import local photos offline"), t("断网导入后可立即打开原图。", "Originals open immediately after an offline import.")), issue(24, "mac", "Aurora", t("保留原始拍摄时间", "Preserve capture timestamps"), t("导入前后的拍摄时间和时区一致。", "Capture times and time zones match the source files.")), issue(25, "mac", "Aurora", t("外置盘重连后续传", "Resume imports after reconnecting a drive"), t("前 3 轮续传分别用时 3.2、2.6、2.9 秒。第 4 轮测试写入中断，结果待核对。", "The first 3 trials resumed in 3.2, 2.6 and 2.9 seconds. Trial 4 tests a mid-write disconnect. Its result is pending."), {
+    }), issue(21, "shared", "Vale", t("识别改名后重复导入的原图", "Recognize renamed originals on reimport"), t("再次导入同一批样片，新增 0 张。", "Reimporting the same set added no photos.")), issue(22, "ios", "Reed", t("实况照片保留动静配对", "Preserve Live Photo pairs"), t("重新打开相册后，实况照片可正常播放。", "Live Photos play after reopening the album.")), issue(23, "android", "Reed", t("离线导入本地照片", "Import local photos offline"), t("断网导入后可立即打开原图。", "Originals open immediately after an offline import.")), issue(24, "mac", t("管家", "Butler"), t("保留原始拍摄时间", "Preserve capture timestamps"), t("导入前后的拍摄时间和时区一致。", "Capture times and time zones match the source files.")), issue(25, "mac", t("管家", "Butler"), t("外置盘重连后续传", "Resume imports after reconnecting a drive"), t("前 3 轮续传分别用时 3.2、2.6、2.9 秒。第 4 轮测试写入中断，结果待核对。", "The first 3 trials resumed in 3.2, 2.6 and 2.9 seconds. Trial 4 tests a mid-write disconnect. Its result is pending."), {
         state: "running",
         receipt: "observed",
         lane: "agent_qa",
@@ -337,7 +337,7 @@ window.demoProjects = function(en, now) {
         output: {
             agents: 4,
             online: 4,
-            working_now: [ "Aurora" ],
+            working_now: [ t("管家", "Butler") ],
             h1: {
                 started: 6,
                 finished: 5,
@@ -361,7 +361,7 @@ window.demoProjects = function(en, now) {
             at: at(-24),
             what: t("开始执行", "Started"),
             card: "DAY-25",
-            agent: "Aurora",
+            agent: t("管家", "Butler"),
             machine: "build-01"
         }, {
             at: at(-6),
@@ -428,7 +428,7 @@ window.demoConversations = function(en, now) {
         archived: false
     };
     const projects = [ project ];
-    const people = [ [ "butler", "Aurora", "GPT", "openai", t("版本协调", "Release lead"), t("重复导入修复", "Repeat imports") ], [ "reed", "Reed", "Gemini", "google", t("移动端验证", "Mobile testing"), t("省电模式下的导入", "Battery saver") ], [ "vale", "Vale", "MiniMax M4 · CodeBuddy", "codebuddy", t("桌面端体验", "Desktop design"), t("同名照片怎么存", "Filename conflicts") ], [ "iris", "Iris", "MiniMax M4", "minimax", t("独立复核", "Independent review"), t("四端结果比对", "Cross-platform checks") ] ].map(([key, name, model, vendor, role, sessionTitle], index) => ({
+    const people = [ [ "butler", t("管家", "Butler"), "GPT", "openai", t("版本协调", "Release lead"), t("重复导入修复", "Repeat imports") ], [ "reed", "Reed", "Gemini", "google", t("移动端验证", "Mobile testing"), t("省电模式下的导入", "Battery saver") ], [ "vale", "Vale", "MiniMax M4 · CodeBuddy", "codebuddy", t("桌面端体验", "Desktop design"), t("同名照片怎么存", "Filename conflicts") ], [ "iris", "Iris", "MiniMax M4", "minimax", t("独立复核", "Independent review"), t("四端结果比对", "Cross-platform checks") ] ].map(([key, name, model, vendor, role, sessionTitle], index) => ({
         key: key,
         name: name,
         model: model,
@@ -668,7 +668,7 @@ window.demoConversations = function(en, now) {
                         daybook: done.length
                     },
                     byActor: {
-                        Aurora: 1,
+                        [t("管家", "Butler")]: 1,
                         Reed: 2,
                         Vale: 1,
                         Iris: 1
