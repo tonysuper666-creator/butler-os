@@ -1784,6 +1784,7 @@ if (typeof module !== "undefined" && module.exports) module.exports = {
 "use strict";
 
 (() => {
+    const HOME = "butler";
     function normalizeOrder(value) {
         return Array.isArray(value) ? [ ...new Set(value.filter(k => typeof k === "string" && k)) ] : [];
     }
@@ -1798,7 +1799,10 @@ if (typeof module !== "undefined" && module.exports) module.exports = {
                 byKey.delete(key);
             }
         }
-        return [ ...sorted, ...byKey.values() ];
+        const ordered = [ ...sorted, ...byKey.values() ];
+        const home = ordered.findIndex(t => t.key === HOME && t.primary !== false);
+        if (home > 0) ordered.unshift(...ordered.splice(home, 1));
+        return ordered;
     }
     function tabTargets(targets, order) {
         return orderedTargets(targets, order).filter(t => t.primary !== false);
@@ -1806,21 +1810,24 @@ if (typeof module !== "undefined" && module.exports) module.exports = {
     function moveTarget(order, key, destination) {
         const next = normalizeOrder(order);
         const from = next.indexOf(key);
-        if (from < 0 || !Number.isInteger(destination)) return next;
+        if (from < 0 || key === HOME || !Number.isInteger(destination)) return next;
         next.splice(from, 1);
-        next.splice(Math.max(0, Math.min(destination, next.length)), 0, key);
+        const floor = next[0] === HOME ? 1 : 0;
+        next.splice(Math.max(floor, Math.min(destination, next.length)), 0, key);
         return next;
     }
     function label(target) {
+        if (target?.key === HOME) return document.documentElement.lang === "en" ? "Butler" : "管家";
         return target?.short || target?.name || target?.key || "Butler";
     }
     function speaker(target, msg) {
         const who = typeof msg?.who === "string" ? msg.who : msg?.who?.name || msg?.who?.role;
         if (msg?.from === "peer") return who || "协作主控";
-        if (target?.key === "butler" && msg?.from === "agent" && /^Butler(?:[（(]我[）)])?$/.test(who)) return label(target);
+        if (target?.key === HOME && msg?.from === "agent") return label(target);
         return who || label(target);
     }
     window.ButlerSessionTabs = {
+        HOME: HOME,
         normalizeOrder: normalizeOrder,
         orderedTargets: orderedTargets,
         tabTargets: tabTargets,
@@ -3703,9 +3710,9 @@ function renderTargetOrderList() {
         }, direction === "置顶" ? "置顶" : direction === "前移" ? "↑" : "↓");
         return el("li", {}, el("span", {
             class: "target-order-name"
-        }, sessionTabs.label(t)), index === 0 ? el("span", {
+        }, sessionTabs.label(t)), t.key === sessionTabs.HOME ? el("span", {
             class: "target-order-default"
-        }, "默认") : null, move(0, "置顶"), move(Math.max(0, index - 1), "前移"), move(Math.min(keys.length - 1, index + 1), "后移"));
+        }, "固定置顶") : [ move(1, "置顶"), move(Math.max(1, index - 1), "前移"), move(Math.min(keys.length - 1, index + 1), "后移") ]);
     }));
     if (focus) {
         const buttons = [ ...list.querySelectorAll("[data-order-focus]") ];
@@ -4497,15 +4504,16 @@ function renderChatHeader() {
     if (!channel) return;
     document.querySelector(".panel-channel-glyph use")?.setAttribute("href", "#desk-" + deskGlyphFor(channel.key));
     $("chat-sub-title").textContent = sessionTabs.label(channel);
+    const isHome = channel.key === sessionTabs.HOME;
     $("chat-model-pill").hidden = false;
-    $("chat-model-pill").textContent = channel.model;
-    $("chat-sub-meta").textContent = channel.desc + " · " + channel.sessionTitle;
+    $("chat-model-pill").textContent = isHome ? tr("在岗 · ", "On duty · ") + channel.model : channel.model;
+    $("chat-sub-meta").textContent = isHome ? tr("随时可聊", "Available anytime") + " · " + channel.sessionTitle : channel.desc + " · " + channel.sessionTitle;
     $("chat-sub-actions").replaceChildren(el("button", {
         type: "button",
         class: "mini-btn",
         onclick: openChatSearch
     }, tr("搜索", "Search")));
-    $("chat-text").placeholder = tr("向 " + channel.name + " 提问，试试演示回复…", "Try a sample question for " + channel.name + "…");
+    $("chat-text").placeholder = tr("向" + (isHome ? "" : " ") + sessionTabs.label(channel) + (isHome ? "" : " ") + "提问，试试演示回复…", "Try a sample question for " + sessionTabs.label(channel) + "…");
 }
 
 function stepSearch(offset) {
