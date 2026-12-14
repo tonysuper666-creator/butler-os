@@ -12,36 +12,7 @@
 
 Butler deliberately avoids maintaining a separate business database. Tasks, comments, and run histories live in the issue tracker as the single source of truth; the web server renders only what requires human attention, while Python stdlib daemons run on a 24/7 coordinator machine.
 
-```mermaid
-flowchart TB
-  subgraph Web["Web / PWA Panel (server.mjs + public/ · Node 22 Built-ins)"]
-    UI["Live Chat · Decisions · Active Work · Machines & Quotas · EN/ZH Toggle"]
-    Compare["Multi-Model Compare (Parallel Variants / Blind Peer Review / Summary)"]
-    Vault["Cross-Host File Preview & Range-Streamed Downloads"]
-  end
-
-  subgraph Hub["24/7 Coordinator Host (sync/ + fleet/ · Python Stdlib)"]
-    Relays["Native CLI Relays & Long-Poll Signals (claude / codex / studio_brain / relay_common.py)"]
-    Scheduler["Scheduler Core (dispatch_shadow.py + planner.py + replay_shadow.py)"]
-    Worker["Multi-Model Runner & File Resolver (arena_ops_worker.py)"]
-    Digest["Local Redaction & Incremental Digest (butler_sync.py + shared_chats_digest.py)"]
-  end
-
-  subgraph Hosts["Execution Hosts & Test Targets (macOS · Windows x64/ARM64 · Tart VMs · iOS/Android)"]
-    CU["Background Computer-Use Router (fleet/computer.py)"]
-    Sandbox["Kernel Process Confinement (fleet/seatbelt.py · sandbox-exec / bwrap)"]
-    Check["Pre-PR Gate & Test Integrity Guard (tools/pre_pr_check.py + verify_test_lock.py)"]
-  end
-
-  UI <-->|SSE + HMAC| Relays
-  Compare <-->|HMAC| Worker
-  Vault <-->|On-demand stream| Worker
-  Digest -->|Redacted telemetry| Web
-  Scheduler --> Hosts
-  Hosts --> CU
-  Hosts --> Sandbox
-  Hosts --> Check
-```
+![Butler system architecture showing data flow across you, Butler, health probes, leads and work threads, scheduler, and execution hosts.](./images/architecture-en.png)
 
 ---
 

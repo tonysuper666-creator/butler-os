@@ -12,36 +12,7 @@
 
 系统不自己额外存一套业务数据库：任务、评论、运行记录以工单系统为唯一事实源，面板只负责把需要人看和拍板的部分读出来，后台脚本在一台常驻机器上按分钟级与事件触发运转。
 
-```mermaid
-flowchart TB
-  subgraph Web["Web / PWA 控制面板（server.mjs + public/ · Node 22 零依赖）"]
-    UI["对话 · 待拍板事项 · 正在做 · 设备与额度 · 中英文切换"]
-    Compare["多模型对比弹窗（独立方案 / 匿名交叉评审 / 自动汇总）"]
-    Vault["跨机器文件预览与断点续传下载"]
-  end
-
-  subgraph Hub["常驻协调机（sync/ + fleet/ · Python 标准库）"]
-    Relays["原会话中继与事件长轮询（claude / codex / studio_brain / relay_common.py）"]
-    Scheduler["调度核心（dispatch_shadow.py + planner.py + replay_shadow.py）"]
-    Worker["多模型对比与文件拉取进程（arena_ops_worker.py）"]
-    Digest["会话脱敏同步与增量摘要（butler_sync.py + shared_chats_digest.py）"]
-  end
-
-  subgraph Hosts["多台执行机与测试环境（macOS · Windows x64/ARM64 · Tart 虚拟机 · iOS/Android）"]
-    CU["无焦点界面操作入口（fleet/computer.py）"]
-    Sandbox["进程目录隔离（fleet/seatbelt.py · sandbox-exec / bwrap）"]
-    Check["提交前回归与测试防删改检查（tools/pre_pr_check.py + verify_test_lock.py）"]
-  end
-
-  UI <-->|SSE + HMAC| Relays
-  Compare <-->|HMAC| Worker
-  Vault <-->|按需流式拉取| Worker
-  Digest -->|脱敏后上报状态| Web
-  Scheduler --> Hosts
-  Hosts --> CU
-  Hosts --> Sandbox
-  Hosts --> Check
-```
+![Butler 系统架构：你、管家、体检探针、主控与工作对话、调度程序与执行机器之间的数据流向。](./images/architecture-zh.png)
 
 ---
 
