@@ -36,7 +36,18 @@ When one agent submits a change, another can check it independently. Butler conn
 
 Read a report in the conversation, or open Outcomes to find a design, an installer or the underlying data. If you get a message on your phone that the import test passed, open the attached report to see which platforms and sample files the team tested.
 
-<img src="./docs/images/butler-mobile-en.png" width="100%" alt="Conversations, release checks and project files in the Butler mobile website.">
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="./docs/images/butler-mobile-chat-en.png" alt="Butler mobile chat view showing an inline test report and resume timing chart."></td>
+    <td align="center" width="33%"><img src="./docs/images/butler-mobile-project-en.png" alt="Butler mobile project view showing Daybook 2.0 checks by platform."></td>
+    <td align="center" width="33%"><img src="./docs/images/butler-mobile-outcomes-en.png" alt="Butler mobile outcomes view listing designs, reports and sample data."></td>
+  </tr>
+  <tr>
+    <td align="center">Chat and test report</td>
+    <td align="center">Release checks</td>
+    <td align="center">Files and outcomes</td>
+  </tr>
+</table>
 
 ## How Butler keeps the workspace running
 

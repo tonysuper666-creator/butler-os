@@ -36,7 +36,18 @@ Butler 是一套面向独立开发者和小型软件团队的自托管工作台�
 
 你可以直接在对话里读测试报告，也可以去「成果」查找设计稿、安装包和原始数据。离开电脑后，用手机浏览器就能接着看。例如，看到一条「导入测试通过」的消息，你可以打开随附的报告，确认测试覆盖了哪些平台和样片。
 
-![手机浏览器中的 Butler。依次展示对话、项目验收进度和可供查阅的成果文件。](./docs/images/butler-mobile-zh.png)
+<table>
+  <tr>
+    <td align="center" width="33%"><img src="./docs/images/butler-mobile-chat-zh.png" alt="手机浏览器中的 Butler 对话页面，展示测试报告与恢复用时图表。"></td>
+    <td align="center" width="33%"><img src="./docs/images/butler-mobile-project-zh.png" alt="手机浏览器中的 Butler 项目页面，展示拾光 2.0 的各端验收进度。"></td>
+    <td align="center" width="33%"><img src="./docs/images/butler-mobile-outcomes-zh.png" alt="手机浏览器中的 Butler 成果页面，展示可预览的设计稿与校验报告。"></td>
+  </tr>
+  <tr>
+    <td align="center">对话与测试报告</td>
+    <td align="center">项目验收进度</td>
+    <td align="center">文件与成果</td>
+  </tr>
+</table>
 
 ## Butler 如何维护开发环境
 
