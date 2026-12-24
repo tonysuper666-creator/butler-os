@@ -66,7 +66,7 @@ The rewrite followed a measurement of the old core. In 24 hours it dispatched 17
 - **Live**　A daily check records new model names from the command-line tools and from vendors' model pages.
 - **In progress**　For a new model that has joined the pool and has a working channel, the system creates a trial seat by itself, at most one a day. The code is written but has not yet run in the new core.
 - **In progress**　The path from trial results to regular duty is not yet complete. We plan to weigh what others have actually built with a model alongside its public benchmark scores.
-- **In progress**　The daily inventory of skills and tools has stopped; a research seat looks things up when needed. Connecting discovery, side-by-side trials and adoption to the new core is not finished.
+- **In progress**　The daily search for new skills has stopped; a research seat looks things up when needed. Installed tools and skills are still inventoried every day. Connecting discovery, side-by-side trials and adoption to the new core is not finished.
 
 ### Panel redesign
 

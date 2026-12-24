@@ -36,7 +36,7 @@ The backend overhaul comes first. Other directions are paused and will resume fr
 
 ### 5. Finding and tuning new skills
 
-- **So far:** there is an admission rule: pin a revision, run a side-by-side trial under the same conditions, review it independently and count it stable only after several real tasks succeed. A new upstream release does not overwrite the one in use. The daily automatic search and inventory have been stopped; research agents look when something is needed.
+- **So far:** there is an admission rule: pin a revision, run a side-by-side trial under the same conditions, review it independently and count it stable only after several real tasks succeed. A new upstream release does not overwrite the one in use. The daily search for new skills has stopped; research agents look when something is needed. Installed tools and skills are still inventoried every day.
 - **Next:** connect this path of discovery and trial to the new core.
 - **Done when:** adopted skills show a reviewable improvement on real tasks, those without one stay out and no code of unknown origin is installed.
 
