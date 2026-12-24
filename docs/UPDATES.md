@@ -10,7 +10,7 @@ This section covers 14 to 24 December. Each item is marked **Live**, **In progre
 
 ### The dispatch core was rewritten from scratch
 
-- **Live**　The new core has replaced the old one, which was switched off on 23 December. The old core's main file ran to more than 20,000 lines. The new one has 11 modules and about 3,500 lines in total. A test caps it at 3,536 lines, with no file over 500, and a change that breaks either limit cannot be merged.
+- **Live**　The new core has replaced the old one, which was switched off on 23 December. The old core's main file ran to nearly 20,000 lines. The new one has 11 modules and about 3,500 lines in total. A test caps it at 3,536 lines, with no file over 500, and a change that breaks either limit cannot be merged.
 - **Live**　There are only six reasons for not dispatching a task. A pure function decides the next step: no network, no file reads, no clock, so the same facts always give the same answer. [Architecture](ARCHITECTURE.md#the-new-dispatch-core) shows how a task moves.
 - **In progress**　Modules left over from the old core, and other old backend code, are being removed piece by piece.
 
@@ -46,7 +46,7 @@ The rewrite followed a measurement of the old core. In 24 hours it dispatched 17
 ### New models: discovery, trial, regular duty
 
 - **Live**　A daily check records new model names from the command-line tools and from vendors' model pages.
-- **Live**　For a new model that has joined the pool and has a working channel, the system can create a trial seat by itself, at most one a day.
+- **In progress**　For a new model that has joined the pool and has a working channel, the system creates a trial seat by itself, at most one a day. The code is written but has not yet run in the new core.
 - **In progress**　The path from trial results to regular duty is not yet complete. We plan to weigh what others have actually built with a model alongside its public benchmark scores.
 - **In progress**　Skills and tools are inventoried daily. Connecting discovery, side-by-side trials and adoption to the new core is not finished.
 
