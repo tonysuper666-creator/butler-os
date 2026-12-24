@@ -830,7 +830,11 @@ def render_session_md(s: dict) -> str:
 
 
 def build_chores_md(chores: list[dict], noise: list[dict], stamp: str) -> str:
-    cut_7d = (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
+    try:    # the window ends at the digest's own time, not the wall clock, so a rebuild of an old digest says the same
+        end = datetime.strptime(stamp, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    except (TypeError, ValueError):
+        end = datetime.now(timezone.utc)
+    cut_7d = (end - timedelta(days=7)).strftime("%Y-%m-%dT%H:%M:%SZ")
     raw_active = [c for c in sorted(chores, key=lambda x: x.get("updated_at") or "", reverse=True) if (c.get("updated_at") or "") >= cut_7d]
 
     # Unresolved chores are state, not memories. Preserve each reminder even when
