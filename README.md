@@ -42,9 +42,9 @@ Read a report in the conversation, or open Outcomes to find a design, an install
 
 Keeping a development environment healthy takes work, especially when the machines run different tools. Butler schedules routine maintenance alongside project tasks and keeps a record of what changed.
 
-- **Development environments.** Butler checks machine availability, disk space and client versions. It waits for active jobs to finish before updating an approved client. Agents on other machines can keep working.
-- **Skills and tools.** Butler looks for new tools, tracks upstream changes and inventories installed skills. Candidates go through side-by-side trials and review on real tasks. A new revision stays separate from the version the team already relies on.
-- **Models and quotas.** Butler checks that a new model can respond. The team uses dated public benchmarks to assess capabilities. The scheduler considers task type and available quota, and records turnaround time and rework for future comparisons. The Overview shows usage and machine status.
+- **Development environments.** Each machine is registered with what it can do and how many jobs it takes at once, and dispatch pauses when it drops offline or misbehaves. Butler checks machine availability, disk space and client versions. It waits for active jobs to finish before updating an approved client. Agents on other machines can keep working.
+- **Skills and tools.** Butler looks for new tools, tracks upstream changes and inventories installed skills. Candidates go through side-by-side trials and review on real tasks. A new revision stays separate from the version the team already relies on. Connecting this path to the new dispatch core is still in progress.
+- **Models and quotas.** Butler looks for newly released models every day and can create a trial seat for one it can call; the path from trial to regular duty is still being completed. The scheduler uses public benchmarks and its own records to pick the qualified agent with the lowest total cost. Subscriptions from several providers are paced to their reset times, and work moves to the next provider when one runs out. The Overview shows usage and machine status.
 
 ## Make a decision in the demo
 
@@ -78,7 +78,7 @@ The demo uses sample data and scripted replies. It runs in your browser without 
 
 The [product roadmap](./docs/ROADMAP.md) explains where Butler is headed and how we plan to judge the results. The [design notes](./docs/DESIGN-DECISIONS.md) explain the trade-offs behind the product. [Architecture](./docs/ARCHITECTURE.md) shows how the web interface, session relays and scheduler fit together.
 
-**Latest: work has begun on the lead agent, its health probes are built and awaiting review, and build capacity is up by half.** See the [updates](./docs/UPDATES.md).
+**Latest: a dispatch core rewritten from scratch has replaced the old one, each product has its own project lead, and the panel has new overview and quota pages.** See the [updates](./docs/UPDATES.md).
 
 Our [latest engineering report](./docs/FIVE-CHANGES.md) covers handoffs, release tracking, recovery, model quotas and memory. It distinguishes observations from live work, results from isolated tests and questions that still need field testing.
 

@@ -43,9 +43,34 @@ flowchart TB
   Hosts --> Check
 ```
 
+### The new dispatch core
+
+The diagram above and the decisions below describe the public snapshot. The private environment now runs a rewritten dispatch core that keeps state in its own ledger and no longer guesses it from comments or titles.
+
+A task moves through these stages. Only work that ships to users passes through “awaiting release”:
+
+`to do → in progress → in review → awaiting merge → awaiting release → done`
+
+It advances only on facts: a finished run, a commit, a review verdict, a merge record, a build artifact. A verdict holds only for the commit it examined, so a new commit is reviewed again. Shipping a task does not mean the goal is met; goals are judged separately against their acceptance criteria.
+
+When a task cannot be dispatched, the reason is one of six, with a note on what will cause it to be reconsidered:
+
+| Reason | Cleared when |
+|---|---|
+| Already running, or would change the same code | The earlier task ends |
+| A prerequisite is unfinished | It is finished or withdrawn |
+| No seat or quota | A slot frees up, quota resets or a channel recovers |
+| Needs the owner's authorisation | The owner answers |
+| The owner said stop | The owner lifts it |
+| Repeated failure | A project lead changes the approach |
+
+The part that decides the next step is a pure function: the same facts always give the same result, with no network, file reads or clock, so any decision can be reproduced in a test. Gathering facts, dispatching and bookkeeping live in other modules.
+
 ---
 
 ## Six Engineering Decisions
+
+The code in this repository is a snapshot from 14 December and does not include the new dispatch core. The six points below describe the code in that snapshot.
 
 ### 1. Why Zero Third-Party Packages
 When scripts run unattended across macOS workstations, x64/ARM64 Windows machines, and Linux VMs, `node_modules` trees and compiled Python wheels inevitably drift and break background daemons. Keeping the entire server in Node 22 built-ins (`node:http`, `node:crypto`, `node:test`) and all coordinator scripts in Python 3.10+ stdlib (`sqlite3`, `urllib`, `unittest`) means every machine runs from a bare `git pull`, and full CI completes 450+ tests in ~25 seconds.
