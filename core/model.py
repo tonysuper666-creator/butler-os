@@ -69,7 +69,7 @@ class Attempt:
 
 @dataclass(frozen=True)
 class Relay:
-    """The step a release in flight is at, worked out from its recipe. See fleet/release_relay.py."""
+    """The step a release in flight is at, worked out from its recipe."""
     text: str = ""
     role: Role = Role.RELEASE
     score: float = 0.0

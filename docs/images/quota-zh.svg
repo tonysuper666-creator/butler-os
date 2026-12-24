@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="822" viewBox="0 0 960 822" role="img" aria-labelledby="title desc">
   <title id="title">Butler 怎么用订阅额度</title>
-  <desc id="desc">每个额度池对照一条匀速线。超前的池子成本变贵，活自然让给别家；落后、到重置用不完的部分成本按 0 算、排最前，还没有合适的活就叫醒项目主管，从已有差距里开有价值的活，没有就不开。越近重置调得越用力。程序管节奏，主管管值不值得做。</desc>
+  <desc id="desc">每个额度池对照一条匀速线。超前的池子成本变贵，活自然让给别家；落后、到重置用不完的部分成本按 0 算、在同一层工位里排最前，还没有合适的活就叫醒项目主管，从已有差距里开有价值的活，没有就不开。越近重置调得越用力。程序管节奏，主管管值不值得做。</desc>
   <defs>
     <radialGradient id="glow" cx="83%" cy="0%" r="71%">
       <stop stop-color="#523a2c"/>
@@ -50,8 +50,8 @@
     <text x="62" y="662" font-size="15" fill="#cfc7bb" text-anchor="start">活自然让给别家。</text>
     <rect x="488" y="550" width="432" height="176" rx="12" fill="#283129" stroke="#75927f"/>
     <text x="510" y="586" font-size="20" fill="#a4c4ae" text-anchor="start" font-weight="600">落后：找活干</text>
-    <text x="510" y="616" font-size="15" fill="#cfc7bb" text-anchor="start">到重置用不完的部分，成本按 0 算，排最前。</text>
-    <text x="510" y="649" font-size="15" fill="#cfc7bb" text-anchor="start">还没有合适的活，就叫醒项目主管（正在接入），</text>
+    <text x="510" y="616" font-size="15" fill="#cfc7bb" text-anchor="start">到重置用不完的部分，成本按 0，同一层里排最前。</text>
+    <text x="510" y="649" font-size="15" fill="#cfc7bb" text-anchor="start">还没有合适的活，就叫醒项目主管（已排队），</text>
     <text x="510" y="672" font-size="15" fill="#cfc7bb" text-anchor="start">从已有的差距里开有价值的活；</text>
     <text x="510" y="695" font-size="15" fill="#cfc7bb" text-anchor="start">没有值得做的，就不开。</text>
     <text x="480" y="770" font-size="22" fill="#fff6e8" text-anchor="middle" font-weight="bold" font-family="Georgia, 'Songti SC', SimSun, serif">程序管节奏，主管管值不值得做。</text>

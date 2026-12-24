@@ -14,7 +14,7 @@ Recent improvements to Butler's private environment, newest first. Figures come 
 
 Code sets the pace; project leads judge what is worth doing.
 
-- **Live**　Each quota pool is paced on its own reset time and burn rate. A pool running ahead is priced higher; the share of a lagging pool that would expire costs zero and goes first, except for expensive models.
+- **Live**　Each quota pool is paced on its own reset time and burn rate. A pool running ahead is priced higher; the share of a lagging pool that would expire costs zero and goes first within its layer, except for expensive models. Registered posts still rank ahead of cost for now; a change that drops that layer is queued.
 - **In progress**　Waking a project lead when a lagging pool has no suitable work, separate records for building and reviewing, leads marking how hard a task is, and no longer ranking registered roles above price.
 - **In progress**　A weekly view of the useful work each subscription delivered.
 

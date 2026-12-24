@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="822" viewBox="0 0 960 822" role="img" aria-labelledby="title desc">
   <title id="title">How Butler paces subscription quota</title>
-  <desc id="desc">Each pool is compared with an even-pace line. A pool running ahead is priced higher so work moves elsewhere. Quota that would expire unused costs zero and goes first; if there is no suitable task, the project lead is woken to open useful work from known gaps, or none at all. The adjustment grows stronger near reset.</desc>
+  <desc id="desc">Each pool is compared with an even-pace line. A pool running ahead is priced higher so work moves elsewhere. Quota that would expire unused costs zero and goes first among agents in the same layer; if there is no suitable task, the project lead is woken to open useful work from known gaps, or none at all. The adjustment grows stronger near reset.</desc>
   <defs>
     <radialGradient id="glow" cx="83%" cy="0%" r="71%">
       <stop stop-color="#523a2c"/>
@@ -50,8 +50,8 @@
     <text x="62" y="662" font-size="15" fill="#cfc7bb" text-anchor="start">to other providers on its own.</text>
     <rect x="488" y="550" width="432" height="176" rx="12" fill="#283129" stroke="#75927f"/>
     <text x="510" y="586" font-size="20" fill="#a4c4ae" text-anchor="start" font-weight="600">Behind: find work</text>
-    <text x="510" y="616" font-size="15" fill="#cfc7bb" text-anchor="start">Quota that would expire costs 0 and goes first.</text>
-    <text x="510" y="649" font-size="15" fill="#cfc7bb" text-anchor="start">Still nothing suitable? The lead wakes (coming)</text>
+    <text x="510" y="616" font-size="15" fill="#cfc7bb" text-anchor="start">Expiring quota costs 0, first within its layer.</text>
+    <text x="510" y="649" font-size="15" fill="#cfc7bb" text-anchor="start">Still nothing suitable? The lead wakes (queued)</text>
     <text x="510" y="672" font-size="15" fill="#cfc7bb" text-anchor="start">and opens useful tasks from known gaps.</text>
     <text x="510" y="695" font-size="15" fill="#cfc7bb" text-anchor="start">If nothing is worth doing, none is opened.</text>
     <text x="480" y="770" font-size="21" fill="#fff6e8" text-anchor="middle" font-weight="bold" font-family="Georgia, 'Songti SC', SimSun, serif">Code sets the pace. Leads judge what is worth doing.</text>

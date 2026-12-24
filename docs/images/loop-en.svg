@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="694" viewBox="0 0 960 694" role="img" aria-labelledby="title desc">
   <title id="title">How one request goes round Butler</title>
-  <desc id="desc">You say something. Butler logs it and replies at once. The project lead turns it into tasks. The scheduler picks the qualified agent with the lowest total cost, moving to the next provider if one drops. A builder opens a PR, a second agent reviews it, the program merges, packages and ships, and the project lead checks the remaining gap before the next task. Direct chats sit outside the loop, which keeps running when they are closed.</desc>
+  <desc id="desc">You say something. Butler logs it and replies at once. The project lead turns it into tasks. The scheduler picks among qualified agents by registered post first, then by lowest total cost, moving to the next provider if one drops. A builder opens a PR, a second agent reviews it, the program merges, packages and ships, and the project lead checks the remaining gap before the next task. Direct chats sit outside the loop, which keeps running when they are closed.</desc>
   <defs>
     <radialGradient id="glow" cx="83%" cy="0%" r="71%">
       <stop stop-color="#523a2c"/>
@@ -37,7 +37,7 @@
     <text x="166.0" y="415" font-size="15" fill="#cfc7bb" text-anchor="middle">turns it into tasks</text>
     <rect x="354" y="326" width="252" height="108" rx="10" fill="#2c3731" stroke="#75927f"/>
     <text x="480.0" y="363" font-size="20" fill="#fff9ef" text-anchor="middle" font-weight="600">Scheduler</text>
-    <text x="480.0" y="393" font-size="15" fill="#cfc7bb" text-anchor="middle">lowest total cost that qualifies;</text>
+    <text x="480.0" y="393" font-size="15" fill="#cfc7bb" text-anchor="middle">by post, then by lowest cost;</text>
     <text x="480.0" y="415" font-size="15" fill="#cfc7bb" text-anchor="middle">if a provider drops, try the next</text>
     <rect x="668" y="326" width="252" height="108" rx="10" fill="#3a3129" stroke="#a88a62"/>
     <text x="794.0" y="363" font-size="20" fill="#fff9ef" text-anchor="middle" font-weight="600">Builder agent</text>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="694" viewBox="0 0 960 694" role="img" aria-labelledby="title desc">
   <title id="title">Butler 的一圈是怎么转的</title>
-  <desc id="desc">你说一句话，总管家接住、记进账本并马上回话；项目主管想清楚、写成活；程序在够格的工位里挑总成本最低的派单，一家用不了就换下一家；工位开工并交出 PR；另一个工位验收；程序合并、出包、发布；项目主管看离目标还差多少，再回到下一件。主控在圈外，窗口全关掉，圈照转。</desc>
+  <desc id="desc">你说一句话，总管家接住、记进账本并马上回话；项目主管想清楚、写成活；程序在够格的工位里先按登记岗位、再按总成本挑人派单，一家用不了就换下一家；工位开工并交出 PR；另一个工位验收；程序合并、出包、发布；项目主管看离目标还差多少，再回到下一件。主控在圈外，窗口全关掉，圈照转。</desc>
   <defs>
     <radialGradient id="glow" cx="83%" cy="0%" r="71%">
       <stop stop-color="#523a2c"/>
@@ -37,7 +37,7 @@
     <text x="166.0" y="415" font-size="15" fill="#cfc7bb" text-anchor="middle">写成一件件活</text>
     <rect x="354" y="326" width="252" height="108" rx="10" fill="#2c3731" stroke="#75927f"/>
     <text x="480.0" y="363" font-size="21" fill="#fff9ef" text-anchor="middle" font-weight="600">程序派单</text>
-    <text x="480.0" y="393" font-size="15" fill="#cfc7bb" text-anchor="middle">够格的里面总成本最低</text>
+    <text x="480.0" y="393" font-size="15" fill="#cfc7bb" text-anchor="middle">先看登记岗位，再比成本</text>
     <text x="480.0" y="415" font-size="15" fill="#cfc7bb" text-anchor="middle">一家用不了，换下一家</text>
     <rect x="668" y="326" width="252" height="108" rx="10" fill="#3a3129" stroke="#a88a62"/>
     <text x="794.0" y="363" font-size="21" fill="#fff9ef" text-anchor="middle" font-weight="600">工位开工</text>
