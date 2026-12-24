@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Exam Lock, Invariants & Full Gate
+    name: Test Lock, Core Tests & Showcase
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -32,9 +32,9 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Run full pre-PR & invariant gate (Python + PowerShell + Node 22)
+      - name: Run the pre-PR gate (Python + Node 22)
         env:
           DISPATCH_NO_DEVICES: "1"
           PYTHONDONTWRITEBYTECODE: "1"
         run: |
-          python3 tools/pre_pr_check.py --base "${{ github.event_name == 'pull_request' && 'origin/main' || 'HEAD~1' }}" --require-pwsh
+          python3 tools/pre_pr_check.py --base "${{ github.event_name == 'pull_request' && 'origin/main' || 'HEAD~1' }}"

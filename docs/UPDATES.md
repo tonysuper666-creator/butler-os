@@ -4,13 +4,31 @@
 
 Recent improvements to Butler's private environment, newest first. Figures come from operating records. Anything marked “not yet measured” is an estimate that still needs live data.
 
+## 24 December 2026, evening
+
+### Documentation rewritten for the new design
+
+- The overview, [Architecture](ARCHITECTURE.md), [Design decisions](DESIGN-DECISIONS.md) and [Roadmap](ROADMAP.md) were rewritten to describe how things work now. [Five changes to Butler's backend](FIVE-CHANGES.md) is kept as history.
+
+### How quota is spent
+
+Code sets the pace; project leads judge what is worth doing.
+
+- **Live**　Each quota pool is paced on its own reset time and burn rate. A pool running ahead is priced higher; the share of a lagging pool that would expire costs zero and goes first within its layer, except for expensive models. Registered posts still rank ahead of cost for now; a change that drops that layer is queued.
+- **Queued**　Waking a project lead when a lagging pool has no suitable work, separate records for building and reviewing, leads marking how hard a task is, and no longer ranking registered roles above price.
+- **Queued**　A weekly view of the useful work each subscription delivered.
+
+### Seat table revised on actual delivery
+
+- Taking the first review after each delivered build from 22 to 24 December, Sonnet 5.6 passed 11 of 20 and Opus 5.6 25 of 42, close to each other and ahead of two other low-cost models, so the seat table made it a main developer. The samples are still small, and it will keep being adjusted on delivery.
+
 ## 24 December 2026
 
-This section covers 14 to 24 December. Each item is marked **Live**, **In progress** or **Planned**.
+This section covers 14 to 24 December. Each item is marked **Live**, **In progress**, **Queued** or **Planned**.
 
 ### The dispatch core was rewritten from scratch
 
-- **Live**　The new core has replaced the old one, which was switched off on 23 December. The old core's main file ran to nearly 20,000 lines. The new one has 11 modules and about 3,500 lines in total. A test caps it at 3,536 lines, with no file over 500, and a change that breaks either limit cannot be merged.
+- **Live**　The new core has replaced the old one, which was switched off on 23 December. The old core's main file ran to more than 20,000 lines. The new one has 11 modules and about 3,500 lines in total. A test caps it at 3,536 lines, with no file over 500, and a change that breaks either limit cannot be merged.
 - **Live**　There are only six reasons for not dispatching a task. A pure function decides the next step: no network, no file reads, no clock, so the same facts always give the same answer. [Architecture](ARCHITECTURE.md#the-new-dispatch-core) shows how a task moves.
 - **In progress**　Modules left over from the old core, and other old backend code, are being removed piece by piece.
 
@@ -41,14 +59,14 @@ The rewrite followed a measurement of the old core. In 24 hours it dispatched 17
 
 ### Spending quota evenly
 
-- **Live**　Subscriptions from several model providers are used at an even pace toward their reset times. Among qualified agents, dispatch picks the lowest total cost per accepted result, uses subscription quota that would otherwise expire first and warns when 10% remains. The quota page now leads with whether there is enough, one line per provider.
+- **Live**　Subscriptions from several model providers are used at an even pace toward their reset times. Among qualified agents, dispatch ranks registered posts first and, within each layer, picks the lowest total cost per accepted result, uses subscription quota that would otherwise expire first and warns when 10% remains. The quota page now leads with whether there is enough, one line per provider.
 
 ### New models: discovery, trial, regular duty
 
 - **Live**　A daily check records new model names from the command-line tools and from vendors' model pages.
 - **In progress**　For a new model that has joined the pool and has a working channel, the system creates a trial seat by itself, at most one a day. The code is written but has not yet run in the new core.
 - **In progress**　The path from trial results to regular duty is not yet complete. We plan to weigh what others have actually built with a model alongside its public benchmark scores.
-- **In progress**　Skills and tools are inventoried daily. Connecting discovery, side-by-side trials and adoption to the new core is not finished.
+- **In progress**　The daily search for new skills has stopped; a research seat looks things up when needed. Installed tools and skills are still inventoried every day. Connecting discovery, side-by-side trials and adoption to the new core is not finished.
 
 ### Panel redesign
 

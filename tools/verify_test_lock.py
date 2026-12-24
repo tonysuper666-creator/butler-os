@@ -2,8 +2,7 @@
 """Test integrity and dead-branch check for Butler repositories.
 
 Enforces three repository checks:
-1. Test Integrity Check: existing test files under fleet/tests/, sync/test_*, and
-   test_server.mjs cannot be deleted, nor can their test-function or assertion counts
+1. Test Integrity Check: existing test files under core/tests/ cannot be deleted, nor can their test-function or assertion counts
    decrease against the base ref unless ALLOW_TEST_REMOVAL=1 is explicitly set.
 2. Dead-Branch Check: when --require-net-deletion <paths> is passed,
    target paths must achieve net line reduction (deleted > added) without adding new
@@ -22,10 +21,7 @@ import sys
 from pathlib import Path
 
 PROTECTED_TEST_PATTERNS = (
-    "fleet/tests/test_*.py",
-    "sync/test_*.py",
-    "sync/test_*.ps1",
-    "test_server.mjs",
+    "core/tests/test_*.py",
 )
 
 PY_TEST_DEF_RE = re.compile(r"^\s*def\s+test_[A-Za-z0-9_]+\s*\(", re.M)

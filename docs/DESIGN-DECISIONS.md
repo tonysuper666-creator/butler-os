@@ -1,79 +1,53 @@
 # Butler design decisions
 
-[简体中文](DESIGN-DECISIONS.zh-CN.md)
+[简体中文](./DESIGN-DECISIONS.zh-CN.md)　[Back to the overview](../README.md)
 
-When several AI agents work at once, can the user still tell who owns each task, which build to try and which decisions still apply? These examples explain Butler’s design choices. See [Five changes to Butler’s backend](FIVE-CHANGES.md) for what has been tested.
+Each answer explains why Butler works this way and not another. The mechanism itself is in [Architecture](./ARCHITECTURE.md).
 
-**Scope** This guide covers features of my private Butler deployment. The public repository contains only part of the implementation.
+## Why rewrite from scratch instead of fixing the old core?
 
-## 01 Coordination and handoffs
+The old dispatcher sent out 178 jobs in a day, only 17 of them product work. It had 189 reasons for not dispatching, and its core was one file of more than 20,000 lines. Each new situation got another branch, and the patches bred more problems. What needed changing was how data and responsibilities were divided, which patching could not reach. The rewrite carried over only capabilities that some role in the loop actually uses, and none of the old way of writing them.
 
-**Why keep separate conversations if one coordinator can take every request?**
+## Why keep no list of backups?
 
-Interleaving several tasks makes earlier decisions hard to find. A quick question can stay in the current conversation. A follow-up belongs with the original task. An explicit new assignment starts as a draft so the user can check its content and owner. Quotes, secondhand reports and ordinary discussion should never start work on their own. Users can talk directly to the agent responsible.
+A list starts going stale the moment it is written. One day, 10 of 17 registered squads had a first choice that had already used up its quota. Refreshing the list on a timer only makes it stale more slowly. So every assignment is ranked from current scores, quota and free slots, and whoever ranks next is the backup.
 
-**How much work should the coordinator do?**
+## Why only six reasons for holding a task?
 
-It interprets requests, assigns work, checks results and follows up on commitments. Other agents handle lengthy execution. Existing processes can collect status and produce routine statistics. A user may authorize proactive research while limiting a particular discussion to evaluation.
+If reasons can be added freely, soon nobody can say why a task has not moved. With six, each tied to a definite event that clears it, waiting work is not forgotten. Adding a seventh means removing one. Not being able to read a fact does not earn a new reason either.
 
-**How can another model take over?**
+## Why must decisions be pure functions?
 
-Keep the goal, latest instructions, confirmed actions, uncertainties and next step with the task. After a cancellation request, confirm that the previous run has ended. When a submission or release has an uncertain outcome, check the original request before retrying.
+A decision that mixes in network calls, file reads and the time of day is hard to reproduce when it goes wrong. A pure function sees only the facts passed in: the same facts always give the same answer, which can be replayed from the ledger and written as a test. If the facts have not changed, the verdict cannot flip back and forth.
 
-**Which model makes the best coordinator?**
+## Why cap the number of lines?
 
-That remains open. Replay the same completed tasks without showing later outcomes. Compare how well candidates route follow-ups, respect revised decisions, investigate conflicting reports and avoid duplicate work after a handoff. Measure time to the first useful response and actual resource use as well.
+The old core reached more than 20,000 lines one small addition at a time. The core now stays within 3,536 lines, with no file over 500, or the change cannot be merged. The cap has been raised a few times, each time with a stated reason. The point is not to squeeze code but to make every new requirement answer who it belongs to.
 
-## 02 Product ownership
+## Why are the lead agents you chat with outside the loop?
 
-**Does every project need a permanent lead?**
+These are the models the owner opens to talk with. If they dispatched, chased and monitored work, the team would depend on a chat window staying open: close it or run out of quota and everything stops. So they discuss plans and hard problems and record what they hear in the ledger, where a project lead picks it up. Discussing something with one of them is not treated as an order to the team.
 
-When the team focuses on one product, Butler owns its overall outcome. Work can run in parallel within that product. Save ideas for others until the focus shifts. Revisit permanent leads if multiple products need sustained development at the same time.
+## Why don't project leads patrol on a timer?
 
-**Should research continue after the user chooses a direction?**
+If nothing has changed, another look reaches no new conclusion, costs quota and tempts the model to open useless work to show output. So a lead is woken for new words, finished or stalled work, a new release, a new problem report and the like. Something raised but not dealt with is raised again, at growing intervals.
 
-Yes. Investigate alternatives while progressing with agreed work. If new evidence challenges a decision, explain its implications and recommend a way forward. The user decides whether to change the product’s direction.
+## Why separate a failed attempt from a lost channel?
 
-**How should a shared feature count toward progress?**
+Rate limits, expired logins and machines going offline say nothing about the task. Counting them as failures would raise the level, change the approach or even stop the task for no reason. A lost channel just moves the job to another provider; only a real failure raises the level or changes approach.
 
-Suppose mobile and desktop clients both export documents. If the goal is to open each other’s files, a screenshot from one client is insufficient. Both clients can show the result, but it counts once overall. A corrected verdict should also update dependent milestones.
+## Why can't authors review their own work?
 
-## 03 Unattended work and releases
+Checking with the same understanding that produced the work tends to miss the same things. Review goes to a different agent and covers the current commit. A downgraded assignment does not relax this. Risky changes are also run for real, with proof that they can be rolled back.
 
-**Should a roadmap specify every build?**
+## Why does code pace quota while leads judge value, and why never invent work to use it up?
 
-The user defines the intended experience for a major release. Butler sequences builds, tests and fixes within the scope of the user’s authorization. A later build can correct a reversible local change. If one test needs unavailable equipment or permissions, independent work can continue.
+Which pool is ahead, which is behind and how long until reset is arithmetic that a program can redo every round, with nobody balancing by hand. Whether something is worth doing is judgement, which arithmetic cannot supply. Keeping them apart sends a lagging pool looking for valuable work rather than any work. Work opened to burn quota also takes up review, merging and machines, slowing down what matters. If nothing is worth doing, leftover quota is fine.
 
-**What progress should a returning user see?**
+## Why choose by delivery and not by reputation?
 
-Start with the last version they tried. Explain what improved, which claims have evidence, what they can try now and where their judgment is needed. Fixing a single blocker can be worth more than shipping several builds. When the task list is empty, revisit the release goals.
+Public benchmarks are only the starting point. As the team accumulates work of one kind, its own results take over, with rework and failures counted as cost. Sending a famous model a pile of simple jobs is waste; if a cheap one can finish them, it should. Taking the first review after each delivered build from 22 to 24 December, Sonnet 5.6 passed 11 of 20 and Opus 5.6 25 of 42, close to each other. The samples behind such figures are still small, and the picture will move as more work is delivered.
 
-**Does restoring a backup make a replacement ready to take over?**
+---
 
-Open the backup in isolation. Check task records, handoff state and unconfirmed requests. Reconcile changes since the backup and verify that the original dispatcher has stopped. Otherwise both dispatchers could issue the same assignment.
-
-## 04 Resource allocation
-
-**Should the team create extra tasks to use an expiring allowance?**
-
-Prioritize quality and delivery time. When outcomes are comparable, prefer resources with spare capacity. Include execution time, rework and delays to other tasks in the comparison. Unused capacity is acceptable.
-
-**How can users keep chatting while background work continues?**
-
-Reduce background assignments when usage outpaces the cycle, then restore their priority as consumption slows. A separate reserve aims to keep at least one capable conversation channel available.
-
-**Who can release that reserve?**
-
-Pools with reserve protection pause ordinary new assignments when they reach their thresholds. Users can keep chatting within service limits or authorize background use of a selected pool’s reserve for the current cycle. The scheduler checks permission before dispatch. Revocation, expiry, exhaustion and independent pauses can block new work. Active runs require separate handling.
-
-## 05 Learning and information quality
-
-**How much can a single comment teach the system?**
-
-A user may find a screen harsh because of contrast, visual hierarchy or the viewing environment. Record the basis for an inference, where it applies and any counterexamples. Distinguish explicit instructions, temporary decisions and inferences. One comment is insufficient grounds to default every project to dark mode.
-
-**Should an incorrect report trigger a model change?**
-
-Locate the error first. Imagine a test report ends with a failure but the summary says every test passed. Check the original report, the passages the model received, its response and the stored summary. A different model cannot read a missing paragraph.
-
-Readers and coordinators can both flag problems. Once the input is complete, test changes to the prompt, reasoning effort or model separately. Retest known failures alongside cases that were previously correct.
+This replaces the design notes of the 14 December version. Changes made to that version are recorded in [Five changes to Butler's backend](./FIVE-CHANGES.md).

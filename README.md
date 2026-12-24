@@ -1,131 +1,143 @@
 <h1 align="center">Butler</h1>
 
-<p align="center"><strong>Your AI coding team in one browser tab</strong></p>
+<p align="center"><strong>An AI development team that keeps itself running</strong></p>
 
 <p align="center">
-  <strong><a href="https://tonysuper666-creator.github.io/butler-os/?lang=en">Try the demo ↗</a></strong>　<a href="#how-the-team-works">How it works</a>　<a href="./README.zh-CN.md">简体中文</a>
+  <a href="#one-trip-round-the-loop">How it works</a>　<a href="#spending-quota">Quota</a>　<a href="#where-it-stands">Status</a>　<a href="./README.zh-CN.md">简体中文</a>
 </p>
 
-Open Butler and you land in a conversation with **Butler**, the lead agent for the workspace. Send scattered ideas, scope changes or issues to investigate; Butler splits the work, assigns each item to the right lead, leaves a handoff record and follows it through to a result. The role stays fixed even when the underlying model changes, so decisions, memory and open tasks stay with the seat.
+Butler turns models from several providers, a few development machines and test devices into one team. The owner sets the goals; the team breaks them down, builds, verifies and ships on its own. The owner can dive into any detail that looks interesting, and the team keeps moving when they would rather not.
 
-Each piece of work keeps its own **lead and working conversation**, and you can skip Butler at any time to talk to any lead directly. Butler is a self-hosted browser workspace that brings coding agents from different providers together with the computers and test devices they use: independent builds and tests run in parallel, dependent tasks follow order, and background checks keep machines, skills and quotas in line.
+It has three promises to keep:
 
-![Butler opens on the pinned Butler lead conversation alongside separate agent sessions, an inline test report and Current work.](./docs/images/butler-hero-en.png)
+- Say something, and it is picked up right away.
+- Say nothing, and the team still knows what to do next.
+- Close any chat window, and the team carries on.
 
-*The demo uses sample data. This repository contains selected parts of the implementation. Daybook is a fictional photo library. Any resemblance to actual products is coincidental.*
+![The new overview page: one sentence on how things stand, then what is waiting on you, what got done, quota and machines. The interface is in Chinese.](./docs/images/panel-overview-zh.png)
 
-## How the team works
+*The panel is currently available in Chinese only. All data in the screenshot is made up; Daybook is a fictional photo album app.*
 
-### From the lead conversation to focused work threads
+## Why we rewrote it from scratch
 
-Send several unrelated requests to Butler and each one moves into its own conversation, while the main thread keeps handoff records, summaries and decisions waiting on you. You can open one lead's conversation to discuss a desktop design while another agent investigates a crash on a phone. Shared summaries carry settled decisions across threads. When a decision needs your input, Current work shows the options and the reasoning behind them; for a difficult design choice, you can ask several models for independent proposals and have them review the options anonymously.
+On 22 December we measured a day of the old dispatcher:
 
-A Mac can build the iOS app while a Windows PC tests the installer. While a test phone is offline, a developer can fix a layout issue in the simulator. The device check stays open until a reviewer can test the fix on the phone.
+- It sent out 178 jobs in 24 hours. Only 17 were product work.
+- Of 134 cards that agents should have been working on, 5 had been picked up.
+- It had collected 189 different reasons for “not this one yet”, and its core was a single file of more than 20,000 lines.
+- The median time from activity on a card to an agent starting was 27 minutes. Picking up the job took 11 seconds of that; the program accounted for the rest.
 
-### See what stands between a build and a release
+We decided that day to start over, and the next day the new core took over all dispatching. The rewrite rests on one idea: **dispatching is only a means; what matters is how far the product still is from its goal.**
 
-The Projects view puts the release goal alongside the checks for iOS, Android, macOS and Windows. Open a check to see the tasks and test records behind it. A requirement that spans platforms counts once toward the release.
+## One trip round the loop
 
-Take Daybook 2.0. People should be able to import photos on a phone and then on a computer without losing an original or creating duplicates. A successful first import leaves several questions open. What survives a locked screen? What if a drive disconnects mid-write? What if two cameras use the same filename?
+![One trip round the loop: you say something, Butler records it, a project lead turns it into tasks, the program dispatches, one agent builds, another reviews, the program merges and ships, and the lead checks the gap to the goal. Lead agents you chat with sit outside the loop.](./docs/images/loop-en.svg)
 
-![The Daybook 2.0 roadmap with separate progress and outstanding checks for each platform.](./docs/images/butler-project-en.png)
+| Role | Its one job |
+|---|---|
+| Butler | The owner's conversation. Records the words in the ledger and replies at once. Does no long-running work, so it can always take the next sentence. |
+| Project lead | One per major goal; the backend counts as a goal too. Turns words into clearly written tasks, finds the next step while the goal is unmet, changes approach when something keeps failing and stops what is not worth doing. Sleeps until facts change. |
+| Program (dispatch core) | Facts and procedure only: quota, free slots, dispatch, reconciliation, merging, packaging, resuming after interruptions. No value judgements. |
+| Builders and reviewers | Among qualified agents, registered post first, then the lowest total cost. Nobody reviews their own work. |
+| Release signers | Signing a release needs keys, so it goes down a fixed list of three signers. |
+| Direct chats | The models the owner opens to discuss plans or crack hard problems. **They are outside the loop.** One acceptance test of the new core is that with every one of those windows closed overnight there is still a new release the next day, or a note in the ledger explaining why none was worth shipping. That test has not been passed yet. |
 
-### Inspect the work from anywhere
+Two rules keep the loop from breaking:
 
-When one agent submits a change, another can check it independently. Butler connects each result to the agent, the code revision and the run that produced it. If work moves to another machine, you can still tell which version the reviewer tested and what remains open.
+- **A role is defined by its duty, not by a model.** There is no stored list of backups. A list starts going stale the moment it is written: one day, 10 of 17 registered squads had a first choice that had already used up its quota. Every assignment is ranked afresh from current scores, quota and free slots, and whoever ranks next is the backup.
+- **Step down rather than stop.** When no qualified agent has quota left, the highest-scoring one that does takes the job and the downgrade is recorded. Once qualified agents return, that work is looked at first. Release signing is the one thing that never steps down.
 
-Read a report in the conversation, or open Outcomes to find a design, an installer or the underlying data. If you get a message on your phone that the import test passed, open the attached report to see which platforms and sample files the team tested.
+A project lead is woken only when facts change. There are no timed patrols:
 
-<img src="./docs/images/butler-mobile-en.png" width="100%" alt="Conversations, release checks and project files in the Butler mobile website.">
+- the owner has said something new;
+- the goal is unmet, yet the work in hand is finished or stalled;
+- a task still fails after a change of approach;
+- a new version has shipped, feedback has arrived or someone has filed a lead on a problem;
+- the goal is met and there is spare quota, so it can look for something nobody asked for but worth doing.
 
-## How Butler keeps the workspace running
+Each wake-up runs one round. All state is in the ledger, so whichever model takes the lead's seat can carry on.
 
-Keeping a development environment healthy takes work, especially when the machines run different tools. Butler schedules routine maintenance alongside project tasks and keeps a record of what changed.
+## Dispatch is a pure function
 
-- **Development environments.** Each machine is registered with what it can do and how many jobs it takes at once, and dispatch pauses when it drops offline or misbehaves. Butler checks machine availability, disk space and client versions. It waits for active jobs to finish before updating an approved client. Agents on other machines can keep working.
-- **Skills and tools.** Butler looks for new tools, tracks upstream changes and inventories installed skills. Candidates go through side-by-side trials and review on real tasks. A new revision stays separate from the version the team already relies on. Connecting this path to the new dispatch core is still in progress.
-- **Models and quotas.** Butler looks for newly released models every day and can create a trial seat for one it can call; the path from trial to regular duty is still being completed. The scheduler uses public benchmarks and its own records to pick the qualified agent with the lowest total cost. Subscriptions from several providers are paced to their reset times, and work moves to the next provider when one runs out. The Overview shows usage and machine status.
+`core/decide.py` takes the facts and returns the next step, or the reason for not dispatching. It does not use the network, read files or look at the clock, so the same facts always give the same answer. Every decision can be replayed from the ledger and written as a test.
 
-## Make a decision in the demo
+![There are only six reasons to hold a task: already running or touching the same code, unfinished prerequisite, no seat or quota, needs approval, stopped by the owner, repeated failure. The old scheduler had 189.](./docs/images/holds-en.svg)
 
-Two cameras have each saved a different photo as `IMG_001.jpg`. Daybook can already recognize the same photo after someone renames it. Vale, the desktop developer, has a different question.
+These six are the only reasons. Adding a seventh means removing one. Every wait names its cause and the event that will trigger a new decision.
 
-> When two different photos have the same name, should Windows keep both by default or ask every time?
+**Who gets the job.** First, who can do it at all: missing any required capability (platform, tool, trusted channel) rules an agent out. The score line depends on the kind of work and its matching benchmark (engineering reads Terminal-Bench, for example), and it rises a notch after a failed attempt. Among those who can, the pick is the **lowest total cost**: cost per run divided by the chance of getting it right the first time. That chance starts from public benchmarks and shifts to the team's own record as it accumulates. After 20 tasks of one kind, a good enough first-pass rate also lets an agent count as one level higher. For now there is one more layer before cost: agents registered for that post are ranked first, and cost decides within each layer; a change that drops this layer and ranks on cost alone is queued.
 
-Open [the interactive demo](https://tonysuper666-creator.github.io/butler-os/?lang=en) and find the question in **Current work**. Select **Review decision**, choose **Keep both** and confirm. Your choice appears in Vale’s conversation. Now open **Projects** in the same tab. The release is still at **5 of 9 checks**.
+**A failed attempt and a lost channel are counted separately.** An agent saying it could not do the job, a hand-in that is still malformed after one retry, or 90 minutes without a new message is a failure: raise the level or change approach. A job that never started, rate limiting or an expired login is a lost channel: the level stays, another provider gets the job and the one that just dropped goes to the back.
 
-The [sample verification report in Outcomes](https://tonysuper666-creator.github.io/butler-os/?lang=en#outcomes) explains why. All four apps preserved all 120 originals on the first import. The team still needs to try the filename collision on Windows, open both photos and import them again. Your answer defines what the test should prove. The release count changes when the team has that result.
+**Four hard limits are written as tests, and a change that breaks one cannot be merged:** only six hold reasons; only one ledger; decisions are pure functions; the core stays within 3,536 lines, with no file over 500. The last one keeps it from growing back to 20,000 lines.
 
-<details>
-<summary><strong>See the checks for all four platforms</strong></summary>
+## How work is verified
 
-| Platform | Daybook 2.0 progress |
-| --- | --- |
-| iOS | Live Photos still play after the album reopens. This check passed. |
-| Android | Offline import passed. The battery saver log ends when the screen locks, leaving background import unverified. |
-| macOS | Three recovery trials resumed at photo 61. One trial remains, disconnecting the drive during a write. |
-| Windows | Both originals must survive the filename collision. Importing them again should add no copies. |
+| Risk | What changed | Who reviews |
+|---|---|---|
+| Low | Docs, tests or wording only | One agent |
+| Normal | Everything else | One agent; anything that goes live on merge is also run for real |
+| High | Database schema, sign-in and permissions, update channels, production deploys, merge gates | One agent above the hard-task line; run for real and prove it can be rolled back |
+| Double | Signing keys, payments, deleting user data | Two agents |
 
-Iris will also compare the groups of duplicates across platforms. Two libraries can each contain 120 photos and still disagree about which photos to keep. This comparison counts once toward the release.
+A review ticket counts only if it is for the same commit, from someone other than the author, and passed. Cross-platform changes are reviewed in platform groups: each group needs a passing ticket on the current commit, and a new commit means reviewing all of them again.
 
-[Open the demo project](https://tonysuper666-creator.github.io/butler-os/?lang=en#project-daybook)
+## Spending quota
 
-</details>
+The subscriptions are flat-rate. The aim is to waste nothing while putting what has been paid for into results that matter. The split is: **code sets the pace, project leads judge what is worth doing**, with no manual balancing.
 
-The demo uses sample data and scripted replies. It runs in your browser without signing in, calling a model or assigning work to real devices. Reload to start over.
+![Each quota pool is compared with an even-pace line. A pool running ahead is priced higher so work moves elsewhere; a pool running behind costs zero and goes first within its layer, and the project lead is woken if there is no suitable work.](./docs/images/quota-en.svg)
 
-## Roadmap and engineering notes
+- Every quota pool is tracked on its own: how much is left, time to reset and short limits such as 5-hour windows. Recent burn rate is computed only for a few main pools so far.
+- A pool running ahead would run out early at this rate, so its cost is multiplied by the projected overshoot (at most 3x) and work drifts to others.
+- A pool running behind: the share that would expire at reset costs zero and goes first among agents in the same layer, more so as the reset nears. Expensive models are excluded; their leftover subscription quota is not treated as free.
+- Behind, with no suitable work: wake the project lead to pick better designs, user experience, real-world verification or research from known gaps and leads. If nothing is worth doing, nothing is opened, and leftover quota is fine. No work is invented to burn it. (Queued in the backend, not live yet.)
+- Finally, judge each subscription by the useful work it delivered for the team, counting rework, waiting, review and coordination. (The weekly report is queued in the backend, not live yet.)
 
-The [product roadmap](./docs/ROADMAP.md) explains where Butler is headed and how we plan to judge the results. The [design notes](./docs/DESIGN-DECISIONS.md) explain the trade-offs behind the product. [Architecture](./docs/ARCHITECTURE.md) shows how the web interface, session relays and scheduler fit together.
+![The quota page: how much each provider has used, where the current rate leads and when it resets. The interface is in Chinese and the data is made up.](./docs/images/panel-quota-zh.png)
 
-**Latest: a dispatch core rewritten from scratch has replaced the old one, each product has its own project lead, and the panel has new overview and quota pages.** See the [updates](./docs/UPDATES.md).
+## Machines, models and skills
 
-Our [latest engineering report](./docs/FIVE-CHANGES.md) covers handoffs, release tracking, recovery, model quotas and memory. It distinguishes observations from live work, results from isolated tests and questions that still need field testing.
+- **Machines.** Each one is registered with what it can do and how many jobs it takes at once. A machine that is offline, cannot open its disk, or looks online but starts nothing is rested as a whole and released automatically when it recovers. Approved machines are periodically cleared of leftover processes, Apple build machines of build output, and spent throwaway simulators have just been added to the clean-up. Slot counts are hand-set for now; adjusting them from measured load is queued.
+- **Models.** Butler checks every day for newly released models and records them as candidates; the path from trial to regular duty is still being wired up. Picks rest on benchmark tables and on the team's own delivery record. Take the first review after each delivered build, 22 to 24 December: Sonnet 5.6 passed 11 of 20 and Opus 5.6 25 of 42, close to each other and both ahead of two other low-cost models, so the seat table made Sonnet a main developer. The samples are small and task difficulty is not matched, so this says "comparable", nothing more. Delivery decides, not reputation.
+- **Skills.** A candidate skill goes through a side-by-side trial first, and review results on real tasks decide whether to recommend it. A new upstream release never overwrites the version the team is using.
 
-<details>
-<summary><strong>Why does a replacement build need a fresh review?</strong></summary>
+## Where it stands
 
-Suppose a long filename gets cut off on Daybook’s export screen. Build 42 fixes the layout and a reviewer confirms it on a phone. Then the team produces build 43. The earlier report still tells you what happened on build 42. To clear build 43, the reviewer needs to check the new package and record a separate result.
+As of 24 December. The new core started taking work on 22 December. In a little over two days it opened 284 tasks and merged 105, across 1,185 agent attempts. 77 agent seats picked up work in the last day.
 
-![Build 42 passed a phone test. Build 43 has a different package and needs its own test.](./docs/images/build-handoff-en.svg)
+**Running**
 
-</details>
+- The new dispatch core handles all dispatching. The old one was switched off on 23 December, and going back takes one command.
+- The backend and the panel each have their own project lead, woken by facts.
+- Release relay: packaging, channel checks and where to restart after an interruption all follow a step table run by the program.
+- New panel: the overview says in one sentence how things stand, and the quota page shows which pools are ahead or behind.
 
-## About this repository
+**Queued, not started**
 
-This public reference archive includes the [web interface](./public/), [Node.js server](./server.mjs), [session relay](./sync/relay_common.py) and [scheduler](./fleet/dispatch_shadow.py). The [interactive demo](./site/showcase/) uses a newer interface with its own sample data. The archive omits the full private deployment, live conversations and access to machines.
+- Machine slots based on measured load.
+- Finding work for pools that are behind; separate records for building and reviewing; leads marking how hard a task is; dropping the "registered post first" layer from the pick.
 
-<details>
-<summary><strong>Explore the scheduler and local examples</strong></summary>
+**Not started:** a general version, independent of the current task platform, that anyone can install.
 
-### Trace a handoff in the public code
+## Where it is headed
 
-If a machine drops offline just after an agent posts a result, the next agent needs to know which run that result belongs to. Three parts of the public code handle this handoff.
+A general loop that installs on many machines and works with many kinds of model, without growing into bloated commercial software. It should not be picky about its user either: it has to run with only a few weak models, and spend the good ones where they count when they are there. Installing it on someone else's computer is not required yet, but the groundwork should be laid.
 
-- [Assignment records](./fleet/core_store.py) track who holds a task. The [scheduler tests](./fleet/tests/test_core.py) check that restarting the scheduler can’t give the same task two active assignments.
-- [Matching a reply to a run](./fleet/beads.py) happens in `bound_receipts`. It checks the task, the message that started the run, the agent and the time of the reply. An earlier run’s success can’t fill a gap in a later report.
-- [Choosing a reviewer](./fleet/dispatch_shadow.py) starts with `qa_author_vendors`. This public snapshot checks which providers contributed to the change before choosing another provider to verify it.
+## Reference implementation
 
-**Try the handoff locally.** Authorized maintainers can run the [checkpoint tests](./fleet/tests/test_beads.py) from the repository root with Python 3.12. They use an in-memory database and need no model access.
+- [`core/`](./core/): the decision part of the new dispatch core (`decide.py`), the data model (`model.py`) and 119 tests, using only the Python standard library.
 
-```sh
-python -B -m unittest discover -s fleet/tests -p test_beads.py
-```
+  ```sh
+  python3 -B -m unittest discover -s core/tests
+  ```
 
-Look for `OK`. The handoff test first refuses a second agent while the original assignment is active. Once it expires, the new agent recovers the saved revision and next step. The other test checks that standing decisions retain their priority as routine notes age.
+- The 14 December implementation has been removed from the repository. The [online demo](https://tonysuper666-creator.github.io/butler-os/?lang=en) still shows that interface, on scripted data.
 
-### Local preview for authorized maintainers
+## Documents
 
-With written permission and a local checkout, run the following from the repository root with Node.js 22. The [local preview](./preview_mock.mjs) uses built-in modules and its own sample data, so it differs from the Daybook demo.
+[Architecture](./docs/ARCHITECTURE.md) · [Design decisions](./docs/DESIGN-DECISIONS.md) · [Roadmap](./docs/ROADMAP.md) · [Updates](./docs/UPDATES.md)
 
-```sh
-PREVIEW_LANG=en node preview_mock.mjs
-```
-
-In PowerShell, set `$env:PREVIEW_LANG = "en"` before running `node preview_mock.mjs`. Open [the local panel](http://127.0.0.1:18090/?lang=en). For verification, see the [check script](./tools/pre_pr_check.py) and [CI workflow](./.github/workflows/ci.yml).
-
-</details>
-
-[Report a demo or documentation issue](https://github.com/tonysuper666-creator/butler-os/issues) with the language, page and steps to reproduce it. Please use sample data and omit private logs and credentials.
+If something here is wrong, please open a [GitHub issue](https://github.com/tonysuper666-creator/butler-os/issues) with the page and steps to reproduce it. Use sample data and leave out private logs.
 
 **All rights reserved.** You may read the code on GitHub and independently implement your own ideas. Copying, redistribution, derivative works, commercial use and internal company use require prior written permission. See the [license](./LICENSE).

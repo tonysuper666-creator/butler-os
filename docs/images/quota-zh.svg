@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="822" viewBox="0 0 960 822" role="img" aria-labelledby="title desc">
+  <title id="title">Butler 怎么用订阅额度</title>
+  <desc id="desc">每个额度池对照一条匀速线。超前的池子成本变贵，活自然让给别家；落后、到重置用不完的部分成本按 0 算、在同一层工位里排最前，还没有合适的活就叫醒项目主管，从已有差距里开有价值的活，没有就不开。越近重置调得越用力。程序管节奏，主管管值不值得做。</desc>
+  <defs>
+    <radialGradient id="glow" cx="83%" cy="0%" r="71%">
+      <stop stop-color="#523a2c"/>
+      <stop offset=".6" stop-color="#242221"/>
+      <stop offset="1" stop-color="#1c1d1e"/>
+    </radialGradient>
+    <clipPath id="page"><rect width="960" height="822" rx="21"/></clipPath>
+  </defs>
+  <g clip-path="url(#page)" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="960" height="822" fill="url(#glow)"/>
+    <g fill="none" stroke="#efbd80" stroke-opacity=".11"><circle cx="794" cy="-124" r="155"/><circle cx="794" cy="-124" r="176"/><circle cx="794" cy="-124" r="197"/><circle cx="794" cy="-124" r="218"/><circle cx="794" cy="-124" r="239"/><circle cx="794" cy="-124" r="260"/></g>
+    <text x="40" y="66" font-size="36" fill="#fff6e8" text-anchor="start" font-weight="bold" font-family="Georgia, 'Songti SC', SimSun, serif">订阅额度：照着匀速线调</text>
+    <text x="40" y="100" font-size="18" fill="#e9c59d" text-anchor="start">每个额度池单独算。目标是付过钱的尽量用足，又不提前用光。</text>
+    <path d="M40 122H920" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".19"/>
+    <rect x="40" y="144" width="880" height="388" rx="12" fill="#232221" stroke="#4b4640"/>
+    <path d="M100 164V470H890" fill="none" stroke="#8b847a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M100 170H890" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".12" stroke-dasharray="3 6"/>
+    <text x="90" y="175" font-size="14" fill="#a49d93" text-anchor="end">100%</text>
+    <text x="90" y="475" font-size="14" fill="#a49d93" text-anchor="end">0%</text>
+    <text x="100" y="494" font-size="14" fill="#a49d93" text-anchor="start">本周期开始</text>
+    <text x="890" y="494" font-size="14" fill="#a49d93" text-anchor="end">额度重置</text>
+    <text x="110" y="160" font-size="14" fill="#a49d93" text-anchor="start">已用额度</text>
+    <path d="M100.0 470.0L890.0 170.0" fill="none" stroke="#d8d0c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+    <text x="668.8" y="236.0" font-size="15" fill="#fff9ef" text-anchor="middle">匀速线</text>
+    <path d="M100.0 470.0C218.5 410.0 360.7 284.0 534.5 236.0" fill="none" stroke="#e29a86" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M534.5 236.0L684.6 170.0" fill="none" stroke="#e29a86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7"/>
+    <circle cx="534.5" cy="236.0" r="6" fill="#e29a86"/>
+    <text x="352.8" y="254.0" font-size="17" fill="#e29a86" text-anchor="end" font-weight="600">甲池：超前</text>
+    <path d="M100.0 470.0C258.0 440.0 376.5 410.0 534.5 386.0" fill="none" stroke="#a4c4ae" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M534.5 386.0L890.0 323.0" fill="none" stroke="#a4c4ae" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7"/>
+    <circle cx="534.5" cy="386.0" r="6" fill="#a4c4ae"/>
+    <text x="550.3" y="419.0" font-size="17" fill="#a4c4ae" text-anchor="start" font-weight="600">乙池：落后</text>
+    <path d="M534.5 251.0V296.0" fill="none" stroke="#e29a86" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m527.5 291.0 7 8 7-8" fill="none" stroke="#e29a86" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M534.5 371.0V314.0" fill="none" stroke="#a4c4ae" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m527.5 319.0 7-8 7 8" fill="none" stroke="#a4c4ae" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="534.5" y="494" font-size="14" fill="#fff9ef" text-anchor="middle">现在</text>
+    <path d="M534.5 465v10" fill="none" stroke="#d8d0c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M900.0 182.0h6V314.0h-6" fill="none" stroke="#a4c4ae" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="888.0" y="272.0" font-size="14" fill="#a4c4ae" text-anchor="end">照这个速度会剩下</text>
+    <path d="M100 512L698 502V522Z" fill="#e5b77a" fill-opacity=".55"/>
+    <text x="890" y="518" font-size="15" fill="#e5b77a" text-anchor="end" font-weight="600">越近重置，调得越用力</text>
+    <rect x="40" y="550" width="432" height="176" rx="12" fill="#33292a" stroke="#8d645a"/>
+    <text x="62" y="586" font-size="20" fill="#e29a86" text-anchor="start" font-weight="600">超前：让一让</text>
+    <text x="62" y="616" font-size="15" fill="#cfc7bb" text-anchor="start">按现在的速度会提前用光，</text>
+    <text x="62" y="639" font-size="15" fill="#cfc7bb" text-anchor="start">这一池的成本就按更贵算，</text>
+    <text x="62" y="662" font-size="15" fill="#cfc7bb" text-anchor="start">活自然让给别家。</text>
+    <rect x="488" y="550" width="432" height="176" rx="12" fill="#283129" stroke="#75927f"/>
+    <text x="510" y="586" font-size="20" fill="#a4c4ae" text-anchor="start" font-weight="600">落后：找活干</text>
+    <text x="510" y="616" font-size="15" fill="#cfc7bb" text-anchor="start">到重置用不完的部分，成本按 0，同一层里排最前。</text>
+    <text x="510" y="649" font-size="15" fill="#cfc7bb" text-anchor="start">还没有合适的活，就叫醒项目主管（已排队），</text>
+    <text x="510" y="672" font-size="15" fill="#cfc7bb" text-anchor="start">从已有的差距里开有价值的活；</text>
+    <text x="510" y="695" font-size="15" fill="#cfc7bb" text-anchor="start">没有值得做的，就不开。</text>
+    <text x="480" y="770" font-size="22" fill="#fff6e8" text-anchor="middle" font-weight="bold" font-family="Georgia, 'Songti SC', SimSun, serif">程序管节奏，主管管值不值得做。</text>
+    <text x="480" y="798" font-size="14" fill="#a49d93" text-anchor="middle">5 小时这类短周期限制也一并计算，到顶就先停派。</text>
+  </g>
+</svg>

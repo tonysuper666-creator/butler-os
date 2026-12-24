@@ -1,10 +1,12 @@
+> **Historical record**　These are the five changes of 14 December. The new dispatch core of 22 December has superseded them; this page is kept for history. See [Architecture](ARCHITECTURE.md) for the current design.
+
 # Five changes to Butler’s backend
 
 [简体中文](FIVE-CHANGES.zh-CN.md)
 
 Butler coordinates AI agents working on the same product. Imagine an export test fails and a new agent takes over. Can an earlier passing result count? If the desktop fix works, can the whole release ship? This fictional example illustrates five changes. See [Design decisions](DESIGN-DECISIONS.md) for the reasoning behind them.
 
-**Scope** These notes cover a private installation and isolated tests of proposed changes. The public repository includes a [checkpoint test](../fleet/tests/test_beads.py) you can [run locally](../README.md#trace-a-handoff-in-the-public-code) with permission. The browser demo uses scripted data. It cannot dispatch a build, operate a device or query a live service.
+**Scope** These notes cover a private installation and isolated tests of proposed changes. The old code these notes refer to has been removed from the public repository. The browser demo uses scripted data. It cannot dispatch a build, operate a device or query a live service.
 
 The checks below cover specific backend behaviors through sampled records, simulations and isolated restores. The user interface, production releases and prolonged unattended operation each need separate validation.
 
