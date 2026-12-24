@@ -101,7 +101,7 @@ Each platform has a step table: package, test the whole package, a second review
 
 ## Compared with the 14 December version
 
-`fleet/`, `server.mjs` and `public/` at the repository root are the 14 December version, a Butler conversation plus several lead agents. It is kept for comparison and no longer updated.
+The 14 December version was a Butler conversation plus several lead agents. Its code has been removed from the repository; the [online demo](https://tonysuper666-creator.github.io/butler-os/?lang=en) still shows that interface.
 
 | | 14 December | Now |
 |---|---|---|

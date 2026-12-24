@@ -28,7 +28,7 @@ This section covers 14 to 24 December. Each item is marked **Live**, **In progre
 
 ### The dispatch core was rewritten from scratch
 
-- **Live**　The new core has replaced the old one, which was switched off on 23 December. The old core's main file ran to nearly 20,000 lines. The new one has 11 modules and about 3,500 lines in total. A test caps it at 3,536 lines, with no file over 500, and a change that breaks either limit cannot be merged.
+- **Live**　The new core has replaced the old one, which was switched off on 23 December. The old core's main file ran to more than 20,000 lines. The new one has 11 modules and about 3,500 lines in total. A test caps it at 3,536 lines, with no file over 500, and a change that breaks either limit cannot be merged.
 - **Live**　There are only six reasons for not dispatching a task. A pure function decides the next step: no network, no file reads, no clock, so the same facts always give the same answer. [Architecture](ARCHITECTURE.md#the-new-dispatch-core) shows how a task moves.
 - **In progress**　Modules left over from the old core, and other old backend code, are being removed piece by piece.
 

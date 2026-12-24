@@ -57,7 +57,8 @@ def _place(work: Work) -> tuple:
 
 def _own(work: Work) -> set[str]:
     """The files this work is about: what the lead named, else what its PR changes. No documents or tests: two edits of one merge easily."""
-    return {p for p in work.touches or work.changed if not re.search(r"\.md$|(^|/)tests?[/_]", p)}
+    own = {p for p in work.touches or work.changed if not re.search(r"\.md$|(^|/)tests?[/_]", p)}
+    return {p for p in own if not p.endswith("/") or all(q.endswith("/") for q in own) or any(q.startswith(p) for q in own - {p})}    # a name like core/ beside files counts only with one under it
 
 
 def _in_the_way(work: Work, others: list[Work], finished: set[str]) -> list[Work]:

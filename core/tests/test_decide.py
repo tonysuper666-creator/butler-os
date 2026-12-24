@@ -117,8 +117,18 @@ class Waiting(unittest.TestCase):
         self.assertIs(step(mine, SEATS, others=[other]).hold, Hold.BUSY)
         self.assertEqual(step(replace(mine, touches=("core/decide.py",)), SEATS, others=[replace(other, touches=("core/decide.py",))]).do, "start_build")
 
+    def test_the_core_queue_holds_only_work_on_core_files(self):
+        """Two cards that only changed the lead modules waited eight hours behind a core change in the core/ queue."""
+        core = work((B, "b", RUNNING), id="T-2", value=9, stage=Stage.BUILD, touches=("core/decide.py", "core/"))
+        self.assertEqual(step(work(touches=("fleet/goal_lead.py", "core/")), SEATS, others=[core]).do, "start_build")
+        self.assertIs(step(work(touches=("core/seats.py", "core/")), SEATS, others=[core]).hold, Hold.BUSY)
+        lead = replace(core, touches=("fleet/goal_lead.py", "core/"))      # an old entry still carrying the name holds nothing
+        self.assertEqual(step(work(touches=("core/seats.py", "core/")), SEATS, others=[lead]).do, "start_build")
+        ios = replace(core, touches=("apple/iOS/",))          # a lead naming only a directory still means the whole of it
+        self.assertIs(step(work(touches=("apple/iOS/",)), SEATS, others=[ios]).hold, Hold.BUSY)
+
     def test_what_others_only_brush_past_is_free(self):
-        """2026-12-24: the login fix (920) changed 64 files and waited 13 hours, 9 of them for one worth 68; 39 of 41 could not move.
+        """2026-12-24: the login fix changed 64 files and waited 13 hours, 9 of them for one worth 68; 39 of 41 could not move.
         Of 15 pairs of open PRs that shared a file, git merged 14."""
         big = work((B, "b", RUNNING), id="T-2", stage=Stage.BUILD, touches=("login.kt",), changed=("login.kt", "app.kt", "tests/test_app.kt"))
         self.assertEqual(step(work(touches=("app.kt",)), SEATS, others=[big]).do, "start_build")

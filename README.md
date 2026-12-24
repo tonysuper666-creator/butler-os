@@ -65,7 +65,7 @@ Each wake-up runs one round. All state is in the ledger, so whichever model take
 
 These six are the only reasons. Adding a seventh means removing one. Every wait names its cause and the event that will trigger a new decision.
 
-**Who gets the job.** First, who can do it at all: missing any required capability (platform, tool, trusted channel) rules an agent out. The score line depends on the kind of work and its matching benchmark (engineering reads Terminal-Bench, for example), and it rises a notch after a failed attempt. Among those who can, the pick is the **lowest total cost**: cost per run divided by the chance of getting it right the first time. That chance starts from public benchmarks and shifts to the team's own record as it accumulates. After 20 tasks of one kind, a good enough first-pass rate also lets an agent count as one level higher.
+**Who gets the job.** First, who can do it at all: missing any required capability (platform, tool, trusted channel) rules an agent out. The score line depends on the kind of work and its matching benchmark (engineering reads Terminal-Bench, for example), and it rises a notch after a failed attempt. Among those who can, the pick is the **lowest total cost**: cost per run divided by the chance of getting it right the first time. For now there is one more layer: agents registered for that post are ranked first, and cost decides within each layer; a change that drops this layer and ranks on cost alone is queued. That chance starts from public benchmarks and shifts to the team's own record as it accumulates. After 20 tasks of one kind, a good enough first-pass rate also lets an agent count as one level higher.
 
 **A failed attempt and a lost channel are counted separately.** An agent saying it could not do the job, a hand-in that is still malformed after one retry, or 90 minutes without a new message is a failure: raise the level or change approach. A job that never started, rate limiting or an expired login is a lost channel: the level stays, another provider gets the job and the one that just dropped goes to the back.
 
@@ -86,11 +86,11 @@ A review ticket counts only if it is for the same commit, from someone other tha
 
 The subscriptions are flat-rate. The aim is to waste nothing while putting what has been paid for into results that matter. The split is: **code sets the pace, project leads judge what is worth doing**, with no manual balancing.
 
-![Each quota pool is compared with an even-pace line. A pool running ahead is priced higher so work moves elsewhere; a pool running behind costs zero and goes first, and the project lead is woken if there is no suitable work.](./docs/images/quota-en.svg)
+![Each quota pool is compared with an even-pace line. A pool running ahead is priced higher so work moves elsewhere; a pool running behind costs zero and goes first within its layer, and the project lead is woken if there is no suitable work.](./docs/images/quota-en.svg)
 
-- Every quota pool is tracked on its own: how much is left, time to reset, recent burn rate and short limits such as 5-hour windows.
+- Every quota pool is tracked on its own: how much is left, time to reset and short limits such as 5-hour windows. Recent burn rate is computed only for a few main pools so far.
 - A pool running ahead would run out early at this rate, so its cost is multiplied by the projected overshoot (at most 3x) and work drifts to others.
-- A pool running behind: the share that would expire at reset costs zero and goes first, more so as the reset nears. Expensive models are excluded; their leftover subscription quota is not treated as free.
+- A pool running behind: the share that would expire at reset costs zero and goes first among agents in the same layer, more so as the reset nears. Expensive models are excluded; their leftover subscription quota is not treated as free.
 - Behind, with no suitable work: wake the project lead to pick better designs, user experience, real-world verification or research from known gaps and leads. If nothing is worth doing, nothing is opened, and leftover quota is fine. No work is invented to burn it. (Queued in the backend, not live yet.)
 - Finally, judge each subscription by the useful work it delivered for the team, counting rework, waiting, review and coordination. (The weekly report is queued in the backend, not live yet.)
 
@@ -98,7 +98,7 @@ The subscriptions are flat-rate. The aim is to waste nothing while putting what 
 
 ## Machines, models and skills
 
-- **Machines.** Each one is registered with what it can do and how many jobs it takes at once. A machine that is offline, cannot open its disk, or looks online but starts nothing is rested as a whole and released automatically when it recovers. Each is periodically cleared of leftover processes, build output and spent throwaway simulators. Setting slot counts from measured load is being built: the most common reason for waiting right now is that machine slots are full.
+- **Machines.** Each one is registered with what it can do and how many jobs it takes at once. A machine that is offline, cannot open its disk, or looks online but starts nothing is rested as a whole and released automatically when it recovers. Approved machines are periodically cleared of leftover processes, Apple build machines of build output, and spent throwaway simulators have just been added to the clean-up. Slot counts are hand-set for now; adjusting them from measured load is queued.
 - **Models.** Butler checks every day for newly released models and records them as candidates; the path from trial to regular duty is still being wired up. Picks rest on benchmark tables and on the team's own delivery record. Take the first review after each delivered build, 22 to 24 December: Sonnet 5.6 passed 11 of 20 and Opus 5.6 25 of 42, close to each other and both ahead of two other low-cost models, so the seat table made Sonnet a main developer. The samples are small and task difficulty is not matched, so this says "comparable", nothing more. Delivery decides, not reputation.
 - **Skills.** A candidate skill goes through a side-by-side trial first, and review results on real tasks decide whether to recommend it. A new upstream release never overwrites the version the team is using.
 
@@ -113,10 +113,10 @@ As of 24 December. The new core started taking work on 22 December. In a little 
 - Release relay: packaging, channel checks and where to restart after an interruption all follow a step table run by the program.
 - New panel: the overview says in one sentence how things stand, and the quota page shows which pools are ahead or behind.
 
-**In progress**
+**Queued, not started**
 
 - Machine slots based on measured load.
-- Finding work for pools that are behind; separate records for building and reviewing; leads marking how hard a task is.
+- Finding work for pools that are behind; separate records for building and reviewing; leads marking how hard a task is; dropping the "registered post first" layer from the pick.
 
 **Not started:** a general version, independent of the current task platform, that anyone can install.
 
@@ -124,17 +124,15 @@ As of 24 December. The new core started taking work on 22 December. In a little 
 
 A general loop that installs on many machines and works with many kinds of model, without growing into bloated commercial software. It should not be picky about its user either: it has to run with only a few weak models, and spend the good ones where they count when they are there. Installing it on someone else's computer is not required yet, but the groundwork should be laid.
 
-<a id="trace-a-handoff-in-the-public-code"></a>
-
 ## Reference implementation
 
-- [`core/`](./core/): the decision part of the new dispatch core (`decide.py`), the data model (`model.py`) and 118 tests, using only the Python standard library.
+- [`core/`](./core/): the decision part of the new dispatch core (`decide.py`), the data model (`model.py`) and 119 tests, using only the Python standard library.
 
   ```sh
   python3 -B -m unittest discover -s core/tests
   ```
 
-- `fleet/`, `server.mjs`, `public/` and the rest at the repository root are the 14 December reference implementation, kept for comparison and no longer updated. The [online demo](https://tonysuper666-creator.github.io/butler-os/?lang=en) also still shows that interface.
+- The 14 December implementation has been removed from the repository. The [online demo](https://tonysuper666-creator.github.io/butler-os/?lang=en) still shows that interface, on scripted data.
 
 ## Documents
 

@@ -24,8 +24,8 @@ The backend overhaul comes first. Other directions are paused and will resume fr
 
 ### 3. Machine management
 
-- **So far:** machines are registered with what they can do and how many jobs they take; one that is offline, cannot open its disk or starts nothing is rested and released when it recovers; leftover processes, build output and spent throwaway simulators are cleared on a schedule.
-- **Next:** set slots from measured processor, memory and disk load, with the hand-set number as the ceiling (in progress).
+- **So far:** machines are registered with what they can do and how many jobs they take; one that is offline, cannot open its disk or starts nothing is rested and released when it recovers; approved machines are cleared of leftover processes on a schedule, Apple build machines of build output, and spent throwaway simulators have just been added.
+- **Next:** set slots from measured processor, memory and disk load, with the hand-set number as the ceiling (queued).
 - **Done when:** load is measured; no machine that fits a waiting job sits idle; no job fails because memory or disk filled up; work from a lost machine continues elsewhere; the panel shows how each one is doing.
 
 ### 4. Finding and onboarding new models

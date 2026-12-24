@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Cross-platform pre-PR & CI verification gate for butler-panel.
+"""Pre-PR & CI verification gate for the public Butler repository.
 
 Runs:
 1. LF line-ending verification on changed text files;
-2. Physical exam lock & secret leak scan (tools/verify_test_lock.py);
-3. PowerShell WinBox recovery/host suites (when pwsh/powershell is installed, or --require-pwsh);
-4. Python unit & randomized invariant suites (fleet/tests/test_*.py + sync/test_*.py);
-5. Node.js syntax & server contract suite (server.mjs, public/app.js, test_server.mjs).
+2. Test lock & secret leak scan (tools/verify_test_lock.py);
+3. The decision-core unit suite (core/tests/test_*.py);
+4. The showcase check (scripts/check-showcase.mjs, read-only).
 
 The last line is always "PRE-PR-CHECK: PASS" or "PRE-PR-CHECK: FAIL ...".
 """
@@ -28,19 +27,8 @@ BINARY_SUFFIXES = frozenset({
     ".p12", ".crt", ".cer", ".apk", ".ipa", ".dmg", ".exe", ".msi", ".bin",
 })
 
-POWERSHELL_SUITES = (
-    "sync/test_winbox_recovery.ps1",
-    "sync/test_winbox_host_change.ps1",
-)
-
 PYTHON_DISCOVER_DIRS = (
-    ("fleet/tests", "test_*.py"),
-    ("sync", "test_*.py"),
-)
-
-NODE_SYNTAX_TARGETS = (
-    "server.mjs",
-    "public/app.js",
+    ("core/tests", "test_*.py"),
 )
 
 
@@ -113,43 +101,6 @@ def check_crlf(repo_root: Path, changed: list[str]) -> tuple[bool, str]:
     return True, ""
 
 
-def powershell_exe() -> str | None:
-    for name in ("pwsh", "powershell"):
-        found = shutil.which(name)
-        if found:
-            return found
-    return None
-
-
-def run_powershell_suite(repo_root: Path, rel: str, require_pwsh: bool = False) -> tuple[str, str, float]:
-    """Return ('PASS'|'SKIP'|'FAIL', detail, elapsed)."""
-    started = time.monotonic()
-    exe = powershell_exe()
-    script = repo_root / rel
-    if not script.is_file():
-        return "SKIP", f"optional suite not present: {rel}", 0.0
-    if exe is None:
-        if require_pwsh:
-            return "FAIL", "no PowerShell executable found (--require-pwsh set)", 0.0
-        return "SKIP", "pwsh not installed locally (enforced on GitHub Actions CI)", 0.0
-    proc = _run(
-        [exe, "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", str(script)],
-        repo_root,
-        extra_env={
-            "TEMP": os.environ.get("TEMP") or tempfile.gettempdir(),
-            "COMPUTERNAME": os.environ.get("COMPUTERNAME") or "example-org",
-        },
-    )
-    elapsed = time.monotonic() - started
-    if proc.returncode != 0:
-        detail = _tail((proc.stdout or "") + "\n" + (proc.stderr or ""))
-        return "FAIL", detail or f"exit code {proc.returncode}", elapsed
-    last = [line for line in (proc.stdout or "").splitlines() if line.strip()]
-    if not last or not last[-1].startswith("PASS"):
-        return "FAIL", f"suite did not end with a PASS line: {last[-1] if last else '<none>'}", elapsed
-    return "PASS", last[-1], elapsed
-
-
 def run_test_lock(repo_root: Path, base_ref: str) -> tuple[bool, str, float]:
     lock_script = repo_root / "tools" / "verify_test_lock.py"
     if not lock_script.is_file():
@@ -165,7 +116,7 @@ def run_test_lock(repo_root: Path, base_ref: str) -> tuple[bool, str, float]:
 def run_python_discover(repo_root: Path, rel_dir: str, pattern: str) -> tuple[bool, str, float]:
     target_dir = repo_root / rel_dir
     if not target_dir.is_dir():
-        return True, f"skip missing {rel_dir}", 0.0
+        return False, f"missing {rel_dir}", 0.0
     started = time.monotonic()
     with tempfile.TemporaryDirectory(prefix="butler-test-state-") as tmp_state:
         proc = _run(
@@ -188,27 +139,18 @@ def run_python_discover(repo_root: Path, rel_dir: str, pattern: str) -> tuple[bo
 def run_node_checks(repo_root: Path) -> tuple[bool, str, float]:
     node = shutil.which("node")
     if not node:
-        return True, "node not installed", 0.0
+        return False, "node not installed", 0.0
     started = time.monotonic()
-    for rel in NODE_SYNTAX_TARGETS:
-        f = repo_root / rel
-        if f.is_file():
-            proc = _run([node, "--check", str(f)], repo_root)
-            if proc.returncode != 0:
-                return False, f"node --check {rel} failed:\n" + _tail(proc.stderr or proc.stdout), time.monotonic() - started
-    test_mjs = repo_root / "test_server.mjs"
-    if test_mjs.is_file():
-        proc = _run([node, str(test_mjs)], repo_root)
-        if proc.returncode != 0:
-            return False, "node test_server.mjs failed:\n" + _tail((proc.stdout or "") + "\n" + (proc.stderr or "")), time.monotonic() - started
-    return True, "node syntax + test_server.mjs OK", time.monotonic() - started
+    proc = _run([node, "scripts/check-showcase.mjs"], repo_root)
+    if proc.returncode != 0:
+        return False, "node scripts/check-showcase.mjs failed:\n" + _tail((proc.stdout or "") + "\n" + (proc.stderr or "")), time.monotonic() - started
+    return True, "showcase OK", time.monotonic() - started
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="butler-panel PR & CI verification gate")
+    parser = argparse.ArgumentParser(description="Butler public repository PR & CI verification gate")
     parser.add_argument("--repo", help="repository root (default: autodetect)")
     parser.add_argument("--base", default="origin/main", help="comparison base ref")
-    parser.add_argument("--require-pwsh", action="store_true", help="fail if pwsh/powershell is unavailable")
     args = parser.parse_args(argv)
     repo_root = detect_repo_root(args.repo)
 
@@ -229,14 +171,6 @@ def main(argv: list[str] | None = None) -> int:
         for line in detail.splitlines():
             print("  " + line)
 
-    for rel in POWERSHELL_SUITES:
-        status, detail, elapsed = run_powershell_suite(repo_root, rel, require_pwsh=args.require_pwsh)
-        print(status, f"ps-suite({rel})", f"{elapsed:.2f}s" if status != "SKIP" else f"({detail})")
-        if status == "FAIL":
-            failures.append(rel)
-            for line in detail.splitlines():
-                print("  " + line)
-
     for rel_dir, pat in PYTHON_DISCOVER_DIRS:
         ok, detail, elapsed = run_python_discover(repo_root, rel_dir, pat)
         print(("PASS" if ok else "FAIL"), f"py-suite({rel_dir})", f"{elapsed:.2f}s")
@@ -246,7 +180,7 @@ def main(argv: list[str] | None = None) -> int:
                 print("  " + line)
 
     ok, detail, elapsed = run_node_checks(repo_root)
-    print(("PASS" if ok else "FAIL"), "node-suite(server+test_server.mjs)", f"{elapsed:.2f}s")
+    print(("PASS" if ok else "FAIL"), "node-suite(showcase)", f"{elapsed:.2f}s")
     if not ok:
         failures.append("node-suite")
         for line in detail.splitlines():
