@@ -4,6 +4,24 @@
 
 Recent improvements to Butler's private environment, newest first. Figures come from operating records. Anything marked “not yet measured” is an estimate that still needs live data.
 
+## 24 December 2026, evening
+
+### Documentation rewritten for the new design
+
+- The overview, [Architecture](ARCHITECTURE.md), [Design decisions](DESIGN-DECISIONS.md) and [Roadmap](ROADMAP.md) were rewritten to describe how things work now. [Five changes to Butler's backend](FIVE-CHANGES.md) is kept as history.
+
+### How quota is spent
+
+Code sets the pace; project leads judge what is worth doing.
+
+- **Live**　Each quota pool is paced on its own reset time and burn rate. A pool running ahead is priced higher; the share of a lagging pool that would expire costs zero and goes first, except for expensive models.
+- **In progress**　Waking a project lead when a lagging pool has no suitable work, separate records for building and reviewing, leads marking how hard a task is, and no longer ranking registered roles above price.
+- **In progress**　A weekly view of the useful work each subscription delivered.
+
+### Seat table revised on actual delivery
+
+- Taking the first review after each delivered build from 22 to 24 December, Sonnet 5.6 passed 11 of 20 and Opus 5.6 25 of 42, close to each other and ahead of two other low-cost models, so the seat table made it a main developer. The samples are still small, and it will keep being adjusted on delivery.
+
 ## 24 December 2026
 
 This section covers 14 to 24 December. Each item is marked **Live**, **In progress** or **Planned**.

@@ -1,3 +1,5 @@
+> **历史记录**　这是 12 月 14 日的五项改造，已被 12 月 22 日的新派单核心取代，留作历史。现在的机制见[系统架构](ARCHITECTURE.zh-CN.md)。
+
 # Butler 的五项后端改造
 
 [English](FIVE-CHANGES.md)

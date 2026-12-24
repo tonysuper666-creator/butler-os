@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="822" viewBox="0 0 960 822" role="img" aria-labelledby="title desc">
+  <title id="title">How Butler paces subscription quota</title>
+  <desc id="desc">Each pool is compared with an even-pace line. A pool running ahead is priced higher so work moves elsewhere. Quota that would expire unused costs zero and goes first; if there is no suitable task, the project lead is woken to open useful work from known gaps, or none at all. The adjustment grows stronger near reset.</desc>
+  <defs>
+    <radialGradient id="glow" cx="83%" cy="0%" r="71%">
+      <stop stop-color="#523a2c"/>
+      <stop offset=".6" stop-color="#242221"/>
+      <stop offset="1" stop-color="#1c1d1e"/>
+    </radialGradient>
+    <clipPath id="page"><rect width="960" height="822" rx="21"/></clipPath>
+  </defs>
+  <g clip-path="url(#page)" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="960" height="822" fill="url(#glow)"/>
+    <g fill="none" stroke="#efbd80" stroke-opacity=".11"><circle cx="794" cy="-124" r="155"/><circle cx="794" cy="-124" r="176"/><circle cx="794" cy="-124" r="197"/><circle cx="794" cy="-124" r="218"/><circle cx="794" cy="-124" r="239"/><circle cx="794" cy="-124" r="260"/></g>
+    <text x="40" y="66" font-size="36" fill="#fff6e8" text-anchor="start" font-weight="bold" font-family="Georgia, 'Songti SC', SimSun, serif">Pacing every subscription</text>
+    <text x="40" y="100" font-size="18" fill="#e9c59d" text-anchor="start">Each quota pool is tracked on its own: use what you pay for, without running out early.</text>
+    <path d="M40 122H920" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".19"/>
+    <rect x="40" y="144" width="880" height="388" rx="12" fill="#232221" stroke="#4b4640"/>
+    <path d="M100 164V470H890" fill="none" stroke="#8b847a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M100 170H890" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".12" stroke-dasharray="3 6"/>
+    <text x="90" y="175" font-size="14" fill="#a49d93" text-anchor="end">100%</text>
+    <text x="90" y="475" font-size="14" fill="#a49d93" text-anchor="end">0%</text>
+    <text x="100" y="494" font-size="14" fill="#a49d93" text-anchor="start">Window opens</text>
+    <text x="890" y="494" font-size="14" fill="#a49d93" text-anchor="end">Reset</text>
+    <text x="110" y="160" font-size="14" fill="#a49d93" text-anchor="start">Quota used</text>
+    <path d="M100.0 470.0L890.0 170.0" fill="none" stroke="#d8d0c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7"/>
+    <text x="668.8" y="236.0" font-size="15" fill="#fff9ef" text-anchor="middle">Even pace</text>
+    <path d="M100.0 470.0C218.5 410.0 360.7 284.0 534.5 236.0" fill="none" stroke="#e29a86" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M534.5 236.0L684.6 170.0" fill="none" stroke="#e29a86" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7"/>
+    <circle cx="534.5" cy="236.0" r="6" fill="#e29a86"/>
+    <text x="352.8" y="254.0" font-size="17" fill="#e29a86" text-anchor="end" font-weight="600">Pool A: ahead</text>
+    <path d="M100.0 470.0C258.0 440.0 376.5 410.0 534.5 386.0" fill="none" stroke="#a4c4ae" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M534.5 386.0L890.0 323.0" fill="none" stroke="#a4c4ae" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="3 7"/>
+    <circle cx="534.5" cy="386.0" r="6" fill="#a4c4ae"/>
+    <text x="550.3" y="419.0" font-size="17" fill="#a4c4ae" text-anchor="start" font-weight="600">Pool B: behind</text>
+    <path d="M534.5 251.0V296.0" fill="none" stroke="#e29a86" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m527.5 291.0 7 8 7-8" fill="none" stroke="#e29a86" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M534.5 371.0V314.0" fill="none" stroke="#a4c4ae" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="m527.5 319.0 7-8 7 8" fill="none" stroke="#a4c4ae" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="534.5" y="494" font-size="14" fill="#fff9ef" text-anchor="middle">Now</text>
+    <path d="M534.5 465v10" fill="none" stroke="#d8d0c4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M900.0 182.0h6V314.0h-6" fill="none" stroke="#a4c4ae" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="888.0" y="272.0" font-size="14" fill="#a4c4ae" text-anchor="end">would go unused</text>
+    <path d="M100 512L618 502V522Z" fill="#e5b77a" fill-opacity=".55"/>
+    <text x="890" y="518" font-size="15" fill="#e5b77a" text-anchor="end" font-weight="600">Pushes harder as reset nears</text>
+    <rect x="40" y="550" width="432" height="176" rx="12" fill="#33292a" stroke="#8d645a"/>
+    <text x="62" y="586" font-size="20" fill="#e29a86" text-anchor="start" font-weight="600">Ahead: ease off</text>
+    <text x="62" y="616" font-size="15" fill="#cfc7bb" text-anchor="start">On course to run out early, so this pool</text>
+    <text x="62" y="639" font-size="15" fill="#cfc7bb" text-anchor="start">is priced higher and work drifts</text>
+    <text x="62" y="662" font-size="15" fill="#cfc7bb" text-anchor="start">to other providers on its own.</text>
+    <rect x="488" y="550" width="432" height="176" rx="12" fill="#283129" stroke="#75927f"/>
+    <text x="510" y="586" font-size="20" fill="#a4c4ae" text-anchor="start" font-weight="600">Behind: find work</text>
+    <text x="510" y="616" font-size="15" fill="#cfc7bb" text-anchor="start">Quota that would expire costs 0 and goes first.</text>
+    <text x="510" y="649" font-size="15" fill="#cfc7bb" text-anchor="start">Still nothing suitable? The lead wakes (coming)</text>
+    <text x="510" y="672" font-size="15" fill="#cfc7bb" text-anchor="start">and opens useful tasks from known gaps.</text>
+    <text x="510" y="695" font-size="15" fill="#cfc7bb" text-anchor="start">If nothing is worth doing, none is opened.</text>
+    <text x="480" y="770" font-size="21" fill="#fff6e8" text-anchor="middle" font-weight="bold" font-family="Georgia, 'Songti SC', SimSun, serif">Code sets the pace. Leads judge what is worth doing.</text>
+    <text x="480" y="798" font-size="14" fill="#a49d93" text-anchor="middle">Short limits such as 5-hour windows count too: hit one and dispatch to that pool pauses.</text>
+  </g>
+</svg>

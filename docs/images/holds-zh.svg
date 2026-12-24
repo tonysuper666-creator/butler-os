@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="654" viewBox="0 0 960 654" role="img" aria-labelledby="title desc">
+  <title id="title">Butler 不派单的六种理由</title>
+  <desc id="desc">正在做或会改到同一处代码，前一件结束即放行；前置没完成，前置完成或作废即放行；没有工位或额度，有空位、额度重置或渠道恢复即放行；要你授权，答复后放行；你喊停，解除后放行；连续失败，项目主管换做法后放行。加第七种要先删一种。旧版调度器有 189 种不派理由。</desc>
+  <defs>
+    <radialGradient id="glow" cx="83%" cy="0%" r="71%">
+      <stop stop-color="#523a2c"/>
+      <stop offset=".6" stop-color="#242221"/>
+      <stop offset="1" stop-color="#1c1d1e"/>
+    </radialGradient>
+    <clipPath id="page"><rect width="960" height="654" rx="21"/></clipPath>
+  </defs>
+  <g clip-path="url(#page)" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+    <rect width="960" height="654" fill="url(#glow)"/>
+    <g fill="none" stroke="#efbd80" stroke-opacity=".11"><circle cx="794" cy="-124" r="155"/><circle cx="794" cy="-124" r="176"/><circle cx="794" cy="-124" r="197"/><circle cx="794" cy="-124" r="218"/><circle cx="794" cy="-124" r="239"/><circle cx="794" cy="-124" r="260"/></g>
+    <text x="40" y="66" font-size="36" fill="#fff6e8" text-anchor="start" font-weight="bold" font-family="Georgia, 'Songti SC', SimSun, serif">不派单的理由，只有六种</text>
+    <text x="40" y="100" font-size="18" fill="#e9c59d" text-anchor="start">想加第七种，先删掉一种。</text>
+    <path d="M40 122H920" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".19"/>
+    <text x="920" y="48" font-size="14" fill="#a49d93" text-anchor="end">旧版调度器的不派理由</text>
+    <text x="920" y="82" font-size="28" fill="#e5b77a" text-anchor="end" font-weight="600" font-family="Georgia, 'Songti SC', SimSun, serif">189 种 → 6 种</text>
+    <rect x="40" y="146" width="432" height="134" rx="12" fill="#2a2928" stroke="#5d574f"/>
+    <circle cx="74" cy="180" r="15" fill="#3a3129" stroke="#a88a62"/>
+    <text x="74" y="185" font-size="15" fill="#e5b77a" text-anchor="middle" font-weight="600">1</text>
+    <text x="100" y="187" font-size="21" fill="#fff9ef" text-anchor="start" font-weight="600">正在做，或会改到同一处代码</text>
+    <path d="M60 209H452" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".1"/>
+    <rect x="60" y="223" width="78" height="26" rx="13" fill="#2c3731" stroke="#75927f"/>
+    <text x="99.0" y="241" font-size="14" fill="#a4c4ae" text-anchor="middle" font-weight="600">自动放行</text>
+    <text x="150" y="241" font-size="16" fill="#cfc7bb" text-anchor="start">前一件结束</text>
+    <rect x="488" y="146" width="432" height="134" rx="12" fill="#2a2928" stroke="#5d574f"/>
+    <circle cx="522" cy="180" r="15" fill="#3a3129" stroke="#a88a62"/>
+    <text x="522" y="185" font-size="15" fill="#e5b77a" text-anchor="middle" font-weight="600">2</text>
+    <text x="548" y="187" font-size="21" fill="#fff9ef" text-anchor="start" font-weight="600">前置没完成</text>
+    <path d="M508 209H900" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".1"/>
+    <rect x="508" y="223" width="78" height="26" rx="13" fill="#2c3731" stroke="#75927f"/>
+    <text x="547.0" y="241" font-size="14" fill="#a4c4ae" text-anchor="middle" font-weight="600">自动放行</text>
+    <text x="598" y="241" font-size="16" fill="#cfc7bb" text-anchor="start">前置完成或作废</text>
+    <rect x="40" y="296" width="432" height="134" rx="12" fill="#2a2928" stroke="#5d574f"/>
+    <circle cx="74" cy="330" r="15" fill="#3a3129" stroke="#a88a62"/>
+    <text x="74" y="335" font-size="15" fill="#e5b77a" text-anchor="middle" font-weight="600">3</text>
+    <text x="100" y="337" font-size="21" fill="#fff9ef" text-anchor="start" font-weight="600">没有工位或额度</text>
+    <path d="M60 359H452" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".1"/>
+    <rect x="60" y="373" width="78" height="26" rx="13" fill="#2c3731" stroke="#75927f"/>
+    <text x="99.0" y="391" font-size="14" fill="#a4c4ae" text-anchor="middle" font-weight="600">自动放行</text>
+    <text x="150" y="391" font-size="16" fill="#cfc7bb" text-anchor="start">有空位、额度重置，</text>
+    <text x="150" y="413" font-size="16" fill="#cfc7bb" text-anchor="start">或断掉的渠道恢复</text>
+    <rect x="488" y="296" width="432" height="134" rx="12" fill="#2a2928" stroke="#5d574f"/>
+    <circle cx="522" cy="330" r="15" fill="#3a3129" stroke="#a88a62"/>
+    <text x="522" y="335" font-size="15" fill="#e5b77a" text-anchor="middle" font-weight="600">4</text>
+    <text x="548" y="337" font-size="21" fill="#fff9ef" text-anchor="start" font-weight="600">要你授权</text>
+    <path d="M508 359H900" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".1"/>
+    <rect x="508" y="373" width="78" height="26" rx="13" fill="#2c3731" stroke="#75927f"/>
+    <text x="547.0" y="391" font-size="14" fill="#a4c4ae" text-anchor="middle" font-weight="600">自动放行</text>
+    <text x="598" y="391" font-size="16" fill="#cfc7bb" text-anchor="start">你给出答复</text>
+    <rect x="40" y="446" width="432" height="134" rx="12" fill="#2a2928" stroke="#5d574f"/>
+    <circle cx="74" cy="480" r="15" fill="#3a3129" stroke="#a88a62"/>
+    <text x="74" y="485" font-size="15" fill="#e5b77a" text-anchor="middle" font-weight="600">5</text>
+    <text x="100" y="487" font-size="21" fill="#fff9ef" text-anchor="start" font-weight="600">你喊停了</text>
+    <path d="M60 509H452" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".1"/>
+    <rect x="60" y="523" width="78" height="26" rx="13" fill="#2c3731" stroke="#75927f"/>
+    <text x="99.0" y="541" font-size="14" fill="#a4c4ae" text-anchor="middle" font-weight="600">自动放行</text>
+    <text x="150" y="541" font-size="16" fill="#cfc7bb" text-anchor="start">你解除</text>
+    <rect x="488" y="446" width="432" height="134" rx="12" fill="#2a2928" stroke="#5d574f"/>
+    <circle cx="522" cy="480" r="15" fill="#3a3129" stroke="#a88a62"/>
+    <text x="522" y="485" font-size="15" fill="#e5b77a" text-anchor="middle" font-weight="600">6</text>
+    <text x="548" y="487" font-size="21" fill="#fff9ef" text-anchor="start" font-weight="600">连续失败</text>
+    <path d="M508 509H900" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".1"/>
+    <rect x="508" y="523" width="78" height="26" rx="13" fill="#2c3731" stroke="#75927f"/>
+    <text x="547.0" y="541" font-size="14" fill="#a4c4ae" text-anchor="middle" font-weight="600">自动放行</text>
+    <text x="598" y="541" font-size="16" fill="#cfc7bb" text-anchor="start">项目主管换了做法</text>
+    <text x="480" y="624" font-size="16" fill="#e9c59d" text-anchor="middle">每次等待都写明具体原因，以及发生什么事之后重新计算。</text>
+  </g>
+</svg>

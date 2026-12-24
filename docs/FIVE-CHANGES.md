@@ -1,3 +1,5 @@
+> **Historical record**　These are the five changes of 14 December. The new dispatch core of 22 December has superseded them; this page is kept for history. See [Architecture](ARCHITECTURE.md) for the current design.
+
 # Five changes to Butler’s backend
 
 [简体中文](FIVE-CHANGES.zh-CN.md)
