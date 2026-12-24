@@ -8,23 +8,26 @@ The sections below distinguish existing capabilities from work under evaluation 
 
 ## Available today
 
-You can work with agents in separate conversations, follow progress by platform and trace a result back to its task. Butler schedules work around machine capabilities and quotas. Its maintenance routines track changes to clients, skills and models. The [engineering notes](./FIVE-CHANGES.md) describe what we have verified.
+You can work with agents in separate conversations, follow progress by platform and trace a result back to its task. The dispatch core assigns work around machine capabilities and quotas. Its maintenance routines track changes to clients, skills and models. The [engineering notes](./FIVE-CHANGES.md) describe what we have verified.
 
 ## In progress
 
 ### A lead agent for the whole team
 
-**Work on this has started. It is not available in the demo yet.** The goal is one place to bring every new request. You hand over scattered ideas, the lead agent assigns each one to the right team and follows it through to a result. Each piece of work keeps its own conversation, and you can always skip the lead agent and talk to the team directly.
+**This is being built. Parts of it already run in the private environment; it is not available in the demo yet.** The goal is one place to bring every new request. You hand over scattered ideas, the lead agent assigns each one to the right team and follows it through to a result. Each piece of work keeps its own conversation, and you can always skip the lead agent and talk to the team directly.
 
 ![The lead agent takes your ideas and assigns them to three teams. Health probes feed it facts about machines, background jobs, builds and quota. You can also talk to any team directly.](./images/supervisor-en.jpg)
 
-The lead agent is a fixed role with a replaceable model. When the main model runs out of quota, a backup model takes over the role, and the role keeps its memory, decisions and open tasks. Background services continue to collect routine status and progress, so the more expensive model only spends effort on understanding, judgement and coordination.
+What we first called the lead agent is now a few fixed roles. Butler handles the conversation, project leads work out what to do next, and programs do the dispatching and bookkeeping. The model behind a role can change: when one provider runs out of quota another takes over, while memory, decisions and open tasks stay in the ledger. The picture above is the design sketch from 14 December.
 
 | Part | What it does | Status |
 |---|---|---|
-| Watch | Reads the state of the whole team on a schedule and flags stalls, contradictions and promises that were never kept | Live, read-only |
-| Health probes | Give the lead agent facts about machines, background jobs, builds and quota, with evidence anyone can re-check for every finding | Built, awaiting independent review |
-| Conversation | Takes your ideas, assigns the work, records each handoff and reports back once there is a result | In design |
+| Butler (conversation) | Takes your message, records it verbatim and answers right away; does no long jobs itself | Live |
+| Project leads | One per product and one for the backend: turn words into tasks, find the next step while a goal is unmet and change approach when work fails | Live, being tuned on real work |
+| Program dispatch | Handles quota, free slots, assignment, reconciliation, merging and the release relay | Live; the old core is switched off |
+| Independent review | Authors cannot review their own work; risk decides who reviews and what must run | Live |
+
+Project leads are woken when facts change, so timed patrols are no longer the main way problems are found. The next two sections are the design notes from 14 December.
 
 #### Why health probes come first
 
@@ -45,13 +48,13 @@ Imagine planning the next release of Daybook, the fictional photo library in the
 >
 > One of yesterday’s scheduled backups is missing. Find out why.
 
-The lead agent routes the photo book feature to the product team, keeps the compression question as a research task and asks a maintenance agent to investigate the missing backup. All three proceed in parallel. A follow-up saying “Start with landscape photo books only” changes the scope of the first task alone.
+Butler routes the photo book feature to the product team, keeps the compression question as a research task and asks a maintenance agent to investigate the missing backup. All three proceed in parallel. A follow-up saying “Start with landscape photo books only” changes the scope of the first task alone.
 
 The main conversation shows only the decisions that need you, finished results and blockers. Work that was handed over leaves a single line such as “↗ Handed to the product team”, which opens the working conversation so you can question the agent responsible.
 
 #### What will count as success
 
-Acceptance uses real past events, replayed with their outcomes hidden. The lead agent must:
+Acceptance uses real past events, replayed with their outcomes hidden. Butler and the project leads together must:
 
 1. Split three to five unrelated requests sent in one message, give each to the right team, record every handoff and follow each one through to a result.
 2. Notice when you changed a decision in another conversation and act on the new decision.
@@ -60,6 +63,24 @@ Acceptance uses real past events, replayed with their outcomes hidden. The lead 
 5. Hold off when you say “let’s discuss first, don’t start yet”.
 6. Report on its own when the main project has stalled longer than agreed.
 7. After a model change, state the existing decisions and progress without dropping or repeating any work.
+
+### What’s next
+
+The backend work has 11 steps. We take one at a time and start the next only after the previous one has held up on real work. The old core is switched off, steps 1 to 5 are under way and step 6 onwards has not started.
+
+| Step | Goal | Status |
+|---:|---|---|
+| 1 | What you say is recorded automatically, and a project lead works out the next step | In progress |
+| 2 | Every role has a stand-in, and lead agents stop assigning and chasing work by hand | In progress |
+| 3 | Retire the old core without losing any panel data | In progress |
+| 4 | Trim the rest of the old backend | In progress |
+| 5 | Close every lead-agent conversation overnight and the team still delivers | Planned |
+| 6 | The new core reaches the issue tracker through a single interface | Planned |
+| 7 | All other programs use that interface too | Planned |
+| 8 | Machines, paths, accounts and models are read from configuration | Planned |
+| 9 | Weaker models alone can finish the work; stronger ones take the hard parts | Planned |
+| 10 | One task goes end to end without the current issue tracker | Planned |
+| 11 | Move everything across and leave the current issue tracker | Planned |
 
 ## Under evaluation
 

@@ -4,6 +4,61 @@
 
 Recent improvements to Butler's private environment, newest first. Figures come from operating records. Anything marked “not yet measured” is an estimate that still needs live data.
 
+## 24 December 2026
+
+This section covers 14 to 24 December. Each item is marked **Live**, **In progress** or **Planned**.
+
+### The dispatch core was rewritten from scratch
+
+- **Live**　The new core has replaced the old one, which was switched off on 23 December. The old core's main file ran to nearly 20,000 lines. The new one has 11 modules and about 3,500 lines in total. A test caps it at 3,536 lines, with no file over 500, and a change that breaks either limit cannot be merged.
+- **Live**　There are only six reasons for not dispatching a task. A pure function decides the next step: no network, no file reads, no clock, so the same facts always give the same answer. [Architecture](ARCHITECTURE.md#the-new-dispatch-core) shows how a task moves.
+- **In progress**　Modules left over from the old core, and other old backend code, are being removed piece by piece.
+
+The rewrite followed a measurement of the old core. In 24 hours it dispatched 178 jobs, only 17 of them product work. It had 189 distinct reasons for not dispatching. The median time from activity on a task to an agent starting it was 27 minutes, of which picking up the job took 11 seconds.
+
+### One project lead per product
+
+- **Live**　Each product line, and the backend, has its own project lead. The lead turns the owner's words into a clearly written task, works out the next step while the goal is unmet and changes approach when something keeps failing. It is woken when facts change, such as a new message from the owner, work that finished or stalled, a new release or a new problem report. It does not patrol on a timer.
+- **Live**　Roles are filled by capability, with no stored list of backups. Every assignment is ranked afresh from current scores, quota and free slots. If no qualified model has quota left, the work goes to the strongest one that does, and the downgrade is recorded. Authors still cannot review their own work, and release signing only passes between three designated signers.
+- **In progress**　These roles have only just been connected and are being tuned on real work. The target: the owner says one sentence and, with no lead agent stepping in by hand, the task is written up, built, reviewed and delivered.
+
+### Every word from the owner is recorded, and chat is not an order
+
+- **Live**　What the owner says in designated conversations goes into the ledger verbatim, long messages included.
+- **Live**　Talking to one agent counts as talking to that agent. A project lead picks it up only if the message clearly asks the team to act, or nobody has replied within an hour. Before this, a remark in chat could turn straight into a task, and on one occasion even “don't start yet” failed to stop it.
+
+### Releases are relayed platform by platform
+
+- **Live**　Each platform has a recipe: build, test the whole package, a second review when the risk is high, release notes and their review, signing, upload and a check of the release channel. A passed step hands over to the next, and an interrupted release resumes where it stopped.
+- **Live**　Signers are tried in a fixed order, and the first one able to sign takes the release.
+- **Not yet measured**　The second and third signers have not yet taken over a real release under the new core.
+
+### Machine register and slots
+
+- **Live**　Every machine is registered with what it can do and how many jobs it takes at once. Dispatch pauses for a machine that is offline, leaves jobs unstarted or cannot open its work drive.
+- **Live**　Slot numbers have been tuned from real running, but they are still set by hand.
+- **Planned**　Slots will rise and fall with measured processor, memory and disk load, with the hand-set number as the ceiling.
+
+### Spending quota evenly
+
+- **Live**　Subscriptions from several model providers are used at an even pace toward their reset times. Among qualified agents, dispatch picks the lowest total cost per accepted result, uses subscription quota that would otherwise expire first and warns when 10% remains. The quota page now leads with whether there is enough, one line per provider.
+
+### New models: discovery, trial, regular duty
+
+- **Live**　A daily check records new model names from the command-line tools and from vendors' model pages.
+- **In progress**　For a new model that has joined the pool and has a working channel, the system creates a trial seat by itself, at most one a day. The code is written but has not yet run in the new core.
+- **In progress**　The path from trial results to regular duty is not yet complete. We plan to weigh what others have actually built with a model alongside its public benchmark scores.
+- **In progress**　Skills and tools are inventoried daily. Connecting discovery, side-by-side trials and adoption to the new core is not finished.
+
+### Panel redesign
+
+- **Live**　The overview and quota pages have been redesigned. The “waiting on you” loop is closed: a question appears, you answer, the answer is recorded in your words and the team carries on. The panel deploys with one command and rolls back if it comes up unhealthy.
+- **In progress**　Search and landing behaviour, smoother conversations, the files and settings pages, usage statistics and the iOS app.
+
+### Long-term goal
+
+- **Planned**　Moving to other machines and models should be a configuration change. Weaker models alone should be able to finish the work, with stronger ones saved for the hard parts. Eventually Butler should no longer depend on the issue tracker it uses today. This work has not started; the [roadmap](ROADMAP.md#whats-next) lists the steps.
+
 ## 14 December 2026
 
 ### Work begins on the lead agent
