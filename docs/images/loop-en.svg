@@ -1,78 +1,37 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="694" viewBox="0 0 960 694" role="img" aria-labelledby="title desc">
-  <title id="title">How one request goes round Butler</title>
-  <desc id="desc">You say something. Butler logs it and replies at once. The project lead turns it into tasks. The scheduler picks among qualified agents by registered post first, then by lowest total cost, moving to the next provider if one drops. A builder opens a PR, a second agent reviews it, the program merges, packages and ships, and the project lead checks the remaining gap before the next task. Direct chats sit outside the loop, which keeps running when they are closed.</desc>
-  <defs>
-    <radialGradient id="glow" cx="83%" cy="0%" r="71%">
-      <stop stop-color="#523a2c"/>
-      <stop offset=".6" stop-color="#242221"/>
-      <stop offset="1" stop-color="#1c1d1e"/>
-    </radialGradient>
-    <clipPath id="page"><rect width="960" height="694" rx="21"/></clipPath>
-  </defs>
-  <g clip-path="url(#page)" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
-    <rect width="960" height="694" fill="url(#glow)"/>
-    <g fill="none" stroke="#efbd80" stroke-opacity=".11"><circle cx="794" cy="-124" r="155"/><circle cx="794" cy="-124" r="176"/><circle cx="794" cy="-124" r="197"/><circle cx="794" cy="-124" r="218"/><circle cx="794" cy="-124" r="239"/><circle cx="794" cy="-124" r="260"/></g>
-    <text x="40" y="66" font-size="36" fill="#fff6e8" text-anchor="start" font-weight="bold" font-family="Georgia, 'Songti SC', SimSun, serif">One sentence, a full loop</text>
-    <text x="40" y="100" font-size="18" fill="#e9c59d" text-anchor="start">Seats are defined by their duty, not by which model fills them.</text>
-    <path d="M40 122H920" fill="none" stroke="#ffffff" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".19"/>
-    <rect x="40" y="148" width="190" height="92" rx="10" fill="#2b2a29" stroke="#6b645b"/>
-    <text x="135" y="190" font-size="21" fill="#fff9ef" text-anchor="middle" font-weight="600">You say it</text>
-    <text x="135" y="217" font-size="15" fill="#a49d93" text-anchor="middle">idea, request, bug</text>
-    <path d="M234 194H268" fill="none" stroke="#e5b77a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="m262 187 8 7-8 7" fill="none" stroke="#e5b77a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="274" y="148" width="250" height="92" rx="10" fill="#3a3129" stroke="#a88a62"/>
-    <text x="399" y="181" font-size="21" fill="#fff9ef" text-anchor="middle" font-weight="600">Butler</text>
-    <text x="399" y="207" font-size="15" fill="#cfc7bb" text-anchor="middle">logs it in the ledger</text>
-    <text x="399" y="228" font-size="15" fill="#cfc7bb" text-anchor="middle">and replies right away</text>
-    <rect x="566" y="142" width="354" height="126" rx="12" fill="none" stroke="#9b9289" stroke-dasharray="6 6"/>
-    <text x="586" y="172" font-size="19" fill="#fff9ef" text-anchor="start" font-weight="600">Direct chats · outside the loop</text>
-    <text x="586" y="198" font-size="15" fill="#cfc7bb" text-anchor="start">Opus, Astra and others you open yourself</text>
-    <text x="586" y="220" font-size="15" fill="#cfc7bb" text-anchor="start">for planning and hard problems. They write</text>
-    <text x="586" y="242" font-size="15" fill="#cfc7bb" text-anchor="start">to one ledger. Close them all; the loop runs.</text>
-    <path d="M399 244V264Q399 278 385 278H180Q166 278 166 292V320" fill="none" stroke="#e5b77a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="m159 314 7 8 7-8" fill="none" stroke="#e5b77a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="40" y="326" width="252" height="108" rx="10" fill="#3a3129" stroke="#a88a62"/>
-    <text x="166.0" y="363" font-size="20" fill="#fff9ef" text-anchor="middle" font-weight="600">Project lead</text>
-    <text x="166.0" y="393" font-size="15" fill="#cfc7bb" text-anchor="middle">thinks it through and</text>
-    <text x="166.0" y="415" font-size="15" fill="#cfc7bb" text-anchor="middle">turns it into tasks</text>
-    <rect x="354" y="326" width="252" height="108" rx="10" fill="#2c3731" stroke="#75927f"/>
-    <text x="480.0" y="363" font-size="20" fill="#fff9ef" text-anchor="middle" font-weight="600">Scheduler</text>
-    <text x="480.0" y="393" font-size="15" fill="#cfc7bb" text-anchor="middle">by post, then by lowest cost;</text>
-    <text x="480.0" y="415" font-size="15" fill="#cfc7bb" text-anchor="middle">if a provider drops, try the next</text>
-    <rect x="668" y="326" width="252" height="108" rx="10" fill="#3a3129" stroke="#a88a62"/>
-    <text x="794.0" y="363" font-size="20" fill="#fff9ef" text-anchor="middle" font-weight="600">Builder agent</text>
-    <text x="794.0" y="393" font-size="15" fill="#cfc7bb" text-anchor="middle">does the work</text>
-    <text x="794.0" y="415" font-size="15" fill="#cfc7bb" text-anchor="middle">and opens a PR</text>
-    <rect x="40" y="510" width="252" height="108" rx="10" fill="#3a3129" stroke="#a88a62"/>
-    <text x="166.0" y="547" font-size="20" fill="#fff9ef" text-anchor="middle" font-weight="600">Project lead checks</text>
-    <text x="166.0" y="577" font-size="15" fill="#cfc7bb" text-anchor="middle">how far is the goal</text>
-    <text x="166.0" y="599" font-size="15" fill="#cfc7bb" text-anchor="middle">from here?</text>
-    <rect x="354" y="510" width="252" height="108" rx="10" fill="#2c3731" stroke="#75927f"/>
-    <text x="480.0" y="547" font-size="20" fill="#fff9ef" text-anchor="middle" font-weight="600">Release pipeline</text>
-    <text x="480.0" y="577" font-size="15" fill="#cfc7bb" text-anchor="middle">merges, packages</text>
-    <text x="480.0" y="599" font-size="15" fill="#cfc7bb" text-anchor="middle">and ships</text>
-    <rect x="668" y="510" width="252" height="108" rx="10" fill="#3a3129" stroke="#a88a62"/>
-    <text x="794.0" y="547" font-size="20" fill="#fff9ef" text-anchor="middle" font-weight="600">Second agent reviews</text>
-    <text x="794.0" y="577" font-size="15" fill="#cfc7bb" text-anchor="middle">no one signs off</text>
-    <text x="794.0" y="599" font-size="15" fill="#cfc7bb" text-anchor="middle">their own work</text>
-    <path d="M296 380H348" fill="none" stroke="#e5b77a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="m342 373 8 7-8 7" fill="none" stroke="#e5b77a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M350 564H298" fill="none" stroke="#e5b77a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="m304 557-8 7 8 7" fill="none" stroke="#e5b77a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M610 380H662" fill="none" stroke="#e5b77a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="m656 373 8 7-8 7" fill="none" stroke="#e5b77a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M664 564H612" fill="none" stroke="#e5b77a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="m618 557-8 7 8 7" fill="none" stroke="#e5b77a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M794 438V504" fill="none" stroke="#e5b77a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="m787 498 7 8 7-8" fill="none" stroke="#e5b77a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="M166 506V440" fill="none" stroke="#a4c4ae" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <path d="m159 446 7-8 7 8" fill="none" stroke="#a4c4ae" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="182" y="479" font-size="17" fill="#a4c4ae" text-anchor="start" font-weight="600">Next task</text>
-    <text x="480" y="479" font-size="19" fill="#e9c59d" text-anchor="middle" font-family="Georgia, 'Songti SC', SimSun, serif">Goal not met? Go again.</text>
-    <rect x="40" y="650" width="18" height="18" rx="4" fill="#3a3129" stroke="#a88a62"/>
-    <text x="66" y="665" font-size="15" fill="#a49d93" text-anchor="start">Seat</text>
-    <rect x="128" y="650" width="18" height="18" rx="4" fill="#2c3731" stroke="#75927f"/>
-    <text x="154" y="665" font-size="15" fill="#a49d93" text-anchor="start">Program</text>
-    <text x="920" y="665" font-size="15" fill="#a49d93" text-anchor="end">Failed review goes back for rework</text>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="392" viewBox="0 0 960 392" role="img" aria-labelledby="title desc" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif">
+  <title id="title">The Butler OS loop</title>
+  <desc id="desc">Capture, plan, dispatch, build, review, release, verify, then continue or stop. An unmet goal returns to planning. Full evidence stops the work.</desc>
+  <rect x=".5" y=".5" width="959" height="391" rx="12" fill="#f7f7f5" stroke="#e0e2e6"/>
+  <path d="M64 62H748" stroke="#b9bdc6" stroke-width="2" fill="none"/>
+  <path d="M748 62H908a14 14 0 0 1 14 14V146a14 14 0 0 1 -14 14H50a14 14 0 0 0 -14 14V228a14 14 0 0 0 14 14H748" stroke="#b9bdc6" stroke-width="2" fill="none"/>
+  <path d="M748 324V343a12 12 0 0 1 -12 12H574" stroke="#264796" stroke-width="2" fill="none" stroke-dasharray="5 6"/>
+  <circle cx="64" cy="62" r="8" fill="#f7f7f5" stroke="#136c42" stroke-width="2.5"/>
+  <text x="56" y="104" font-size="22" font-weight="600" fill="#131722" font-family="Georgia, 'Songti SC', SimSun, serif">Capture</text>
+  <text x="56" y="130" font-size="17" fill="#585d68">Butler</text>
+  <circle cx="292" cy="62" r="8" fill="#f7f7f5" stroke="#136c42" stroke-width="2.5"/>
+  <text x="284" y="104" font-size="22" font-weight="600" fill="#131722" font-family="Georgia, 'Songti SC', SimSun, serif">Plan</text>
+  <text x="284" y="130" font-size="17" fill="#585d68">Project lead</text>
+  <circle cx="520" cy="62" r="8" fill="#f7f7f5" stroke="#136c42" stroke-width="2.5"/>
+  <text x="512" y="104" font-size="22" font-weight="600" fill="#131722" font-family="Georgia, 'Songti SC', SimSun, serif">Dispatch</text>
+  <text x="512" y="130" font-size="17" fill="#585d68">Program</text>
+  <circle cx="748" cy="62" r="8" fill="#f7f7f5" stroke="#136c42" stroke-width="2.5"/>
+  <text x="740" y="104" font-size="22" font-weight="600" fill="#131722" font-family="Georgia, 'Songti SC', SimSun, serif">Build</text>
+  <text x="740" y="130" font-size="17" fill="#585d68">A seat</text>
+  <circle cx="64" cy="242" r="8" fill="#f7f7f5" stroke="#136c42" stroke-width="2.5"/>
+  <text x="56" y="284" font-size="22" font-weight="600" fill="#131722" font-family="Georgia, 'Songti SC', SimSun, serif">Review</text>
+  <text x="56" y="310" font-size="17" fill="#585d68">Another seat</text>
+  <circle cx="292" cy="242" r="8" fill="#f7f7f5" stroke="#a34400" stroke-width="2.5"/>
+  <text x="284" y="284" font-size="22" font-weight="600" fill="#131722" font-family="Georgia, 'Songti SC', SimSun, serif">Release</text>
+  <text x="284" y="310" font-size="17" fill="#585d68">Program, named signers</text>
+  <circle cx="520" cy="242" r="8" fill="#f7f7f5" stroke="#a34400" stroke-width="2.5"/>
+  <text x="512" y="284" font-size="22" font-weight="600" fill="#131722" font-family="Georgia, 'Songti SC', SimSun, serif">Verify</text>
+  <text x="512" y="310" font-size="17" fill="#585d68">Project lead</text>
+  <circle cx="748" cy="242" r="8" fill="#f7f7f5" stroke="#a34400" stroke-width="2.5"/>
+  <text x="740" y="284" font-size="22" font-weight="600" fill="#131722" font-family="Georgia, 'Songti SC', SimSun, serif">Continue or stop</text>
+  <text x="740" y="310" font-size="17" fill="#585d68">Project lead</text>
+  <path d="m581 349-8 6 8 6" fill="none" stroke="#264796" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+  <text x="560" y="361" font-size="17" fill="#264796" text-anchor="end">Goal unmet: back to planning</text>
+  <text x="904" y="361" font-size="17" fill="#136c42" text-anchor="end">Goal met: stop</text>
+  <circle cx="62" cy="355" r="5" fill="none" stroke="#136c42" stroke-width="2"/><text x="74" y="360" font-size="15" fill="#585d68">Running</text>
+  <circle cx="154" cy="355" r="5" fill="none" stroke="#a34400" stroke-width="2"/><text x="166" y="360" font-size="15" fill="#585d68">Partial</text>
 </svg>

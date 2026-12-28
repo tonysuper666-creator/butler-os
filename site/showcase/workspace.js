@@ -4638,6 +4638,8 @@ async function startDemo() {
     flip.textContent = tr("English", "中文");
     flip.lang = tr("en", "zh-CN");
     flip.href = "index.html?lang=" + tr("en", "zh");
+    $("showcase-logic").textContent = tr("完整逻辑", "The full logic");
+    $("showcase-logic").href = tr("logic.html?lang=zh", "logic.html?lang=en");
     $("showcase-mode").textContent = tr("离线演示", "Offline demo");
     $("showcase-note").textContent = tr("拾光为虚构产品，仅作演示。如有雷同，纯属巧合。", "Daybook is a fictional product shown for illustration. Any resemblance to actual products is coincidental.");
     document.querySelector(".composer-foot")?.prepend(el("span", {

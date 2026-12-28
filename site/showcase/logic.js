@@ -1,0 +1,281 @@
+"use strict";
+// Renders the logic page. The decisions come from logic-data.js, which core/decide.py produced.
+(() => {
+  const asked = new URLSearchParams(location.search).get("lang");
+  const zh = asked ? asked === "zh" : /^zh\b/i.test(navigator.language || "");
+  const t = pair => pair[zh ? 0 : 1];
+  const $ = id => document.getElementById(id);
+  const el = (tag, cls, text) => {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text) node.textContent = text;
+    return node;
+  };
+  const STATE = {
+    run: ["在跑", "Running"],
+    part: ["部分", "Partial"],
+    plan: ["计划", "Planned"],
+  };
+  const state = kind => el("span", "state " + kind, t(STATE[kind]));
+
+  // Independent check of the 27 acceptance items, 28 December 2026. The list is in docs/ROADMAP.
+  const PROOF = { ok: 14, no: 2, open: 11 };
+
+  const STATIONS = [
+    { name: ["接收", "Capture"], who: ["管家", "Butler"], state: "run",
+      done: ["原话写进账本，你当场收到回应。", "Your words are in the ledger and you have a reply."],
+      fail: ["同步中断时报警，从其他入口补收。", "A broken sync raises an alarm, and missed words are collected by another route."],
+      now: ["偶有延迟，也发现过长对话漏收。", "Entries sometimes lag, and a long conversation once lost a message."] },
+    { name: ["规划", "Plan"], who: ["项目主管", "Project lead"], state: "run",
+      done: ["写成任务：结果、证据、文件范围、前置条件、难度。", "The task states its result, evidence, files, prerequisites and difficulty."],
+      fail: ["换另一位主管接着想，原话不用重说。", "Another lead takes over. You do not repeat yourself."],
+      now: ["每天在用。好主意仍常来自和你聊天的主控。", "In daily use. Good ideas still often come from a lead model in chat."] },
+    { name: ["派单", "Dispatch"], who: ["程序", "Program"], state: "run",
+      done: ["工位确认开工。只占位不算。", "The seat confirms it started. A reservation does not count."],
+      fail: ["写明等待原因和解除条件，原因只有六种。", "The reason for waiting is recorded with what would end it. There are only six."],
+      now: ["每天在用。", "In daily use."] },
+    { name: ["开发", "Build"], who: ["工位", "A seat"], state: "run",
+      done: ["交回结果、提交、证据和未完成的部分。", "It hands back the result, commit, evidence and anything unfinished."],
+      fail: ["第一次换更强的工位，第二次重新规划，再不成就停。", "First a stronger seat, then a new plan, then a stop."],
+      now: ["每天在用。", "In daily use."] },
+    { name: ["验收", "Review"], who: ["另一个工位", "Another seat"], state: "run",
+      done: ["对同一提交逐条下结论。没跑过的标「未验」。", "Each requirement has a verdict on that commit. Anything not run is marked untested."],
+      fail: ["退回，写明哪一条、怎样复现。", "It goes back with the failing item and steps to reproduce."],
+      now: ["每天在用。偶有重复验收。", "In daily use. Some work is reviewed more than once."] },
+    { name: ["发布", "Release"], who: ["程序，指定签名人", "Program, named signers"], state: "part",
+      done: ["从用户更新的渠道取回安装包，核对就是验过的那一个。", "The package fetched from the users’ update channel is the one that was tested."],
+      fail: ["退回上一版。一个平台停住，其他平台继续。", "It rolls back. One blocked platform does not hold up the others."],
+      now: ["四个平台都走通过。卡住时还可能要人接手。", "All four platforms have shipped this way. A stuck release can still need a person."] },
+    { name: ["复核", "Verify"], who: ["项目主管", "Project lead"], state: "part",
+      done: ["有证据说明原来的问题消失。", "There is evidence that the original problem is gone."],
+      fail: ["回到规划，开下一件任务。", "Back to planning for another task."],
+      now: ["多数只确认到渠道，还缺实际使用的证据。", "Most releases are confirmed only as far as the channel."] },
+    { name: ["继续或停止", "Continue or stop"], who: ["项目主管", "Project lead"], state: "part",
+      done: ["每条标准都有证据就停，剩多少额度都停。", "Once every criterion has evidence, work stops, however much quota is left."],
+      fail: ["任务都关闭、目标没达到，会唤醒主管开下一件。", "If every task is closed but the goal is unmet, the lead is woken to open the next one."],
+      now: ["从缺陷接着开下一件已经做到。有一种回退旧版本的情况还不会唤醒。", "Following a defect with the next task works. One case of returning to an older build does not wake the lead yet."] },
+  ];
+
+  // Condensed from docs/COMPARISON, where every statement about another project links to its source.
+  const COMPARE = [
+    { state: "part", q: ["怎样算完成", "What counts as done"],
+      them: ["以合并为主要终点，或由工作流自行定义。", "Mostly a merge, or whatever the workflow defines."],
+      us: ["从用户更新的渠道取回，核对就是验过的那一个，再确认原来的问题消失。", "Fetched from the channel users update from, matched to what was tested, and the original problem confirmed gone."] },
+    { state: "part", q: ["任务全部关闭以后", "After every task closes"],
+      them: ["通知完成，或由可选的看门狗、每日例行检查判断。", "A completion notice, or a judgement by an optional watchdog or daily routine."],
+      us: ["目标独立于任务。有缺口就开下一件，标准都有证据就停。", "The goal exists apart from its tasks. A gap opens the next one. Full evidence stops the work."] },
+    { state: "run", q: ["派给谁", "Who gets the work"],
+      them: ["由人或带队的模型指派，或按优先级和时间排队。", "A person or lead model assigns it, or it queues by priority and age."],
+      us: ["先看是否合格，再比较成本 ÷ 做成的机会。同样的事实，得到同样的决定。", "Ability decides who qualifies, then cost ÷ chance of success. The same facts give the same decision."] },
+    { state: "run", q: ["额度怎样用", "How quota is used"],
+      them: ["读取用量和重置时间，到限后等待、停止或换账号。", "Usage and reset times are read. At the limit it waits, stops or changes account."],
+      us: ["在多家供应商之间，按距重置的时间匀速使用。超前的让出，落后的先用。", "Use is spread evenly across providers over the time to each reset. Those ahead give way, those behind go first."] },
+    { state: "run", q: ["独立验收", "Independent review"],
+      them: ["可以配置，也可以关闭。", "It can be configured, and can be off."],
+      us: ["每件都要，不能关闭。结论绑定提交，每条要求单独下结论。", "Always required. A verdict covers one commit and every requirement gets its own."] },
+    { state: "run", q: ["反复失败", "Repeated failure"],
+      them: ["有限次重试，再交给人或带队的模型。", "A limited number of retries, then a person or lead model."],
+      us: ["两次失败就重新规划。同一问题被退回三次就停，换做法也照样计数。", "Two failures bring a new plan. The same problem rejected three times stops the task, whatever the approach."] },
+  ];
+
+  const RULES = [
+    { state: "part", name: ["目标在任务之上", "Goals above tasks"], lines: [
+      ["每个目标随时能回答八个问题：想要什么、做到哪里、凭什么、最大差距、下一步、谁负责、为什么没动、哪件事要你定。", "A goal can always answer eight questions: what we want, what is true, the evidence, the biggest gap, the next step, the owner, why it is not moving and what needs you."],
+      ["事实变化才唤醒主管：你说了新话，任务完成或停住，版本发布，有人交来线索。", "Only new facts wake the lead: your words, a finished or stuck task, a release or a reported finding."],
+      ["继续投入不值得，也是停止的理由。", "Diminishing returns are a reason to stop."]] },
+    { state: "run", name: ["额度", "Quota"], lines: [
+      ["每个额度池单独计算：剩余、重置时间、近期速度、短周期限制。", "Each pool is tracked separately: remaining quota, reset time, recent speed and short-window limits."],
+      ["最强的模型留给困难任务，普通任务交给够用的模型。", "The strongest models are kept for hard work. Ordinary work goes to models that are good enough."],
+      ["用到 95% 停止派单，余下的留给你。没有值得做的事，剩下也可以。", "Dispatch stops at 95% and the rest is yours. If nothing is worth doing, leftover quota is fine."]] },
+    { state: "part", name: ["机器", "Machines"], lines: [
+      ["能跑几件由实测的内存、处理器和磁盘决定，不写死。", "Measured memory, processor and disk decide how much runs. The number is not hard-coded."],
+      ["测试设备一次给一件任务，不需要它的任务不跟着等。", "A test device serves one task at a time. Tasks that do not need it do not wait."],
+      ["你使用机器时，团队让出资源。", "When you use a machine, the team gives way."]] },
+    { state: "part", name: ["你的话", "Your words"], lines: [
+      ["和谁说就由谁接。聊天不等于派活。", "Whoever you talk to takes it. A chat is not an order."],
+      ["由你的话产生的任务，第一条验收标准就是原话。", "When your words lead to a task, your own sentence is its first acceptance criterion."],
+      ["只有四种事问你：花新的钱、不能撤回、必须本人出面、改变大方向。", "Four things need you: new spending, no way back, you in person, or a change of direction."]] },
+    { state: "part", name: ["规则与记忆", "Rules and memory"], lines: [
+      ["每条规则只有一份正文。新规则注明取代了哪一条。", "Each rule has one authoritative text. A new rule names the one it replaces."],
+      ["决定、偏好、随口的想法、AI 建议、已验证的事实分开保存。", "Decisions, preferences, passing ideas, AI suggestions and verified facts are kept apart."],
+      ["你纠正一次，先判断该改程序、规则、模型选择，还是这件任务。", "One correction leads to one question: fix the program, the rule, the choice of model or only this task?"]] },
+    { state: "part", name: ["主动发现机会", "Finding opportunities"], lines: [
+      ["目标之内：有把握、独立验收通过，就修好发布，再告诉你。", "Inside a goal: sure and independently reviewed, it ships the fix and then tells you."],
+      ["目标之外：只做调查。几个模型各自思考、互相反驳，值得的才问你一句。", "Beyond it: research only. Several models think apart and challenge each other, and only a good idea becomes a question."],
+      ["你没有回应就放下，不设数量指标。", "No reply means it is dropped. There is no target number."]] },
+    { state: "part", name: ["选择模型和技能", "Choosing models and skills"], lines: [
+      ["新模型先看公开测试和真实案例，再从低风险任务试起。", "New models start from public benchmarks and real cases, then low-risk tasks."],
+      ["公开成绩决定是否合格，自己的独立验收结果决定先后。", "Public results decide who qualifies. Our own reviewed results decide the order."],
+      ["新技能要在相同任务上胜出，才替换旧的。", "A new skill replaces an old one only after winning on the same tasks."]] },
+    { state: "part", name: ["自我改进的限度", "Limits on self-improvement"], lines: [
+      ["阻断交付的故障优先，可有可无的探索最后。", "Faults that block delivery come first. Optional exploration comes last."],
+      ["同一根因合成一件。同样的问题再次出现，就改结构。", "One root cause becomes one task. If a problem returns, the structure changes."],
+      ["核心代码有行数上限，要加功能先简化。", "The core has a line limit. Adding a feature means simplifying first."]] },
+    { state: "run", name: ["程序与模型分工", "Program and model"], lines: [
+      ["程序负责时间、额度、冲突、凭据和是否已做过。", "The program handles time, quota, conflicts, proof and whether it was already done."],
+      ["模型负责需求、取舍、方案和失败原因。", "Models handle needs, trade-offs, approaches and causes of failure."],
+      ["事实没有变化，同一个问题不问第二遍。", "If no fact has changed, the same question is not asked twice."]] },
+    { state: "part", name: ["发布", "Release"], lines: [
+      ["合并、打包、上渠道、能更新、问题解决，各要各的证据。", "Merged, packaged, published, available and fixed each need their own evidence."],
+      ["用户怎样更新，就怎样测试更新。", "Updates are tested the way users receive them."],
+      ["换包就重验。发布前先准备好退回的办法。", "A new package is tested again. The way back is ready before release."]] },
+    { state: "run", name: ["不可越过的边界", "Hard limits"], lines: [
+      ["签名密钥、付费、删除用户数据，由两位非作者分别实测。", "Signing keys, payments and deleting user data need two non-authors, each running it."],
+      ["被限流时等待或换供应商，不绕过限制。", "When rate-limited, it waits or changes provider. It does not evade the limit."],
+      ["你叫停的事，换名字也不能重开。", "Something you stopped cannot be reopened under another name."]] },
+    { state: "plan", name: ["可移植", "Portability"], lines: [
+      ["不依赖某一家模型、某一台电脑或某一个任务平台。", "It does not depend on one model, one computer or one task platform."],
+      ["只有几个普通模型也能运转，有更强的就用在关键处。", "It should work with a few ordinary models and use stronger ones where they matter most."],
+      ["目前在一台机器上用模拟工位走通过整个流程。", "So far the full loop has run on one machine with simulated seats."]] },
+  ];
+
+  const DO = {
+    start_build: ["派给 {seat} 开发", "{seat} builds it"], start_review: ["派给 {seat} 验收", "{seat} reviews it"],
+    start_plan: ["由 {seat} 重新规划", "{seat} plans the next step"], release: ["{seat} 发布", "{seat} releases it"],
+    merge: ["合并", "Merge"], finish: ["关闭任务", "Close the task"],
+  };
+  const HOLD = {
+    BUSY: ["等待：前一步未完成", "Wait: something is in progress"], DEPENDS: ["等待：前置条件未完成", "Wait: a prerequisite is open"],
+    NO_SEAT: ["等待：没有合适的空位", "Wait: no suitable seat is free"], NEEDS_OWNER: ["等待：由你决定", "Wait: your decision"],
+    OWNER_STOPPED: ["停止：你已叫停", "Stopped by you"], KEEPS_FAILING: ["停止：交回主管", "Stopped: back to the lead"],
+  };
+
+  document.documentElement.lang = zh ? "zh-CN" : "en";
+  document.title = t(["Butler OS · 完整逻辑", "Butler OS · The full logic"]);
+  $("title").textContent = t(["从一句话，到问题真正解决", "From one sentence to a problem solved"]);
+  $("intro").textContent = t(["Butler OS 的完整逻辑：每一步由谁负责，怎样算完成，没成怎么办，今天做到了哪里。",
+    "The full logic of Butler OS: who owns each step, what counts as done, what happens when it fails, and how far it works today."]);
+  $("loop-title").textContent = t(["完整流程", "The loop"]);
+  $("trouble-title").textContent = t(["出问题时怎样处理", "When something goes wrong"]);
+  $("trouble-lead").textContent = t(["场景是虚构的，决定由仓库里公开的派单程序实际算出。每次改代码都会重新核对。",
+    "The scenes are fictional. The decisions were computed by the public dispatch program in this repository, and every code change checks them again."]);
+  $("rules-title").textContent = t(["支撑流程的规则", "The rules behind it"]);
+  $("rules-lead").textContent = t(["在跑：每天在用。部分：每天在用，仍有缺口。计划：只做过样品。",
+    "Running: used every day. Partial: in daily use, with known gaps. Planned: a prototype only."]);
+  $("note").textContent = t(["场景中的工位和任务均为虚构。状态截至 2026 年 12 月 28 日。", "The seats and jobs in the scenes are fictional. Status as of 28 December 2026."]);
+  $("home").href = "index.html?lang=" + (zh ? "zh" : "en");
+
+  for (const [href, label, inner] of [["#loop", ["流程", "Loop"], 1], ["#compare", ["对比", "Compared"], 1], ["#trouble", ["异常", "Faults"], 1], ["#rules", ["规则", "Rules"], 1],
+    ["index.html?lang=" + (zh ? "zh" : "en"), ["界面演示", "Demo"]], ["logic.html?lang=" + (zh ? "en" : "zh"), ["English", "中文"]]]) {
+    const link = el("a", inner ? "inner" : "", t(label));
+    link.href = href;
+    $("nav").append(link);
+  }
+
+  const proof = $("proof");
+  proof.append(el("strong", "", t(["27 项验收，由未参与实现的一方核对", "27 acceptance items, checked by a party that did not build it"])));
+  const gauge = el("div", "gauge");
+  gauge.setAttribute("aria-hidden", "true");
+  for (const [cls, n] of [["ok", PROOF.ok], ["no", PROOF.no], ["", PROOF.open]]) for (let i = 0; i < n; i++) gauge.append(el("i", cls));
+  const counts = el("dl");
+  for (const [label, n] of [[["通过", "Passed"], PROOF.ok], [["没过", "Failed"], PROOF.no], [["缺证据", "No proof yet"], PROOF.open]]) {
+    const item = el("div");
+    item.append(el("dt", "", t(label)), el("dd", "", String(n)));
+    counts.append(item);
+  }
+  proof.append(gauge, counts, el("p", "", t(["14 项里有 5 项只在隔离环境或历史回放中验证。还没有一件成果能证明全程无人代办。",
+    "Five of the 14 passed only in isolation or in replays. No delivery yet proves the whole trip with nobody stepping in."])));
+
+  // Two tab lists share one behaviour: click or arrow keys select, and only the selected tab takes focus.
+  const tabs = (box, items, label, show) => {
+    const buttons = items.map((item, i) => {
+      const button = el("button");
+      button.type = "button";
+      button.setAttribute("role", "tab");
+      label(button, item, i);
+      button.addEventListener("click", () => pick(i));
+      box.append(button);
+      return button;
+    });
+    const pick = i => {
+      buttons.forEach((b, n) => { b.setAttribute("aria-selected", String(n === i)); b.tabIndex = n === i ? 0 : -1; });
+      show(items[i], i);
+    };
+    box.addEventListener("keydown", event => {
+      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
+      if (!step) return;
+      event.preventDefault();
+      const next = (buttons.indexOf(document.activeElement) + step + buttons.length) % buttons.length;
+      pick(next);
+      buttons[next].focus();
+    });
+    return pick;
+  };
+
+  tabs($("track"), STATIONS, (button, s) => {
+    button.dataset.state = s.state;
+    button.append(el("b", "", t(s.name)), el("small", "", t(s.who)));
+  }, (s, i) => {
+    const list = el("dl");
+    for (const [head, body] of [[["谁负责", "Owner"], s.who], [["怎样算完成", "Counts as done"], s.done], [["没成怎么办", "If it fails"], s.fail], [["现在做到哪", "Today"], s.now]]) {
+      const item = el("div"), text = el("dd");
+      if (body === s.now) text.append(state(s.state));
+      text.append(t(body));
+      item.append(el("dt", "", t(head)), text);
+      list.append(item);
+    }
+    const back = el("p", "back");
+    back.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5"/></svg>';
+    back.append(i < 7 ? t(["岗位要求的是能力，不是某个模型或聊天窗口。每个岗位至少有两家能胜任。", "A post asks for ability, not for a particular model or chat window. At least two providers can fill each one."])
+      : t(["目标没有达到，就从规划再走一遍。", "While the goal is unmet, the loop starts again from planning."]));
+    $("station").replaceChildren(list, back);
+  })(0);
+
+  $("compare-title").textContent = t(["和同类项目比，不同在哪里", "How it differs from similar projects"]);
+  $("compare-lead").textContent = t(["对照 Paperclip、Gas Town、Agent Orchestrator 和 Symphony 在固定提交上的代码与文档。只做静态阅读，没有安装运行。",
+    "Compared with the code and documentation of Paperclip, Gas Town, Agent Orchestrator and Symphony at fixed commits. Static reading only; nothing was installed or run."]);
+  const table = $("compare-table"), headRow = el("tr");
+  for (const label of [["问题", "Question"], ["四个同类项目", "The four projects"], ["Butler OS", "Butler OS"]]) {
+    const cell = el("th", "", t(label));
+    cell.scope = "col";
+    headRow.append(cell);
+  }
+  table.append(el("thead"), el("tbody"));
+  table.tHead.append(headRow);
+  for (const row of COMPARE) {
+    const line = el("tr"), name = el("th", "", t(row.q)), mine = el("td", "", t(row.us));
+    name.scope = "row";
+    mine.append(" ", state(row.state));
+    line.append(name, el("td", "", t(row.them)), mine);
+    table.tBodies[0].append(line);
+  }
+  $("sources").textContent = t(["逐项出处，以及它们更成熟的地方", "Sources for each point, and where they are more mature"]);
+  if (zh) $("sources").href = $("sources").href.replace("COMPARISON.md", "COMPARISON.zh-CN.md");
+
+  const scenes = window.LOGIC_SCENES, say = pair => pair[zh ? "zh" : "en"];
+  const pickScene = tabs($("picks"), scenes, (button, s) => { button.textContent = say(s.title); }, s => {
+    const list = el("ol"), heads = el("div", "heads");
+    heads.append(el("span", "", t(["事实", "Facts"])), el("span", "", t(["程序的决定", "The program decides"])));
+    for (const row of s.rows) {
+      const item = el("li"), decide = el("div", "decide");
+      for (const step of row.steps) {
+        const line = el("div", "row");
+        if (row.steps.length > 1) line.append(el("span", "job", step.work));
+        const kind = step.hold ? (/STOPPED|FAILING/.test(step.hold) ? "stop" : "wait") : /merge|finish/.test(step.do) ? "done" : "";
+        line.append(el("span", "do " + kind, t(step.hold ? HOLD[step.hold] : DO[step.do]).replace("{seat}", step.seat)));
+        if (step.need) line.append(el("span", "fall", t(["降档：要 {n} 分，只有 {g} 分", "Downgrade: {n} needed, {g} found"]).replace("{n}", step.need).replace("{g}", step.got)));
+        decide.append(line);
+      }
+      if (!row.steps.length) decide.append(el("span", "do done", t(["不派单", "Nothing to assign"])));
+      decide.append(el("p", "", say(row.note)));
+      if (zh && row.steps.length === 1 && row.steps[0].why) decide.append(el("p", "why", "程序给出的理由：" + row.steps[0].why));
+      item.append(el("p", "fact", say(row.fact)), decide);
+      list.append(item);
+    }
+    $("play").replaceChildren(el("h3", "", say(s.title)), el("p", "", say(s.lead)), heads, list);
+    if (started) history.replaceState(null, "", "#" + s.id);
+  });
+  let started = false;
+  const linked = scenes.findIndex(s => "#" + s.id === location.hash);
+  pickScene(Math.max(linked, 0));
+  started = true;
+
+  for (const rule of RULES) {
+    const card = el("article"), head = el("h3", "", t(rule.name)), list = el("ul");
+    head.append(state(rule.state));
+    for (const line of rule.lines) list.append(el("li", "", t(line)));
+    card.append(head, list);
+    $("rule-list").append(card);
+  }
+  if (linked >= 0) $("trouble").scrollIntoView();
+})();

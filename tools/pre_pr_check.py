@@ -5,7 +5,8 @@ Runs:
 1. LF line-ending verification on changed text files;
 2. Test lock & secret leak scan (tools/verify_test_lock.py);
 3. The decision-core unit suite (core/tests/test_*.py);
-4. The showcase check (scripts/check-showcase.mjs, read-only).
+4. The logic page's scenes against core/decide.py (tools/build_logic_scenes.py --check);
+5. The showcase check (scripts/check-showcase.mjs, read-only).
 
 The last line is always "PRE-PR-CHECK: PASS" or "PRE-PR-CHECK: FAIL ...".
 """
@@ -178,6 +179,13 @@ def main(argv: list[str] | None = None) -> int:
             failures.append(rel_dir)
             for line in detail.splitlines():
                 print("  " + line)
+
+    proc = _run([sys.executable, "-B", "tools/build_logic_scenes.py", "--check"], repo_root)
+    print(("PASS" if proc.returncode == 0 else "FAIL"), "logic-scenes")
+    if proc.returncode != 0:
+        failures.append("logic-scenes")
+        for line in _tail((proc.stdout or "") + "\n" + (proc.stderr or "")).splitlines():
+            print("  " + line)
 
     ok, detail, elapsed = run_node_checks(repo_root)
     print(("PASS" if ok else "FAIL"), "node-suite(showcase)", f"{elapsed:.2f}s")

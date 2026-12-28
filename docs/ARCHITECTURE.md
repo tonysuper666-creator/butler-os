@@ -1,6 +1,6 @@
 # Butler architecture
 
-[简体中文](./ARCHITECTURE.zh-CN.md)　[Back to the overview](../README.md)
+[简体中文](./ARCHITECTURE.zh-CN.md)　[Back to the overview](../README.md)　[Full logic](./LOGIC.md)
 
 **24 December 2026 · Public reference.** The [data model](../core/model.py), [dispatcher](../core/decide.py) and [tests](../core/tests/test_decide.py) show how Butler chooses a next step from a snapshot. You can replay that choice locally.
 
