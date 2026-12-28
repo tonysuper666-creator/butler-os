@@ -156,6 +156,21 @@
   $("home").href = "index.html?lang=" + (zh ? "zh" : "en");
 
   const routes = new Map();
+  for (const [hash, question] of [
+    ["#goal", ["任务做完了，目标还差什么？", "All tasks done. What’s still missing?"]],
+    ["#lost", ["连续三次中断，谁来接手？", "Who takes over after three interruptions?"]],
+  ]) {
+    const link = el("a", "", t(question));
+    link.href = hash;
+    // Following the current fragment again does not fire hashchange.
+    link.addEventListener("click", event => {
+      if (location.hash === hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        event.preventDefault();
+        follow();
+      }
+    });
+    $("examples").append(link);
+  }
   for (const [href, label, inner] of [["#loop", ["流程", "Loop"], 1], ["#compare", ["对比", "Compared"], 1], ["#trouble", ["异常", "Faults"], 1], ["#rules", ["规则", "Rules"], 1],
     [$("home").href, ["界面演示", "Demo"]]]) {
     const link = el("a", inner ? "inner" : "", t(label));
@@ -206,6 +221,7 @@
       button.addEventListener("click", () => select(i));
       routes.set("#" + item.id, () => {
         pick(i);
+        button.focus({ preventScroll: true });
         section.scrollIntoView();
       });
       box.append(button);
