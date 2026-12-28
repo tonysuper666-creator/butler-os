@@ -1,0 +1,42 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-src 'none'; worker-src 'none'; font-src 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="The full logic of Butler OS: who owns each step, what counts as done, what happens when it fails, and how far it works today.">
+<title>Butler OS · The full logic</title><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="logic.css">
+<script defer="" src="logic-data.js"></script><script defer="" src="logic.js"></script>
+</head><body>
+<header class="bar">
+  <a class="mark" id="home" href="index.html"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="currentColor"><circle cx="16" cy="8.9" r="1.6"></circle><path d="M4.3 22a11.7 11.7 0 0 1 23.4 0z"></path><rect x="2" y="24" width="28" height="2" rx="1"></rect></g></svg><span>Butler OS</span></a>
+  <nav id="nav"></nav>
+</header>
+<main>
+  <section class="head">
+    <div><h1 id="title"></h1><p id="intro"></p></div>
+    <div class="proof" id="proof"></div>
+  </section>
+  <section id="loop" aria-labelledby="loop-title">
+    <h2 id="loop-title"></h2>
+    <div class="track" id="track" role="tablist"></div>
+    <div class="station" id="station" role="tabpanel" tabindex="0"></div>
+  </section>
+  <section id="compare" aria-labelledby="compare-title">
+    <h2 id="compare-title"></h2><p class="lead" id="compare-lead"></p>
+    <table id="compare-table"></table>
+    <p class="more"><a id="sources" href="https://github.com/tonysuper666-creator/butler-os/blob/main/docs/COMPARISON.md" target="_blank" rel="noreferrer noopener">Sources</a></p>
+  </section>
+  <section id="trouble" aria-labelledby="trouble-title">
+    <h2 id="trouble-title"></h2><p class="lead" id="trouble-lead"></p>
+    <div class="scenes"><div class="picks" id="picks" role="tablist"></div><div class="play" id="play" role="tabpanel" tabindex="0"></div></div>
+  </section>
+  <section id="rules" aria-labelledby="rules-title">
+    <h2 id="rules-title"></h2><p class="lead" id="rules-lead"></p>
+    <div class="rules" id="rule-list"></div>
+  </section>
+  <noscript><p>This page needs JavaScript. The same logic is written out in docs/LOGIC.md in the repository.</p></noscript>
+</main>
+<footer>
+<span id="note"></span>
+<a href="https://github.com/tonysuper666-creator/butler-os" target="_blank" rel="noreferrer noopener">GitHub</a>
+</footer></body></html>

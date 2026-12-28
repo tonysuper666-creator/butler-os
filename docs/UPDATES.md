@@ -8,6 +8,14 @@ Recent improvements to Butler's private environment, newest first. Figures come 
 
 ## 28 December 2026
 
+### The full logic, in public
+
+- New: the [full logic](./LOGIC.md), twenty sections that say who owns each step, what counts as done, what happens when it fails and where it stands today.
+- New: an [interactive page](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en). The public dispatch program computed the decisions in its nine scenes, and CI checks them again whenever the code changes.
+- New: a [comparison with similar projects](./COMPARISON.md). Each statement links to a source at a fixed commit, and it says where those projects are more mature.
+- The [roadmap](./ROADMAP.md#acceptance) lists the result of all 27 acceptance items, including the two that failed.
+- The home page and demo use a more restrained palette, and the decorative header image is gone.
+
 ### One decision you can follow
 
 In the [interactive demo](https://tonysuper666-creator.github.io/butler-os/?lang=en#cockpit), two different pictures have the same filename. Choose how Daybook should handle them, then follow the decision into the project. Your answer resolves the question. The Windows test remains open. The demo uses fictional data throughout.

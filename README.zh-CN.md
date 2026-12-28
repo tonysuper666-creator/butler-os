@@ -1,16 +1,87 @@
-<p align="center">
-  <a href="https://tonysuper666-creator.github.io/butler-os/?lang=zh#cockpit"><img src="./docs/images/butler-os.svg" width="100%" alt="Butler OS"></a>
-</p>
+# Butler OS
 
-<p align="center"><strong>你说一句需求，AI 团队拆任务、动手做，再换人验。</strong></p>
+**从一句话，到问题真正解决。** 一套让多家模型、多台电脑自己协作的开发系统。
 
-<p align="center">
-  <a href="https://tonysuper666-creator.github.io/butler-os/?lang=zh#cockpit"><strong>打开演示</strong></a> · <a href="#现在做到哪了">进展</a> · <a href="./docs/ARCHITECTURE.zh-CN.md">架构</a> · <a href="./README.md"><strong>English</strong></a>
-</p>
+[完整逻辑](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh) · [和同类项目比](#compare) · [今天做到哪里](#status) · [界面演示](https://tonysuper666-creator.github.io/butler-os/?lang=zh#cockpit) · [English](./README.md)
 
-Butler OS 把不同模型和多台电脑组织成一支开发团队。项目主管把目标拆成任务，程序找出有空、能做、有合适机器的 AI，做完交给另一位 AI 验收。关掉聊天窗口，任务和进度都还在。
+让一群 AI 同时写代码，已经有很多工具做得到。Butler OS 要接管的是完整的一程：你说想要什么，团队负责规划、开发、独立验收、发布，再确认问题真的消失。目标没达到就继续，达到了就停。关掉所有聊天窗口，工作也应当往下走。
 
-**两张照片，同一个文件名。** [打开「拾光」演示](https://tonysuper666-creator.github.io/butler-os/?lang=zh#cockpit)，选「保留两份」并确认。等你决定的事少了一件，团队还欠一次 Windows 实测，得证明两张原图都在。
+<a id="loop"></a>
+
+## 完整流程
+
+![接收、规划、派单、开发、验收、发布、复核、继续或停止。目标没达到，回到规划。](./docs/images/loop-zh.svg)
+
+| 步骤 | 怎样算完成 | 没成怎么办 |
+|:---|:---|:---|
+| **接收** | 原话写进账本，你当场收到回应 | 同步中断时报警，从其他入口补收 |
+| **规划** | 写成任务：结果、证据、文件范围、前置条件、难度 | 换另一位主管接着想，原话不用重说 |
+| **派单** | 工位确认开工。只占位不算 | 写明等待原因和解除条件 |
+| **开发** | 交回结果、提交、证据和未完成的部分 | 先提高能力要求，再换做法，再停 |
+| **验收** | 另一个工位对同一提交逐条核对，没跑过的标「未验」 | 退回，写明哪一条、怎样复现 |
+| **发布** | 从用户更新的渠道取回安装包，核对就是验过的那一个 | 退回上一版。一个平台停住，其他平台继续 |
+| **复核** | 有证据说明原来的问题消失 | 回到规划，开下一件任务 |
+| **继续或停止** | 每条标准都有证据就停，即使还有额度 | 目标有缺口就唤醒主管，开下一件 |
+
+合并、打包、上渠道、用户能更新、问题真正解决，是五件不同的事，各要各的证据。
+
+## 支撑流程的规则
+
+| 规则 | 要点 |
+|:---|:---|
+| [目标在任务之上](./docs/LOGIC.zh-CN.md#goals) | 任务全部关闭，不代表目标达到。每个目标随时能回答：想要什么、做到哪里、凭什么、差距、下一步、谁负责、为什么没动、哪件事要你定 |
+| [角色与分工](./docs/LOGIC.zh-CN.md#roles) | 程序负责时间、额度、冲突和凭据，模型负责理解、取舍和方案。岗位认能力，不认某个模型或窗口 |
+| [你的话](./docs/LOGIC.zh-CN.md#words) | 聊天不等于派活。由你的话产生的任务，第一条验收标准就是原话 |
+| [派单](./docs/LOGIC.zh-CN.md#dispatch) | 先看谁合格，再看哪家额度富余，然后比较成本 ÷ 做成的机会。同样的事实得到同样的决定 |
+| [等待](./docs/LOGIC.zh-CN.md#waits) | 只有六种理由。说不出原因的等待按故障处理 |
+| [额度](./docs/LOGIC.zh-CN.md#quota) | 按距重置的时间匀速使用，最强的模型留给困难任务。没有值得做的事，剩下也可以 |
+| [选择模型](./docs/LOGIC.zh-CN.md#models) | 公开成绩决定是否合格，自己的独立验收结果决定先后 |
+| [独立验收](./docs/LOGIC.zh-CN.md#review) | 没有关闭的开关，作者不能验自己。密钥、付费、删除用户数据要两位非作者分别实测 |
+| [失败与恢复](./docs/LOGIC.zh-CN.md#recovery) | 两次没成就重新规划。渠道中断不算失败，换供应商继续 |
+| [机器](./docs/LOGIC.zh-CN.md#machines) | 能跑几件由实测负载决定。你在用时，团队让出资源 |
+| [发布](./docs/LOGIC.zh-CN.md#release) | 用户怎样更新，就怎样测试更新。换包就重验，发布前先备好退回的办法 |
+| [什么时候问你](./docs/LOGIC.zh-CN.md#ask) | 只有四种：花新的钱、不能撤回、必须本人出面、改变大方向 |
+| [主动发现机会](./docs/LOGIC.zh-CN.md#initiative) | 目标之内直接修好发布，目标之外只调查、先问你 |
+| [规则与记忆](./docs/LOGIC.zh-CN.md#memory) | 每条规则只有一份正文。AI 的建议不会变成你的决定 |
+| [自我改进](./docs/LOGIC.zh-CN.md#improve) | 同样的问题再次出现就改结构。内部维护要和产品工作比较价值 |
+| [边界](./docs/LOGIC.zh-CN.md#limits)与[可移植](./docs/LOGIC.zh-CN.md#portable) | 不绕过限制和验收。最终不依赖某一家模型、某一台电脑或某一个任务平台 |
+
+[完整逻辑文档](./docs/LOGIC.zh-CN.md)写明了每一条的细节和现状。[可操作的版本](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh)里，九个场景里的决定都由公开的派单程序实际算出。
+
+<a id="compare"></a>
+
+## 和同类项目比，不同在哪里
+
+我们读了 Paperclip、Gas Town、Agent Orchestrator 和 Symphony 在固定提交上的代码与文档。只做静态阅读，没有安装运行。括号里是 Butler OS 的现状。
+
+| 问题 | 四个同类项目 | Butler OS |
+|:---|:---|:---|
+| **怎样算完成** | 以合并为主要终点，或由工作流自行定义 | 从用户更新的渠道取回，核对就是验过的那一个，再确认原来的问题消失（部分） |
+| **任务全部关闭以后** | 通知完成、继续轮询，或由可选的看门狗、常设目标模式接着找下一件 | 目标带着验收标准，独立于任务。有缺口就开下一件，标准都有证据就停（部分） |
+| **派给谁** | 由人或带队的模型指派，或按优先级和时间排队 | 先看是否合格，再看哪家额度富余，然后比较成本 ÷ 做成的机会。同样的事实，得到同样的决定（在跑） |
+| **额度怎样用** | 都读取额度或限流信息，多数在接近或达到上限时等待、停止或换账号 | 多家供应商之间匀速使用，超前的让出，落后的先用（在跑） |
+| **独立验收** | 可以配置，也可以关闭 | 经过派单程序的任务都要，没有关闭的开关。作者被排除，结论绑定提交（在跑） |
+| **反复失败** | 有的限次重试后上交，有的持续重试或退回原来的 agent | 两次失败就重新规划。同一问题被退回三次就停，换做法也照样计数（在跑） |
+
+它们也有更成熟的地方：今天就能安装，支持的 agent 更多，桌面、手机、组织权限和合并队列更完整。[逐项出处和它们的长处](./docs/COMPARISON.zh-CN.md)
+
+<a id="status"></a>
+
+## 今天做到哪里
+
+**2026 年 12 月 28 日。** 27 项验收由没有参与实现的一方核对：**14 项通过，2 项没过，11 项缺证据**。通过的里面有 5 项只在隔离环境或历史回放中验证。[逐项结果](./docs/ROADMAP.zh-CN.md#acceptance)
+
+三项最重要的证明仍然欠缺：
+
+1. 你随口说一句话，它自己走到你能用，全程没有主控代办。
+2. 派单丢失、登录失效、检查失败、机器满载时，团队自己恢复。
+3. 关掉所有主控窗口一整夜，第二天有真实成果。
+
+「在跑」是每天在用，「部分」是每天在用、仍有缺口。[近期运行数据和统计方法](./docs/UPDATES.zh-CN.md#dec-28)
+
+## 界面演示
+
+「拾光」是虚构的相册应用。两张照片同名，由你决定怎样处理。选「保留两份」并确认，等你决定的事少了一件，团队还欠一次 Windows 实测。演示采用预设回复，刷新即可重来。
 
 <a href="https://tonysuper666-creator.github.io/butler-os/?lang=zh#cockpit">
   <picture>
@@ -19,75 +90,32 @@ Butler OS 把不同模型和多台电脑组织成一支开发团队。项目主�
   </picture>
 </a>
 
-<p align="center">
-  <a href="https://tonysuper666-creator.github.io/butler-os/?lang=zh#workspace">看对话</a> · <a href="https://tonysuper666-creator.github.io/butler-os/?lang=zh#project-daybook">跟进项目</a> · <a href="https://tonysuper666-creator.github.io/butler-os/?lang=zh#outcomes">看成果</a>
-</p>
-
-「拾光」是虚构的相册应用。演示采用预设回复，数据只在当前页面生效，刷新即可重来。仓库公开了设计和一版能运行的派单程序，完整服务仍在内部使用。
-
-## 现在做到哪了
-
-**2026 年 12 月 28 日** · 派单、独立验收、发布交接已经在运行。**整夜无人干预的交付还没通过验证。** 我们要看到你随口提一个需求，关掉所有主控窗口一整晚，中间没人催单或补做，第二天就能用上成果。
-
-我们跟踪了 **156 件工程任务**，每件从建立起观察四小时。下表逐行缩小范围。
-
-| 核实到了哪一步 | 件数 |
-|:---|---:|
-| 在主干上找到了对应改动 | **96** |
-| 其中，独立验收通过的正是合入的那一版 | **95** |
-| 其中，四小时内也已结单 | **84** |
-
-结单以后，用户可能还要等更新。这批任务里也有主控帮过忙的。[统计方法](./docs/UPDATES.zh-CN.md#dec-28) · [还差哪些验证](./docs/ROADMAP.zh-CN.md)
-
-## 一圈怎么转
-
-| 谁来做 | 要回答的问题 |
-|:---|:---|
-| 你 | 两张同名照片，默认怎么处理？ |
-| 项目主管 | 离你要的效果还差什么？怎么证明做到了？ |
-| 派单程序 | 哪个工位有合适的工具、权限、额度和机器？ |
-| 开发 | 怎样让两张照片都留下，原图也不被改动？ |
-| 独立验收 | 重新打开相册，两张照片还在吗？内容跟原图一致吗？ |
-| 发布 | 验过的版本到指定渠道了吗？哪些操作还需要专人授权？ |
-
-新需求、测试结果或目标缺口都可能叫醒主管。目标已经达到时，队列空着就对了。
-
-## 为什么有空闲的 AI，还要排队
-
-四件活都能开工。Mac 上有两个 AI，各自都能接两件，但**这台电脑总共只能再跑两件**。Windows 上的 AI 还能接一件。于是先开三件，第四件等着。即使 Mac 上另一个 AI 还空着，也不能把这台电脑的余量再算一遍。
-
-[看这条测试](./core/tests/test_decide.py#L1016-L1023) · [看程序怎样安排一轮工作](./core/decide.py#L453)
-
-### 额度怎么用
-
-程序先看谁能做，再权衡一次做成的把握、成本和离额度重置还有多久。一家用完，就找其他符合条件的工位接手。渠道没连上，不能据此说模型做不了。换了人，原有的发布权限要求也不变。
-
 <details>
-<summary>展开看运行面板的总览、对话和额度页</summary>
-
-下面是运行面板的界面，填入了虚构数据。上面的交互演示使用独立的演示界面。
+<summary>运行面板的总览、对话和额度页（虚构数据）</summary>
 
 ![总览里能看到等你定的事、近期成果和机器余量](./docs/images/panel-overview-zh.png)
 ![对话旁边可以跟进当前工作](./docs/images/panel-current-work-zh.png)
-![按订阅查看已用额度与重置时间](./docs/images/panel-quota-zh.png)
+![每家订阅的已用额度和时间进度](./docs/images/panel-quota-zh.png)
 
 </details>
 
 ## 参考实现
 
-公开的 **12 月 24 日快照**只负责算下一步。给它同一组完整事实，就会得到同样的决定，或同样的等待原因。程序做决定时不联网，不读时钟，也不需要模型账号。
+仓库公开的是设计和一版能运行的派单程序（12 月 24 日快照），比上面的逻辑晚几天。完整服务在内部运行，这里没有可安装的产品。
 
-[数据模型](./core/model.py) · [派单逻辑](./core/decide.py) · [119 项测试](./core/tests/test_decide.py) · [持续集成结果](https://github.com/tonysuper666-creator/butler-os/actions/workflows/ci.yml)
+派单程序只负责算下一步：给它同一组事实，就得到同样的决定，或同样的等待理由。它做决定时不联网、不读时钟，也不需要模型账号。
+
+[数据模型](./core/model.py) · [派单逻辑](./core/decide.py) · [119 项测试](./core/tests/test_decide.py) · [场景生成与核对](./tools/build_logic_scenes.py) · [持续集成结果](https://github.com/tonysuper666-creator/butler-os/actions/workflows/ci.yml)
 
 ```sh
-python3 -B -m unittest discover -s core/tests -k full_machine -v
 python3 -B -m unittest discover -s core/tests
+python3 -B tools/build_logic_scenes.py --check
 ```
 
 ## 文档
 
-[系统架构](./docs/ARCHITECTURE.zh-CN.md) · [设计取舍](./docs/DESIGN-DECISIONS.zh-CN.md) · [路线图](./docs/ROADMAP.zh-CN.md) · [更新记录](./docs/UPDATES.zh-CN.md)
+[完整逻辑](./docs/LOGIC.zh-CN.md) · [同类对比](./docs/COMPARISON.zh-CN.md) · [系统架构](./docs/ARCHITECTURE.zh-CN.md) · [设计取舍](./docs/DESIGN-DECISIONS.zh-CN.md) · [路线图](./docs/ROADMAP.zh-CN.md) · [更新记录](./docs/UPDATES.zh-CN.md)
 
-如发现文档或演示有误，可用示例数据在 [GitHub Issues](https://github.com/tonysuper666-creator/butler-os/issues) 说明复现步骤。请勿上传私人日志。
+发现错误，请在 [GitHub Issues](https://github.com/tonysuper666-creator/butler-os/issues) 用示例数据说明。请勿上传私人日志。
 
 [保留所有权利](./LICENSE) · 公开展示与留档。

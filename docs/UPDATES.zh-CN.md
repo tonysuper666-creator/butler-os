@@ -8,6 +8,14 @@
 
 ## 2026 年 12 月 28 日
 
+### 完整逻辑公开
+
+- 新增[完整逻辑](./LOGIC.zh-CN.md)：二十个部分，写清每一步由谁负责、怎样算完成、没成怎么办、今天做到哪里。
+- 新增[可操作的页面](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh)。九个场景里的决定由公开的派单程序算出，代码一改，自动检查就重新核对。
+- 新增[和同类项目的对比](./COMPARISON.zh-CN.md)，逐条附固定提交的出处，也写明它们更成熟的地方。
+- [路线图](./ROADMAP.zh-CN.md#acceptance)列出 27 项验收的逐项结果，包括没过的两项。
+- 首页和演示换成更克制的配色，去掉装饰性头图。
+
 ### 跟着一次决定往下看
 
 [打开交互演示](https://tonysuper666-creator.github.io/butler-os/?lang=zh#cockpit)，看看「拾光」遇到的两张同名照片。选定处理方式，点进项目跟踪下一步。你已经答复，Windows 上的实测还没完成。演示全程使用虚构数据。

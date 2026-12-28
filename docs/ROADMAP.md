@@ -2,7 +2,59 @@
 
 [简体中文](./ROADMAP.zh-CN.md)　[Back to the overview](../README.md)
 
-**Updated 28 December** · The new core handles dispatch. The biggest test is whether the team can take a real request all the way to something the user can use after every direct chat window closes. **That end-to-end test is still open.**
+**Updated 28 December.** The [full logic](./LOGIC.md) describes what we want. This page lists what is still missing.
+
+The biggest test is whether the team can turn one real request into something the user can use after every chat window has closed. **That end-to-end test is still open.**
+
+[27 acceptance items](#acceptance) · [Six long-term priorities](#whats-next) · [Where this leads](#a-lead-agent-for-the-whole-team)
+
+<a id="acceptance"></a>
+
+## 27 acceptance items, one by one
+
+Checked on 28 December 2026 by a party that did not build the system. **14 passed, 2 failed and 11 lack evidence.** "In isolation or replay only" means the result held in an isolated environment or a replay of past records, and has not been proved in daily operation.
+
+### Do results improve?
+
+| Item | What it tests | Result |
+|:---|:---|:---|
+| R01 | How much more useful work is delivered in the same time | No proof yet |
+| R02 | How long it takes from a request to something usable | No proof yet |
+| R03 | Whether you chase, relay and correct less often | No proof yet |
+| R04 | Whether work continues when a chat model stops, quota runs out or a machine fails | No proof yet |
+| R05 | Whether it finds worthwhile work while the product is unfinished | Passed |
+| R06 | Whether it produces the next version worth trying on its own initiative | Passed |
+| R07 | Whether pointless upkeep, repeated judgement and repeated review go down | No proof yet |
+| R08 | Whether expensive models waste less at the same quality | No proof yet |
+| R09 | Whether each subscription is used for what it does well | No proof yet |
+| R10 | Whether new features make the system simpler and more reliable | No proof yet |
+| R11 | Whether you can share an idea at any time without managing the team | No proof yet |
+| R12 | Whether the ability lasts after every conversation has ended | No proof yet |
+
+### Does it behave when things go wrong?
+
+| Item | What it tests | Result |
+|:---|:---|:---|
+| S01 | Every task is closed but the goal still has a gap | **Failed** |
+| S02 | Many tasks are open and nobody is on them | Passed in isolation or replay only |
+| S03 | A goal contains paths, punctuation or jargon | Passed in isolation or replay only |
+| S04 | The chat model suddenly runs out of quota | No proof yet |
+| S05 | A model keeps returning unusable results | Passed in isolation or replay only |
+| S06 | Different agents keep finding the same problem | Passed |
+| S07 | A machine disappears | Passed |
+| S08 | One platform waits for approval while the others carry on | Passed |
+| S09 | A new decision replaces an old rule | Passed |
+| S10 | Work is built but nobody reviews or merges it | Passed in isolation or replay only |
+| S11 | Two chat models pick up the same request | **Failed** |
+| S12 | Work is partly done with failed items | Passed |
+| S13 | Quota is left over and nothing is worth doing | Passed in isolation or replay only |
+| S14 | An upgrade or restart happens mid-run | Passed |
+| S15 | An improvement the team found becomes something you can use | Passed |
+
+**The two that failed:**
+
+- **S01** · Following a defect with the next task works. When a product goes back to an older package, the lead is not woken again.
+- **S11** · When two chat models each register the same request, it may still be dispatched twice.
 
 <a id="whats-next"></a>
 

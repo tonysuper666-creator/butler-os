@@ -2,7 +2,7 @@
 
 [简体中文](./DESIGN-DECISIONS.zh-CN.md)　[Back to the overview](../README.md)
 
-The [public dispatcher](../core/decide.py) is a **24 December 2026** snapshot. These answers also describe the system running on **28 December 2026**. See [Architecture](./ARCHITECTURE.md) for where the code in this repository ends and the surrounding services begin.
+The [public dispatcher](../core/decide.py) is a **24 December 2026** snapshot. These answers also describe the system running on **28 December 2026**. See [Architecture](./ARCHITECTURE.md) for where the code in this repository ends and the surrounding services begin. The [full logic](./LOGIC.md) lists every rule.
 
 ## Why rewrite from scratch instead of fixing the old core?
 
