@@ -8,14 +8,14 @@ On 28 December 2026 we read the code and documentation of four projects at fixed
 
 ## Six differences
 
-| Question | The four projects | Butler OS | Status |
-|:---|:---|:---|:---|
-| **What counts as done** | Mostly a merge, or whatever the workflow defines. We found no step that fetches the result from the users' update channel | The package is fetched from the channel users update from and matched to the one tested. Then the original problem is confirmed gone | Partial |
-| **After every task closes** | A completion notice, or a judgement by an optional watchdog or a daily routine | The goal exists apart from its tasks. A gap opens the next task. Once every criterion has evidence, work stops, even with quota left | Partial |
-| **Who gets the work** | A person or a lead model assigns it, or it queues by priority and age | Ability decides who qualifies, then cost ÷ chance of success decides who goes first. The same facts give the same decision, and anyone can recompute it | Running |
-| **Quota** | Read usage and reset times. At the limit, wait, stop or change account | Spread use evenly across providers over the time left to each reset: those ahead give way, those behind go first | Running |
-| **Review** | Independent review can be configured, and can be off | Every change needs it and it cannot be turned off. The program excludes the author, binds the verdict to a commit and asks for one verdict per requirement | Running |
-| **Repeated failure** | A limited number of retries, then a person or lead model | First a stronger seat. After a second failure, coding stops and planning starts again. The same problem rejected three times stops the task, whatever the approach | Running |
+| Question | The four projects | Butler OS |
+|:---|:---|:---|
+| **What counts as done** | Mostly a merge, or whatever the workflow defines. We found no step that fetches the result from the users' update channel | The package is fetched from the channel users update from and matched to the one tested. Then the original problem is confirmed gone (partial) |
+| **After every task closes** | A completion notice, or a judgement by an optional watchdog or a daily routine | The goal exists apart from its tasks. A gap opens the next task. Once every criterion has evidence, work stops, even with quota left (partial) |
+| **Who gets the work** | A person or a lead model assigns it, or it queues by priority and age | Ability decides who qualifies, then cost ÷ chance of success decides who goes first. The same facts give the same decision, and anyone can recompute it (running) |
+| **Quota** | Read usage and reset times. At the limit, wait, stop or change account | Spread use evenly across providers over the time left to each reset: those ahead give way, those behind go first (running) |
+| **Review** | Independent review can be configured, and can be off | Every change needs it and it cannot be turned off. The program excludes the author, binds the verdict to a commit and asks for one verdict per requirement (running) |
+| **Repeated failure** | A limited number of retries, then a person or lead model | First a stronger seat. After a second failure, coding stops and planning starts again. The same problem rejected three times stops the task, whatever the approach (running) |
 
 "Partial" means in daily use with known gaps. Butler OS cannot yet show one delivery completed with no lead model stepping in, and the [items it fails](./ROADMAP.md#acceptance) are public too.
 

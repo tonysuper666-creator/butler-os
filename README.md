@@ -52,16 +52,16 @@ The [full logic](./docs/LOGIC.md) gives the detail and status of each rule. In t
 
 ## How it differs from similar projects
 
-We read the code and documentation of Paperclip, Gas Town, Agent Orchestrator and Symphony at fixed commits. This was static reading; nothing was installed or run.
+We read the code and documentation of Paperclip, Gas Town, Agent Orchestrator and Symphony at fixed commits. This was static reading; nothing was installed or run. Brackets give the current state of Butler OS.
 
-| Question | The four projects | Butler OS | Status |
-|:---|:---|:---|:---|
-| **What counts as done** | Mostly a merge, or whatever the workflow defines | Fetched from the users' update channel and matched, then the original problem confirmed gone | Partial |
-| **After every task closes** | A completion notice, or a judgement by an optional watchdog or daily routine | The goal exists apart from its tasks. A gap opens the next one. Full evidence stops the work | Partial |
-| **Who gets the work** | A person or lead model assigns it, or it queues by priority and age | Among those who qualify, the lowest cost ÷ chance of success. Anyone can recompute it | Running |
-| **How quota is used** | Usage and reset times are read. At the limit it waits, stops or changes account | Spread evenly across providers. Those ahead give way, those behind go first | Running |
-| **Independent review** | It can be configured, and can be off | Always required, never off, with one verdict per requirement | Running |
-| **Repeated failure** | A limited number of retries, then a person or lead model | Two failures bring a new plan. The same problem rejected three times stops the task, whatever the approach | Running |
+| Question | The four projects | Butler OS |
+|:---|:---|:---|
+| **What counts as done** | Mostly a merge, or whatever the workflow defines | Fetched from the users' update channel and matched, then the original problem confirmed gone (partial) |
+| **After every task closes** | A completion notice, or a judgement by an optional watchdog or daily routine | The goal exists apart from its tasks. A gap opens the next one. Full evidence stops the work (partial) |
+| **Who gets the work** | A person or lead model assigns it, or it queues by priority and age | Among those who qualify, the lowest cost ÷ chance of success. Anyone can recompute it (running) |
+| **How quota is used** | Usage and reset times are read. At the limit it waits, stops or changes account | Spread evenly across providers. Those ahead give way, those behind go first (running) |
+| **Independent review** | It can be configured, and can be off | Always required, never off, with one verdict per requirement (running) |
+| **Repeated failure** | A limited number of retries, then a person or lead model | Two failures bring a new plan. The same problem rejected three times stops the task, whatever the approach (running) |
 
 They are more mature in other ways. You can install them today, they support more agents, and their desktop, mobile, permission and merge-queue features are more complete. [Sources for each point, and their strengths](./docs/COMPARISON.md)
 
