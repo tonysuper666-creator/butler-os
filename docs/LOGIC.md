@@ -32,7 +32,7 @@ You say what you want. The team turns it into something you can use, then keeps 
 | Step | Owner | Done when | If it fails | Status |
 |:---|:---|:---|:---|:---|
 | Capture | Butler | Your words are in the ledger and you have a reply | A broken sync raises an alarm and missed words are collected by another route | Running. Entries sometimes lag, and a long conversation once lost a message |
-| Plan | Project lead | The task states its result, evidence, files, prerequisites and difficulty | Another lead takes over. You do not repeat yourself | Running. Good ideas still often come from a chat model in chat |
+| Plan | Project lead | The task states its result, evidence, files, prerequisites and difficulty | Another lead takes over. You do not repeat yourself | Running. Good ideas still often come from a chat model |
 | Dispatch | Program | The seat confirms it started. A reservation does not count | The reason for waiting is recorded, with what would end it | Running |
 | Build | A seat | It hands back the result, commit, evidence and anything unfinished | A higher ability bar, then a new approach, then a stop | Running |
 | Review | Another seat | Every requirement is checked on that commit. Anything not run is marked untested | It goes back with the failing item and steps to reproduce | Running. Some work is reviewed more than once |
@@ -184,12 +184,12 @@ The environment counts too. The same model can perform differently with other to
 
 - The reviewer is not the author and did not take part in building the change.
 - A verdict covers one commit. A new commit needs a new review.
-- Each requirement gets its own verdict: passed, failed or untested. An overall pass cannot hide an untested item.
+- Each requirement gets its own verdict: passed, failed or untested. An overall pass should not hide an untested item.
 - Automated checks and independent review are both required. Neither replaces the other.
 - Risk sets the depth. A wording change needs a look at the diff, an ordinary feature must be run, and a high-risk change must also prove it can be undone.
 - Signing keys, payments and deleting user data need two non-authors who each run it and pass it. They may use the same model, but must be separate seats.
 
-**Running.** Per-item verdicts are part of the instructions; the program itself checks only the overall one. Changes to the written rules are approved by you and skip this step.
+**Running.** Per-item verdicts are part of the instructions; the program itself checks only the overall one. Changes to the written rules are approved by you and do not go through this review.
 
 <a id="recovery"></a>
 
@@ -319,4 +319,4 @@ Three proofs matter most, and none is complete:
 
 1. A casual sentence becomes something you can use, with no chat model doing any of the work.
 2. The team recovers by itself from lost dispatches, expired logins, failed checks and full machines.
-3. Every lead-model window stays closed for a whole night, and there are real results in the morning.
+3. Every chat window stays closed for a whole night, and there are real results in the morning.
