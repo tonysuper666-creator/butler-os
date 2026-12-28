@@ -915,7 +915,7 @@ class Round(unittest.TestCase):
                 del works[id]                                       # or it is finished after two turns
         self.assertLess(order.index("T-50"), 2)
         self.assertTrue(all(2 <= turns[w.id] <= 5 for w in started), turns)      # a third of 120, over twelve
-        self.assertLessEqual(sum(turns[w.id] for w in started), 120 // 3 + 4)    # the other two thirds go by worth
+        self.assertAlmostEqual(sum(turns[w.id] for w in started), 120 // 3, delta=4)     # the other two thirds go by worth
         self.assertGreaterEqual(turns["T-50"], 60)
 
     def test_what_others_wait_for_goes_as_early_as_they_would(self):
