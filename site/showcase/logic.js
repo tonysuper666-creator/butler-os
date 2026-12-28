@@ -19,7 +19,7 @@
   const state = kind => el("span", "state " + kind, t(STATE[kind]));
 
   // Checked against both ROADMAP tables before publication. Replay is a subset of passes.
-  const PROOF = { "ok": 13, "no": 3, "open": 11, "replay": 4 };
+  const PROOF = { "ok": 15, "no": 1, "open": 11, "replay": 6 };
 
   const STATIONS = [
     { id: "step-capture", name: ["接收", "Capture"], who: ["管家", "Butler"], state: "run",
@@ -53,7 +53,7 @@
     { id: "step-continue", name: ["继续或停止", "Continue or stop"], who: ["项目主管", "Project lead"], state: "part",
       done: ["每条标准都有证据就停，即使还有额度。", "Once every criterion has evidence, work stops, even with quota left."],
       fail: ["任务都关闭、目标没达到，会唤醒主管开下一件。", "If every task is closed but the goal is unmet, the lead is woken to open the next one."],
-      now: ["从缺陷接着开下一件已经做到。有一种回退旧版本的情况还不会唤醒。", "Following a defect with the next task works. One case of returning to an older build does not wake the lead yet."] },
+      now: ["发现缺陷后能接着开任务。回放中，退回旧版本后主管能再次收到提醒。", "A defect can trigger the next task. In a replay, switching back to an older build alerted the lead again."] },
   ];
 
   // Condensed from docs/COMPARISON, where every statement about another project links to its source.
@@ -152,7 +152,7 @@
   $("rules-title").textContent = t(["支撑流程的规则", "The rules behind it"]);
   $("rules-lead").textContent = t(["在跑：每天在用。部分：每天在用，仍有缺口。计划：只做过样品，或还没有动工。",
     "Running: used every day. Partial: in daily use, with known gaps. Planned: a prototype, or not started."]);
-  $("note").textContent = t(["场景中的工位和任务均为虚构。状态截至 2026 年 12 月 28 日。", "The seats and jobs in the scenes are fictional. Status as of 28 December 2026."]);
+  $("note").textContent = t(["场景中的工位和任务均为虚构。状态截至 2026 年 12 月 29 日。", "The seats and jobs in the scenes are fictional. Status as of 29 December 2026."]);
   $("home").href = "index.html?lang=" + (zh ? "zh" : "en");
 
   const routes = new Map();
@@ -188,22 +188,31 @@
   const proof = $("proof");
   const total = PROOF.ok + PROOF.no + PROOF.open;
   proof.append(el("strong", "", t([`${total} 项独立验收`, `${total} independent checks`])),
-    el("p", "", t(["2026 年 12 月 28 日 23:42（北京时间）", "28 December 2026 · 23:42 Beijing time"])));
+    el("p", "", t(["2026 年 12 月 29 日 02:24（北京时间）", "29 December 2026 · 02:24 Beijing time"])));
   const gauge = el("div", "gauge");
   gauge.setAttribute("aria-hidden", "true");
-  for (const [cls, n] of [["ok", PROOF.ok], ["no", PROOF.no], ["", PROOF.open]]) for (let i = 0; i < n; i++) gauge.append(el("i", cls));
+  for (const [cls, n] of [["ok", PROOF.ok - PROOF.replay], ["ok replay", PROOF.replay], ["no", PROOF.no], ["", PROOF.open]]) {
+    for (let i = 0; i < n; i++) gauge.append(el("i", cls));
+  }
   const counts = el("dl");
   for (const [label, n] of [[["通过", "Passed"], PROOF.ok], [["没过", "Failed"], PROOF.no], [["缺证据", "No proof yet"], PROOF.open]]) {
     const item = el("div");
     item.append(el("dt", "", t(label)), el("dd", "", String(n)));
     counts.append(item);
   }
+  const rechecks = el("details");
+  rechecks.append(
+    el("summary", "", t(["哪两项刚通过复验？", "Which two fixes passed the recheck?"])),
+    el("p", "", t(["S01 · 依次上报 A、A、B、B、A，主管在第 1、3、5 次收到提醒，退回旧版时也没漏。",
+      "S01 · We reported builds A, A, B, B, A. The lead received alerts on reports 1, 3 and 5, including the rollback."])),
+    el("p", "", t(["S11 · 在办任务只补充消息来源，4 次都保留了原验收结果。另 6 次改了要求，团队都重新验收。",
+      "S11 · Adding a source to an open task kept the review in all 4 replays. Changing the request triggered a new review in all 6 cases."])));
   proof.append(gauge, counts, el("p", "", t([
-    `通过的 ${PROOF.ok} 项中，${PROOF.replay} 项只在隔离环境或回放中验证。尚无全程无人代办的交付证据。`,
-    `${PROOF.replay} of the ${PROOF.ok} passed only in isolation or replay. No delivery is proven to have gone unaided from start to finish.`])),
+    `通过的 ${PROOF.ok} 项中，斜纹标出的 ${PROOF.replay} 项只在隔离环境或回放中验证。尚无全程无人代办的交付证据。`,
+    `${PROOF.replay} of the ${PROOF.ok} passes (striped) rely on isolated tests or replays alone. Fully autonomous delivery remains unproven.`])), rechecks,
     el("p", "failure", t(["S03 没过。模拟中，验收时追加的路径没有传给开发者和独立验收者。",
       "S03 failed. In a simulation, a path added during review reached neither the developer nor the independent reviewer."])));
-  $("gaps").textContent = t([`查看 ${PROOF.no} 项缺口`, `See the ${PROOF.no} failed checks`]);
+  $("gaps").textContent = t(["查看漏掉的条件和复验记录", "See the missing condition and replay results"]);
   if (zh) $("gaps").href = $("gaps").href.replace("ROADMAP.md", "ROADMAP.zh-CN.md");
 
   // A tab click keeps the page in place. Only following a deep link jumps to its section.
