@@ -69,9 +69,11 @@ They are more mature in other ways. You can install them today, they support mor
 
 ## Acceptance progress
 
-Independent review of 27 items on 28 December 2026 at 23:42 Beijing time. **13 passed, 3 failed, 11 lack evidence**. 4 of the 13 passed only in isolation or in replays. [Item by item](./docs/ROADMAP.md#acceptance) · [Why 3 failed](./docs/ROADMAP.md#gaps)
+Independent review of 27 items on 29 December 2026 at 02:24 Beijing time. **15 passed, 1 failed, 11 lack evidence**. 6 of the 15 passed only in isolation or in replays. [All 27 results](./docs/ROADMAP.md#acceptance) · [What got lost during review](./docs/ROADMAP.md#gaps) · [Two fixes verified in replay](./docs/ROADMAP.md#rechecked)
 
-For example, during review you add “Also try exporting to `My Photos/`.” In a simulation, Butler saved the message but neither the developer nor the reviewer saw the new condition.
+Two chat models forward the same request. How many times does the team do the work? In a replay, one developer and one reviewer handled it once. Both messages led back to the same receipt.
+
+Now change the second message. During review you add “Also try exporting to `My Photos/`.” In a simulation, Butler recorded the request but left the path out when it sent the task back.
 
 The three most important proofs are still missing:
 
@@ -103,7 +105,7 @@ Daybook is a fictional photo app. Two photos share a filename and you decide wha
 
 ## Reference implementation
 
-The public dispatcher is a snapshot from 24 December 2026. The workflow and acceptance results are current as of 28 December. The full service runs privately. This repository has no installer.
+The public dispatcher is a snapshot from 24 December 2026. The latest acceptance review was on 29 December. The full service runs privately. This repository has no installer.
 
 The dispatch program only works out the next step. The same facts give the same decision, or the same reason to wait. It uses no network, clock or model account to decide.
 

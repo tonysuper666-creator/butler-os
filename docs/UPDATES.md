@@ -2,7 +2,17 @@
 
 [简体中文](UPDATES.zh-CN.md)　[Back to the overview](../README.md)
 
-Recent improvements to Butler's private environment, newest first. Figures come from operating records. Anything marked “not yet measured” is an estimate that still needs live data.
+Updates from the private Butler service distinguish operating records, isolated replays and estimates awaiting measurement.
+
+<a id="dec-29"></a>
+
+## 29 December 2026
+
+### Recheck at 02:24 Beijing time
+
+A rollback alerted the lead again. When two chat models forwarded an identical request while the task was open, the team kept the original review. We verified both fixes in isolation on the running version. [Replay results and limits](./ROADMAP.md#rechecked)
+
+A path added during review can still disappear from the assignment. A candidate fix preserves the wording. We have yet to verify that the team acts on it. [All 27 results](./ROADMAP.md#acceptance)
 
 <a id="dec-28"></a>
 
@@ -10,7 +20,7 @@ Recent improvements to Butler's private environment, newest first. Figures come 
 
 ### Acceptance update at 23:42 Beijing time
 
-We changed the result for preserving requests from “Passed in isolation or replay only” to “Failed”. The earlier checks covered the initial request. A new replay showed that a path added during review could reach the ledger but miss both the developer and reviewer. The updated tally is **13 passed, 3 failed, 11 lack evidence**. 4 of the 13 passed only in isolation or in replays. [Why 3 failed](./ROADMAP.md#gaps)
+We changed the result for preserving requests from “Passed in isolation or replay only” to “Failed”. The earlier checks covered the initial request. A new replay showed that a path added during review could reach the ledger but miss both the developer and reviewer. The tally at that point was **13 passed, 3 failed, 11 lack evidence**. 4 of the 13 passed only in isolation or in replays. [See what still fails](./ROADMAP.md#gaps)
 
 ### The full logic, in public
 

@@ -4,7 +4,7 @@
 
 This document sets out everything Butler OS is meant to do: who owns each step, what counts as done, what happens when it fails, and how far it works today. The public code runs a few days behind and covers only the dispatch decision.
 
-Status as of 28 December 2026, in three grades:
+As of 29 December 2026, each step has one of three statuses.
 
 - **Running**: used every day.
 - **Partial**: in daily use, with known gaps.
@@ -38,7 +38,7 @@ You say what you want. The team turns it into something you can use, then keeps 
 | Review | Another seat | Every requirement is checked on that commit. Anything not run is marked untested | It goes back with the failing item and steps to reproduce | Running. Some work is reviewed more than once |
 | Release | Program, with named signers | The package fetched from the users' update channel is the one that was tested | It rolls back. One blocked platform does not hold up the others | Partial. A stuck release can still need a person |
 | Verify | Project lead | There is evidence that the original problem is gone | Back to planning for another task | Partial. Most releases are confirmed only as far as the channel |
-| Continue or stop | Project lead | Every criterion has evidence, so work stops | A gap wakes the lead to open the next task | Partial. One case of returning to an older build does not wake it yet |
+| Continue or stop | Project lead | Every criterion has evidence, so work stops | A gap wakes the lead to open the next task | Partial. In a replay, switching back to an older build alerted the lead again |
 
 Merged, packaged, published, available to you and actually fixed are five separate facts. Each needs its own evidence.
 
@@ -109,7 +109,7 @@ If the facts have not changed, the same question is not put to a model twice.
 - Each matter has its own owner, context and record, and you can open it for a closer discussion.
 - The same sentence arriving by two routes should be handled once.
 
-**Partial.** In replays, an addition during review could reach the ledger but miss the developer and reviewer. Repeating an unchanged request could also cause unnecessary rework. [Why 3 failed](./ROADMAP.md#gaps)
+**Partial.** In replays, Butler kept the original review when two chat models forwarded the same request. A new condition triggered another review, but the task could still lose the exact path. [What got lost during review](./ROADMAP.md#gaps)
 
 <a id="dispatch"></a>
 
@@ -313,7 +313,7 @@ The final form does not depend on one model, one computer or one task platform. 
 
 ## 20. Proof
 
-Independent review of 27 items on 28 December 2026 at 23:42 Beijing time. **13 passed, 3 failed, 11 lack evidence**. 4 of the 13 passed only in isolation or in replays. [Item by item](./ROADMAP.md#acceptance) · [Why 3 failed](./ROADMAP.md#gaps)
+Independent review of 27 items on 29 December 2026 at 02:24 Beijing time. **15 passed, 1 failed, 11 lack evidence**. 6 of the 15 passed only in isolation or in replays. [All 27 results](./ROADMAP.md#acceptance) · [What got lost during review](./ROADMAP.md#gaps) · [Two fixes verified in replay](./ROADMAP.md#rechecked)
 
 Three proofs matter most, and none is complete:
 

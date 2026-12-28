@@ -89,7 +89,6 @@ const verdicts = new Map();
 for (const zh of [false, true]) {
   const suffix = zh ? ".zh-CN.md" : ".md";
   const roadmap = read("docs/ROADMAP" + suffix);
-  assert(roadmap.includes('<a id="gaps"></a>'), "Missing gaps anchor in ROADMAP" + suffix);
   const labels = zh ? ["通过", "通过，仅隔离或回放", "没过", "缺证据"]
     : ["Passed", "Passed in isolation or replay only", "Failed", "No proof yet"];
   const rows = [...roadmap.matchAll(/^\| ([RS]\d+) \|.*\| ([^|]+) \|$/gm)];
@@ -100,8 +99,19 @@ for (const zh of [false, true]) {
     if (zh) assert.equal(result, verdicts.get(id), "Translation mismatch for " + id);
     else verdicts.set(id, result);
   }
-  const count = code => [...verdicts.values()].filter(v => v === code).length;
-  const ok = count(0) + count(1), no = count(2), open = count(3), replay = count(1);
+  const withVerdict = code => ids.filter(id => verdicts.get(id) === code);
+  const explained = anchor => {
+    const section = roadmap.split(`<a id="${anchor}"></a>`)[1]?.split('<a id="')[0];
+    assert(section, "Missing section #" + anchor + " in ROADMAP" + suffix);
+    return [...section.matchAll(/^([RS]\d+) · /gm)].map(m => m[1]);
+  };
+  const failed = withVerdict(2);
+  assert.deepEqual(explained("gaps").sort(), failed, "Failure explanations do not match the table");
+  for (const id of explained("rechecked")) {
+    assert.equal(verdicts.get(id), 1, "Recheck needs replay evidence for " + id);
+  }
+  const replay = withVerdict(1).length;
+  const ok = withVerdict(0).length + replay, no = failed.length, open = withVerdict(3).length;
   assert.deepEqual(proof, { ok, no, open, replay }, "Logic page and ROADMAP disagree");
   const summary = zh ? `${ok} 项通过，${no} 项没过，${open} 项缺证据。通过的 ${ok} 项中，${replay} 项`
     : `${ok} passed, ${no} failed, ${open} lack evidence. ${replay} of the ${ok}`;

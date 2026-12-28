@@ -2,17 +2,17 @@
 
 [简体中文](./ROADMAP.zh-CN.md)　[Back to the overview](../README.md)
 
-**Updated 28 December.** The [full logic](./LOGIC.md) describes what we want. This page lists what is still missing.
+**Updated 29 December.** The [full logic](./LOGIC.md) describes what we want. This page lists what is still missing.
 
 The biggest test is whether the team can turn one real request into something the user can use after every chat window has closed. **That end-to-end test is still open.**
 
-[27 acceptance items](#acceptance) · [Why 3 failed](#gaps) · [Six long-term priorities](#whats-next) · [Where this leads](#a-lead-agent-for-the-whole-team)
+[27 acceptance items](#acceptance) · [What got lost during review](#gaps) · [Two fixes verified in replay](#rechecked) · [Six long-term priorities](#whats-next) · [Where this leads](#a-lead-agent-for-the-whole-team)
 
 <a id="acceptance"></a>
 
 ## 27 acceptance items, one by one
 
-Independent review of 27 items on 28 December 2026 at 23:42 Beijing time. **13 passed, 3 failed, 11 lack evidence**. 4 of the 13 passed only in isolation or in replays. Those 4 still need confirmation in daily use.
+Independent review of 27 items on 29 December 2026 at 02:24 Beijing time. **15 passed, 1 failed, 11 lack evidence**. 6 of the 15 passed only in isolation or in replays. These 6 still need confirmation in daily use.
 
 ### Do results improve?
 
@@ -35,7 +35,7 @@ Independent review of 27 items on 28 December 2026 at 23:42 Beijing time. **13 p
 
 | Item | What it tests | Result |
 |:---|:---|:---|
-| S01 | Every task is closed but the goal still has a gap | **Failed** |
+| S01 | Every task is closed but the goal still has a gap | Passed in isolation or replay only |
 | S02 | Many tasks are open and nobody is on them | Passed in isolation or replay only |
 | S03 | Paths, punctuation and jargon reach the team intact, including additions during review | **Failed** |
 | S04 | The chat model suddenly runs out of quota | No proof yet |
@@ -45,7 +45,7 @@ Independent review of 27 items on 28 December 2026 at 23:42 Beijing time. **13 p
 | S08 | One platform waits for approval while the others carry on | Passed |
 | S09 | A new decision replaces an old rule | Passed |
 | S10 | Work is built but nobody reviews or merges it | Passed in isolation or replay only |
-| S11 | Two chat models pick up the same request | **Failed** |
+| S11 | Two chat models pick up the same request | Passed in isolation or replay only |
 | S12 | Work is partly done with failed items | Passed |
 | S13 | Quota is left over and nothing is worth doing | Passed in isolation or replay only |
 | S14 | An upgrade or restart happens mid-run | Passed |
@@ -55,13 +55,25 @@ Independent review of 27 items on 28 December 2026 at 23:42 Beijing time. **13 p
 
 <a id="gaps"></a>
 
-### Why 3 failed
+### What got lost during review
 
-**S01 · A rollback goes unnoticed.** A product went from build A to B and back to A in a replay. Butler recognized A but failed to alert the lead when the gap returned. A proposed fix passed 15 isolated checks. Independent review and live verification are still pending.
+**S03 · Butler saved an extra condition but left the path out of the assignment.** Imagine asking to export photos, then adding “Also try exporting to `My Photos/`” during review. We replayed three ways of forwarding that message on the running version. Each time Butler withdrew the previous approval. Neither the developer nor the independent reviewer received the new path in the revised task. Both requests could still appear complete.
 
-**S03 · An extra condition gets lost during review.** All 6 goals checked earlier reached planning intact, as did 2 instructions sent together. Timing mattered. Imagine asking to export photos, then adding “Also try exporting to `My Photos/`” during review. In a simulation the ledger kept the message, yet neither the developer nor the independent reviewer received the path. Both requests could still show as complete. We have no evidence that a real user’s request was missed.
+A candidate fix put the full wording in the task description for both people in all three replays. We still need to verify that they actually implement and test the added path. These simulations do not establish that a real request was missed.
 
-**S11 · The same request causes repeat work.** The team received the same request in 2 messages on a single task. The old version triggered rework in all 4 replays. A proposed fix kept the original review in those 4 cases and still requested review in 6 cases where requirements changed. We still need to confirm that both channels receive a receipt after a real delivery.
+<a id="rechecked"></a>
+
+### Two fixes verified in replay
+
+We replayed both cases in isolation using the version currently running.
+
+**S01 · All tasks close, then a rollback brings a problem back.** We reported builds A, A, B, B, A. The lead received alerts on reports 1, 3 and 5. Repeats stayed quiet. The previous version missed the last alert.
+
+We still need to see the lead resolve a problem after a real rollback. Conflicting reports require separate reconciliation.
+
+**S11 · Two chat models forward the same request.** While the task was open, the team kept the original review in all 4 replays where only the source changed. Both messages led back to one receipt. In 6 cases with changed requirements, the team reviewed the work again.
+
+Delivery of the receipt to a real user remains unverified. Changing only priority still triggered rework in 2 cases. Repeating the request after closure may also start another task.
 
 <a id="whats-next"></a>
 
