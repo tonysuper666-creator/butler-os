@@ -86,7 +86,6 @@ td:last-child { width:46%; color:var(--ink); padding-right:0; }
 .do { font-weight:600; color:var(--now); }
 .do.done { color:var(--ok); } .do.wait { color:var(--wait); } .do.stop { color:var(--stop); }
 .fall { font-size:12px; padding:1px 7px; border-radius:4px; background:var(--wait-soft); color:var(--wait); font-variant-numeric:tabular-nums; }
-.why { font-size:13px; line-height:1.5; color:var(--muted); overflow-wrap:anywhere; }
 .rules { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:0 40px; margin-top:20px; }
 .rules article { padding:19px 0 21px; border-top:1px solid var(--line); }
 .rules h3 { font:600 18px/1.35 var(--serif); display:flex; align-items:baseline; justify-content:space-between; gap:10px; }

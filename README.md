@@ -21,7 +21,7 @@ Many tools already let a group of AI agents write code at once. Butler OS is mea
 | **Review** | Another seat checks every requirement on that commit. Anything not run is marked untested | It goes back with the failing item and steps to reproduce |
 | **Release** | The package fetched from the users' update channel is the one that was tested | It rolls back. One blocked platform does not hold up the others |
 | **Verify** | There is evidence that the original problem is gone | Back to planning for another task |
-| **Continue or stop** | Once every criterion has evidence, work stops, however much quota is left | A gap in the goal wakes the lead to open the next task |
+| **Continue or stop** | Once every criterion has evidence, work stops, even with quota left | A gap in the goal wakes the lead to open the next task |
 
 Merged, packaged, published, available to users and actually fixed are five different facts. Each needs its own evidence.
 
@@ -30,7 +30,7 @@ Merged, packaged, published, available to users and actually fixed are five diff
 | Rule | In short |
 |:---|:---|
 | [Goals above tasks](./docs/LOGIC.md#goals) | Closing every task does not mean the goal is met. A goal can always answer: what we want, what is true, the evidence, the gap, the next step, the owner, why it is not moving and what needs you |
-| [Roles](./docs/LOGIC.md#roles) | The program handles time, quota, conflicts and proof. Models handle understanding, trade-offs and approach. A post asks for ability, not for a particular model or window |
+| [Roles](./docs/LOGIC.md#roles) | The program handles time, quota, conflicts and proof. Models handle understanding, trade-offs and approach. A role is defined by ability, not by a particular model or window |
 | [Your words](./docs/LOGIC.md#words) | A chat is not an order. When your words lead to a task, your own sentence is its first acceptance criterion |
 | [Dispatch](./docs/LOGIC.md#dispatch) | Ability decides who qualifies, then spare quota, then cost ÷ chance of success. The same facts give the same decision |
 | [Waiting](./docs/LOGIC.md#waits) | There are only six reasons. A wait nobody can explain is treated as a fault |
@@ -46,7 +46,7 @@ Merged, packaged, published, available to users and actually fixed are five diff
 | [Self-improvement](./docs/LOGIC.md#improve) | If a problem returns, the structure changes. Internal upkeep has to compete with product work |
 | [Limits](./docs/LOGIC.md#limits) and [portability](./docs/LOGIC.md#portable) | It does not evade limits or skip review. In the end it should not depend on one model, one computer or one task platform |
 
-The [full logic](./docs/LOGIC.md) gives the detail and status of each rule. In the [interactive version](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en), the public dispatch program computed every decision in nine fault scenes.
+The [full logic](./docs/LOGIC.md) gives the detail and status of each rule. In the [interactive version](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en), the public dispatch program computed every decision in nine scenes.
 
 <a id="compare"></a>
 
@@ -73,9 +73,9 @@ They are more mature in other ways. You can install them today, they support mor
 
 The three most important proofs are still missing:
 
-1. You say one sentence and it reaches a usable result with no lead model stepping in.
+1. You say one sentence and it reaches a usable result with no chat model stepping in.
 2. The team recovers by itself from lost dispatches, expired logins, failed checks and full machines.
-3. Every lead window stays closed for a whole night, and real results are there in the morning.
+3. Every chat window stays closed for a whole night, and real results are there in the morning.
 
 "Running" means used every day. "Partial" means in daily use with known gaps. [Recent operating figures and how they were counted](./docs/UPDATES.md#dec-28)
 

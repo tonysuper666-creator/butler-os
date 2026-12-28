@@ -60,7 +60,7 @@ def one(work, seats, rule=ONE, others=()):
 
 
 def said(step):
-    out = {"work": step.work, "do": step.do, "seat": step.seat, "hold": step.hold.name if step.hold else "", "why": step.why}
+    out = {"work": step.work, "do": step.do, "seat": step.seat, "hold": step.hold.name if step.hold else ""}
     if step.required_score is not None:
         out["need"], out["got"] = step.required_score, step.actual_score
     return out
@@ -231,15 +231,12 @@ def scenes():
     ])
     yield scene("goal", ("任务都完成，目标没达到", "The jobs are done, the goal is not"),
                 ("最后一件任务关闭，不等于目标达到。", "Closing the last job does not mean the goal is met."), [
-        (("任务全部关闭，但 Windows 部分还没有人实测。", "Every job is closed, yet nobody has tested the Windows half."),
+        (("任务全部关闭。主管收到一条目标缺口：Windows 还没有实测。", "Every job is closed. The project lead receives a gap in the goal: Windows is untested."),
          round_of_lead(job(id="LEAD", kind="lead", wake_key="gap-windows", wake_hard=True)), "start_plan Iris",
          ("差距就是新事实，会唤醒项目主管决定下一件任务。", "The gap is a new fact. It wakes the project lead to choose the next job.")),
         (("主管新开一件 Windows 实测。", "The lead opens a Windows test."),
          round_of([job(id="DAY-61", value=700, min_score=50.0)], crew(), ROOMY), ["start_build Reed"],
          ("流程继续，不需要人来派单。", "The loop turns again without anyone assigning work.")),
-        (("每条标准都有证据，额度还剩一半以上。", "Every criterion has evidence. More than half the quota is left."),
-         round_of([], crew(), ROOMY), [],
-         ("不再派单。有剩余额度，也不制造任务。", "Nothing is dispatched. Spare quota is not a reason to invent work.")),
     ])
 
 

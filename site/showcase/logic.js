@@ -29,7 +29,7 @@
     { name: ["规划", "Plan"], who: ["项目主管", "Project lead"], state: "run",
       done: ["写成任务：结果、证据、文件范围、前置条件、难度。", "The task states its result, evidence, files, prerequisites and difficulty."],
       fail: ["换另一位主管接着想，原话不用重说。", "Another lead takes over. You do not repeat yourself."],
-      now: ["每天在用。好主意仍常来自和你聊天的主控。", "In daily use. Good ideas still often come from a lead model in chat."] },
+      now: ["每天在用。好主意仍常来自和你聊天的主控。", "In daily use. Good ideas still often come from a chat model."] },
     { name: ["派单", "Dispatch"], who: ["程序", "Program"], state: "run",
       done: ["工位确认开工。只占位不算。", "The seat confirms it started. A reservation does not count."],
       fail: ["写明等待原因和解除条件，原因只有六种。", "The reason for waiting is recorded with what would end it. There are only six."],
@@ -51,7 +51,7 @@
       fail: ["回到规划，开下一件任务。", "Back to planning for another task."],
       now: ["多数只确认到渠道，还缺实际使用的证据。", "Most releases are confirmed only as far as the channel."] },
     { name: ["继续或停止", "Continue or stop"], who: ["项目主管", "Project lead"], state: "part",
-      done: ["每条标准都有证据就停，剩多少额度都停。", "Once every criterion has evidence, work stops, however much quota is left."],
+      done: ["每条标准都有证据就停，即使还有额度。", "Once every criterion has evidence, work stops, even with quota left."],
       fail: ["任务都关闭、目标没达到，会唤醒主管开下一件。", "If every task is closed but the goal is unmet, the lead is woken to open the next one."],
       now: ["从缺陷接着开下一件已经做到。有一种回退旧版本的情况还不会唤醒。", "Following a defect with the next task works. One case of returning to an older build does not wake the lead yet."] },
   ];
@@ -88,7 +88,7 @@
       ["最强的模型留给困难任务，普通任务交给够用的模型。", "The strongest models are kept for hard work. Ordinary work goes to models that are good enough."],
       ["用到 95% 停止派单，余下的留给你。没有值得做的事，剩下也可以。", "Dispatch stops at 95% and the rest is yours. If nothing is worth doing, leftover quota is fine."]] },
     { state: "part", name: ["机器", "Machines"], lines: [
-      ["能跑几件由实测的内存、处理器和磁盘决定，不写死。", "Measured memory, processor and disk decide how much runs. The number is not hard-coded."],
+      ["能跑几件由实测的内存、处理器和磁盘决定，配置值只作上限。", "Measured memory, processor and disk decide how much runs, up to a configured limit."],
       ["测试设备一次给一件任务，不需要它的任务不跟着等。", "A test device serves one task at a time. Tasks that do not need it do not wait."],
       ["你使用机器时，团队让出资源。", "When you use a machine, the team gives way."]] },
     { state: "part", name: ["你的话", "Your words"], lines: [
@@ -150,8 +150,8 @@
   $("trouble-lead").textContent = t(["场景是虚构的，决定由仓库里公开的派单程序实际算出。每次改代码都会重新核对。",
     "The scenes are fictional. The decisions were computed by the public dispatch program in this repository, and every code change checks them again."]);
   $("rules-title").textContent = t(["支撑流程的规则", "The rules behind it"]);
-  $("rules-lead").textContent = t(["在跑：每天在用。部分：每天在用，仍有缺口。计划：只做过样品。",
-    "Running: used every day. Partial: in daily use, with known gaps. Planned: a prototype only."]);
+  $("rules-lead").textContent = t(["在跑：每天在用。部分：每天在用，仍有缺口。计划：只做过样品，或还没有动工。",
+    "Running: used every day. Partial: in daily use, with known gaps. Planned: a prototype, or not started."]);
   $("note").textContent = t(["场景中的工位和任务均为虚构。状态截至 2026 年 12 月 28 日。", "The seats and jobs in the scenes are fictional. Status as of 28 December 2026."]);
   $("home").href = "index.html?lang=" + (zh ? "zh" : "en");
 
@@ -216,7 +216,7 @@
     }
     const back = el("p", "back");
     back.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.6-5.9M20 3v5h-5"/></svg>';
-    back.append(i < 7 ? t(["岗位要求的是能力，不是某个模型或聊天窗口。每个岗位至少有两家能胜任。", "A post asks for ability, not for a particular model or chat window. At least two providers can fill each one."])
+    back.append(i < 7 ? t(["岗位要求的是能力，不是某个模型或聊天窗口。每个岗位至少有两家能胜任。", "A role is defined by ability, not by a particular model or chat window. At least two providers can fill each one."])
       : t(["目标没有达到，就从规划再走一遍。", "While the goal is unmet, the loop starts again from planning."]));
     $("station").replaceChildren(list, back);
   })(0);
@@ -258,17 +258,20 @@
       }
       if (!row.steps.length) decide.append(el("span", "do done", t(["不派单", "Nothing to assign"])));
       decide.append(el("p", "", say(row.note)));
-      if (zh && row.steps.length === 1 && row.steps[0].why) decide.append(el("p", "why", "程序给出的理由：" + row.steps[0].why));
       item.append(el("p", "fact", say(row.fact)), decide);
       list.append(item);
     }
+    const chosen = $("picks").querySelector('[aria-selected="true"]');
+    $("picks").scrollLeft = chosen.offsetLeft - $("picks").offsetLeft;
     $("play").replaceChildren(el("h3", "", say(s.title)), el("p", "", say(s.lead)), heads, list);
     if (started) history.replaceState(null, "", "#" + s.id);
   });
   let started = false;
-  const linked = scenes.findIndex(s => "#" + s.id === location.hash);
-  pickScene(Math.max(linked, 0));
+  const linked = () => scenes.findIndex(s => "#" + s.id === location.hash);
+  const follow = () => { if (linked() >= 0) { pickScene(linked()); $("trouble").scrollIntoView(); } };
+  pickScene(Math.max(linked(), 0));
   started = true;
+  addEventListener("hashchange", follow);
 
   for (const rule of RULES) {
     const card = el("article"), head = el("h3", "", t(rule.name)), list = el("ul");
@@ -277,5 +280,5 @@
     card.append(head, list);
     $("rule-list").append(card);
   }
-  if (linked >= 0) $("trouble").scrollIntoView();
+  follow();
 })();

@@ -32,7 +32,7 @@ You say what you want. The team turns it into something you can use, then keeps 
 | Step | Owner | Done when | If it fails | Status |
 |:---|:---|:---|:---|:---|
 | Capture | Butler | Your words are in the ledger and you have a reply | A broken sync raises an alarm and missed words are collected by another route | Running. Entries sometimes lag, and a long conversation once lost a message |
-| Plan | Project lead | The task states its result, evidence, files, prerequisites and difficulty | Another lead takes over. You do not repeat yourself | Running. Good ideas still often come from a lead model in chat |
+| Plan | Project lead | The task states its result, evidence, files, prerequisites and difficulty | Another lead takes over. You do not repeat yourself | Running. Good ideas still often come from a chat model in chat |
 | Dispatch | Program | The seat confirms it started. A reservation does not count | The reason for waiting is recorded, with what would end it | Running |
 | Build | A seat | It hands back the result, commit, evidence and anything unfinished | A higher ability bar, then a new approach, then a stop | Running |
 | Review | Another seat | Every requirement is checked on that commit. Anything not run is marked untested | It goes back with the failing item and steps to reproduce | Running. Some work is reviewed more than once |
@@ -46,7 +46,7 @@ Merged, packaged, published, available to you and actually fixed are five separa
 
 ## 3. Goals sit above tasks
 
-A task is only a means. Closing every task does not make the product good enough, and an open task does not mean the goal is moving. The team works on one main product at a time so that quota and attention are not spread thin.
+A task is only a means. Closing every task does not make the product good enough, and an open task does not mean the goal is moving. The team works on one main product at a time so that quota and attention are not spread thin. Within a product, each platform has its own goals and progress.
 
 An active goal must always be able to answer eight questions:
 
@@ -70,6 +70,7 @@ Common situations have fixed answers:
 | A criterion is replaced by a newer decision | The criterion changes, and old verdicts do not carry over |
 | The code is finished but nobody can use it | It is not delivered. Work continues until you can update |
 | It is released, but the fix is unconfirmed | It stays "to be verified" and is never called fixed |
+| The goal itself needs to change | It is revised from your new words, and the old version is kept |
 | More work brings little | It stops, and the reason is recorded |
 
 **Partial.** Following a defect with the next task works in production. Finding gaps by going through the product criteria one by one is not fully proven.
@@ -78,14 +79,14 @@ Common situations have fixed answers:
 
 ## 4. Roles
 
-A post asks for ability, not for a particular model or chat window. At least two providers must be able to fill each one.
+A role is defined by ability, not by a particular model or chat window. At least two providers must be able to fill each one.
 
 - **You** set the direction and make the decisions only you can make.
-- **Butler** takes in what you say, replies, passes the work on and reports results.
+- **Butler** takes in what you say, replies, passes the work on and reports results. It never takes long work, so it can always accept the next request.
 - **The project lead** judges value, splits work, changes the plan and decides whether to continue. There is one per product. It wakes only when facts change, thinks once and leaves. Every conclusion goes into the ledger.
 - **The program** dispatches, queues, reconciles, keeps time and hands releases on.
-- **Seats** for building, reviewing, research and signing each do one job and return a structured result.
-- **Lead models in chat** talk with you. They can offer ideas and judgement, but they sit outside the loop, which keeps running without them.
+- **A seat** is one model, set up on one machine, that can take tasks. Seats for building, reviewing, research and signing each do one job and return a structured result.
+- **Chat models** are the strong models you talk to. They can offer ideas and judgement, but they sit outside the loop, which should keep running without them. They share decisions and handover notes.
 
 | The program handles | A model handles |
 |:---|:---|
@@ -105,9 +106,10 @@ If the facts have not changed, the same question is not put to a model twice.
 - **A chat is not an order.** Ideas, preferences, decisions and instructions are recorded separately.
 - When your words lead to a task, its first acceptance criterion is your own sentence.
 - A later message is judged as an addition, a correction, a replacement or a new matter. If a seat already started on the old wording, the correction is tracked until later work covers it.
-- The same sentence arriving by two routes is handled once.
+- Each matter has its own owner, context and record, and you can open it for a closer discussion.
+- The same sentence arriving by two routes should be handled once.
 
-**Partial.** In daily use. When two lead models register the same request at different times, it can still be dispatched twice.
+**Partial.** In daily use. When two chat models register the same request at different times, it can still be dispatched twice.
 
 <a id="dispatch"></a>
 
@@ -116,7 +118,7 @@ If the facts have not changed, the same question is not put to a model twice.
 Each round follows a fixed order. The same facts always give the same decision.
 
 1. **Can it be done?** Tools, permissions, devices and ability scores must fit. An author cannot review their own change.
-2. **What goes first?** The most valuable work. A task that blocks another inherits that task's value. Releases and leads come first. One slot in three goes to the started task that has waited longest, so nothing waits forever.
+2. **What goes first?** The most valuable work. A task that blocks another inherits that task's value. Releases and project-lead planning come first. One slot in three goes to the started task that has waited longest, so nothing waits forever.
 3. **Who does it?** Qualified seats are compared in order: spare quota, subscription before pay-as-you-go, then cost per attempt divided by the chance of success, with rework counted. If nobody qualifies, the strongest free seat steps in and the gap is recorded.
 4. **Quota pace.** Providers with quota to spare before a reset move forward. Providers used too fast move back.
 5. **One last check.** Room, permissions and commits can change between the decision and the action.
@@ -148,7 +150,7 @@ A wait without a reason is treated as a fault.
 
 ## 8. Quota
 
-The aim is to get as much useful work as possible from subscriptions already paid for. Using up the number is not the aim.
+The aim is to get as much useful work as possible from subscriptions already paid for. Simply using up the allowance is not the aim.
 
 1. Your own use is never limited. The team adjusts to what remains.
 2. Each pool is tracked separately: remaining quota, time to reset, recent speed and short-window limits.
@@ -185,7 +187,7 @@ The environment counts too. The same model can perform differently with other to
 - Each requirement gets its own verdict: passed, failed or untested. An overall pass cannot hide an untested item.
 - Automated checks and independent review are both required. Neither replaces the other.
 - Risk sets the depth. A wording change needs a look at the diff, an ordinary feature must be run, and a high-risk change must also prove it can be undone.
-- Signing keys, payments and deleting user data need two non-authors, each running it themselves, on different model families.
+- Signing keys, payments and deleting user data need two non-authors who each run it and pass it. They may use the same model, but must be separate seats.
 
 **Running.** Per-item verdicts are part of the instructions; the program itself checks only the overall one. Changes to the written rules are approved by you and skip this step.
 
@@ -208,7 +210,7 @@ Two things are kept apart: **the work failed**, and **the channel broke**.
 | A machine goes offline | The task moves to another suitable machine |
 | A person is needed | Say it once: what to do, why, and what happens next |
 
-A fault stops only the part it affects.
+A fault stops only the part it affects. When a task is half done, the missing part is tracked separately. Evidence that exists only after merge or deployment is checked by a non-author before the work counts as done.
 
 **Partial.** Lost machines, rate-limit handovers and restarts have production records. A whole unattended night does not.
 
@@ -216,7 +218,7 @@ A fault stops only the part it affects.
 
 ## 12. Machines
 
-- Measured memory, processor and disk decide how much a machine can run. The number is not hard-coded.
+- Measured memory, processor and disk decide how much a machine can run, up to a configured limit.
 - Seats on one machine share its room, which is never counted twice.
 - A test device serves one task at a time. Tasks that do not need it do not wait for it.
 - When you use a machine, the team gives way.
@@ -246,16 +248,17 @@ Only four things need you: **new spending, something that cannot be undone, some
 
 - Each question gives the background, one or two options, a recommendation, and what happens if you do not answer.
 - Only the related task waits.
-- Something you stopped cannot be reopened under another name or by another lead model.
+- Something you stopped cannot be reopened under another name or by another chat model.
 - An old restriction whose reason has expired must not block work forever.
 
 <a id="initiative"></a>
 
 ## 15. Finding opportunities
 
-- **Inside a goal**: a defect or improvement with evidence goes straight into the loop.
-- **Beyond it**: research only, with no code and no tasks. Several models think separately and then challenge each other. An idea that survives is raised casually when you are chatting.
+- **Inside a goal**: a defect or improvement with evidence goes straight into the loop. Defects found in review or release, and runtime alerts, go to the project lead. Each is followed up, and raised again if it has not recovered.
+- **Beyond it**: research only, with no code and no tasks. Several models think separately and then challenge each other. An idea that survives is raised once, while you are chatting.
 - If you agree, it goes deeper step by step. If you do not respond, it is dropped.
+- Work it starts by itself states the evidence, why now, what success looks like and when to stop.
 - There is no target number. With no good idea, nothing is raised.
 
 **Partial.** Inside a goal, there is a complete case from defect to release. Beyond it, only the first round has been done.
@@ -290,6 +293,8 @@ Internal maintenance has five levels: faults that block delivery, faults that af
 
 - Keys, login states and personal information never enter tasks, code or public content.
 - When rate-limited, it waits or changes provider. It does not evade the limit.
+- It never tops up, buys quota or turns on pay-as-you-go by itself.
+- There is one ledger. A task's state is never guessed from comments or wording.
 - Review and checks cannot be bypassed to force a merge.
 - When the ledger disagrees with an outside system, the outside result counts. Reconcile first, then act.
 - A blocked action is not attempted another way.
@@ -312,6 +317,6 @@ A party that did not build the system checked 27 acceptance items: **14 passed, 
 
 Three proofs matter most, and none is complete:
 
-1. A casual sentence becomes something you can use, with no lead model doing any of the work.
+1. A casual sentence becomes something you can use, with no chat model doing any of the work.
 2. The team recovers by itself from lost dispatches, expired logins, failed checks and full machines.
 3. Every lead-model window stays closed for a whole night, and there are real results in the morning.

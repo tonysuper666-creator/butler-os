@@ -4,7 +4,7 @@
 
 **Updated 28 December.** The [full logic](./LOGIC.md) describes what we want. This page lists what is still missing.
 
-The biggest test is whether the team can turn one real request into something the user can use after every lead window has closed. **That end-to-end test is still open.**
+The biggest test is whether the team can turn one real request into something the user can use after every chat window has closed. **That end-to-end test is still open.**
 
 [27 acceptance items](#acceptance) · [Six long-term priorities](#whats-next) · [Where this leads](#a-lead-agent-for-the-whole-team)
 
@@ -21,7 +21,7 @@ Checked on 28 December 2026 by a party that did not build the system. **14 passe
 | R01 | How much more useful work is delivered in the same time | No proof yet |
 | R02 | How long it takes from a request to something usable | No proof yet |
 | R03 | Whether you chase, relay and correct less often | No proof yet |
-| R04 | Whether work continues when a lead stops, quota runs out or a machine fails | No proof yet |
+| R04 | Whether work continues when a chat model stops, quota runs out or a machine fails | No proof yet |
 | R05 | Whether it finds worthwhile work while the product is unfinished | Passed |
 | R06 | Whether it produces the next version worth trying on its own initiative | Passed |
 | R07 | Whether pointless upkeep, repeated judgement and repeated review go down | No proof yet |
@@ -38,14 +38,14 @@ Checked on 28 December 2026 by a party that did not build the system. **14 passe
 | S01 | Every task is closed but the goal still has a gap | **Failed** |
 | S02 | Many tasks are open and nobody is on them | Passed in isolation or replay only |
 | S03 | A goal contains paths, punctuation or jargon | Passed in isolation or replay only |
-| S04 | The lead model suddenly runs out of quota | No proof yet |
+| S04 | The chat model suddenly runs out of quota | No proof yet |
 | S05 | A model keeps returning unusable results | Passed in isolation or replay only |
 | S06 | Different agents keep finding the same problem | Passed |
 | S07 | A machine disappears | Passed |
 | S08 | One platform waits for approval while the others carry on | Passed |
 | S09 | A new decision replaces an old rule | Passed |
 | S10 | Work is built but nobody reviews or merges it | Passed in isolation or replay only |
-| S11 | Two lead models pick up the same request | **Failed** |
+| S11 | Two chat models pick up the same request | **Failed** |
 | S12 | Work is partly done with failed items | Passed |
 | S13 | Quota is left over and nothing is worth doing | Passed in isolation or replay only |
 | S14 | An upgrade or restart happens mid-run | Passed |
@@ -54,7 +54,7 @@ Checked on 28 December 2026 by a party that did not build the system. **14 passe
 **The two that failed:**
 
 - **S01** · Following a defect with the next task works. When a product goes back to an older package, the lead is not woken again.
-- **S11** · When two lead models each register the same request, it may still be dispatched twice.
+- **S11** · When two chat models each register the same request, it may still be dispatched twice.
 
 <a id="whats-next"></a>
 

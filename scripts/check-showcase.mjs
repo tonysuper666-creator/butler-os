@@ -52,6 +52,11 @@ for (const name of names) {
   const body = local[name].replace(/(?:xmlns=|createElementNS\()["']http:\/\/www\.w3\.org\/2000\/svg["']/g, "");
   assert(!url.test(body) && !network.test(body), "Unexpected URL or network API in " + name);
 }
+// The logic page only reads the scenes shipped beside it. The demo needs its own window.fetch stub.
+const logicNetwork = /\bfetch\b|\bimport\s*\(|\bnew\s+(?:Image|Audio|EventSource)\b|\blocation\s*=(?!=)|\.src\s*=/i;
+for (const name of ["logic.html", "logic.js", "logic-data.js"]) {
+  assert(!logicNetwork.test(files[name]), "Unexpected request in " + name);
+}
 const embed = /<(?:iframe|object|embed|base)\b|http-equiv\s*=\s*["']?refresh|\b(?:ping|action|srcset|poster)\s*=/i;
 const unknownResource = /\b(?:src|href)\s*=(?!"(?:#[\w-]+|index\.html(?:\?lang=zh)?|logic\.html|icon\.svg|(?:workspace|logic)\.css|(?:demo|workspace|logic|logic-data)\.js)")/i;
 for (const name of ["index.html", "logic.html"]) {

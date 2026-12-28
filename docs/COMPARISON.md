@@ -2,7 +2,7 @@
 
 [简体中文](./COMPARISON.zh-CN.md)　[Home](../README.md)
 
-There are already mature open-source projects for running many coding agents together. Butler OS works on a different stretch of the road: **from one sentence you say to the problem being gone in your hands, with nobody watching in between.**
+There are already mature open-source projects for running many coding agents together. Butler OS focuses on a different problem: **taking one sentence all the way to a working result, with nobody watching in between.**
 
 On 28 December 2026 we read the code and documentation of four projects at fixed commits. This was static reading. We did not install or run them. "Not found" means that several keyword searches turned up nothing, which does not prove absence. Closed products are left out because their internal logic cannot be checked.
 
@@ -17,7 +17,7 @@ On 28 December 2026 we read the code and documentation of four projects at fixed
 | **Review** | Independent review can be configured, and can be off | Every task that goes through the dispatch program is reviewed, and there is no switch to turn that off. The program excludes the author and binds the verdict to a commit (running) |
 | **Repeated failure** | Some cap retries and escalate to a person or lead model. Others keep retrying or return the work to the same agent | First the ability bar goes up. After a second failure, coding stops and planning starts again. The same problem rejected three times stops the task, whatever the approach (running) |
 
-"Partial" means in daily use with known gaps. Butler OS cannot yet show one delivery completed with no lead model stepping in, and the [items it fails](./ROADMAP.md#acceptance) are public too.
+"Partial" means in daily use with known gaps. Butler OS cannot yet show one delivery completed with no chat model stepping in, and the [items it fails](./ROADMAP.md#acceptance) are public too.
 
 ## Sources for each project
 

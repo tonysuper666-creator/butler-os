@@ -21,8 +21,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "start_build",
       "seat": "Otto",
-      "hold": "",
-      "why": "可以开工"
+      "hold": ""
      }
     ],
     "note": {
@@ -40,8 +39,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "start_build",
       "seat": "Reed",
-      "hold": "",
-      "why": "可以开工"
+      "hold": ""
      }
     ],
     "note": {
@@ -59,8 +57,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "",
       "seat": "",
-      "hold": "BUSY",
-      "why": "已有工位在做，它交回结果后再走"
+      "hold": "BUSY"
      }
     ],
     "note": {
@@ -78,8 +75,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "start_review",
       "seat": "Vale",
-      "hold": "",
-      "why": "等验收，已通过 0/1"
+      "hold": ""
      }
     ],
     "note": {
@@ -97,8 +93,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "",
       "seat": "",
-      "hold": "BUSY",
-      "why": "验收够了，检查还在跑，跑完再合并"
+      "hold": "BUSY"
      }
     ],
     "note": {
@@ -116,8 +111,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "merge",
       "seat": "",
-      "hold": "",
-      "why": "验收够了，可以合并"
+      "hold": ""
      }
     ],
     "note": {
@@ -135,8 +129,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "finish",
       "seat": "",
-      "hold": "",
-      "why": "已合并，没有剩下的步骤"
+      "hold": ""
      }
     ],
     "note": {
@@ -167,8 +160,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "",
       "seat": "",
-      "hold": "NO_SEAT",
-      "why": "够分的都在忙，等空位；有空位的验收工位空出来后再派"
+      "hold": "NO_SEAT"
      }
     ],
     "note": {
@@ -186,8 +178,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "start_review",
       "seat": "Vale",
-      "hold": "",
-      "why": "等验收，已通过 0/1"
+      "hold": ""
      }
     ],
     "note": {
@@ -205,8 +196,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "start_build",
       "seat": "Otto",
-      "hold": "",
-      "why": "PR 现在的提交没有开发回执，重新派开发核对后交活"
+      "hold": ""
      }
     ],
     "note": {
@@ -224,8 +214,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "start_review",
       "seat": "Iris",
-      "hold": "",
-      "why": "等验收，已通过 1/2"
+      "hold": ""
      }
     ],
     "note": {
@@ -256,8 +245,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "start_build",
       "seat": "Reed",
-      "hold": "",
-      "why": "上次没做成，提高一档再做"
+      "hold": ""
      }
     ],
     "note": {
@@ -275,8 +263,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "start_plan",
       "seat": "Iris",
-      "hold": "",
-      "why": "两次没做成，换个做法或拆开"
+      "hold": ""
      }
     ],
     "note": {
@@ -294,8 +281,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "start_build",
       "seat": "Otto",
-      "hold": "",
-      "why": "按新做法重做"
+      "hold": ""
      }
     ],
     "note": {
@@ -313,8 +299,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "",
       "seat": "",
-      "hold": "KEEPS_FAILING",
-      "why": "换过做法又两次没成，等目标层再换做法：换个文件名就又丢了"
+      "hold": "KEEPS_FAILING"
      }
     ],
     "note": {
@@ -332,8 +317,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "",
       "seat": "",
-      "hold": "KEEPS_FAILING",
-      "why": "同一个问题打回 3 次还没修好，不再重派，等目标层拆成新活或撤下：原图仍被改动"
+      "hold": "KEEPS_FAILING"
      }
     ],
     "note": {
@@ -364,8 +348,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "start_build",
       "seat": "Reed",
-      "hold": "",
-      "why": "上次断在渠道上，不算没做成，重派"
+      "hold": ""
      }
     ],
     "note": {
@@ -383,8 +366,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "start_build",
       "seat": "Iris",
-      "hold": "",
-      "why": "上次断在渠道上，不算没做成，重派"
+      "hold": ""
      }
     ],
     "note": {
@@ -402,8 +384,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "",
       "seat": "",
-      "hold": "NO_SEAT",
-      "why": "渠道连续出错，等恢复：连着断了 4 次，能接的几家都断过，最近一次是限流"
+      "hold": "NO_SEAT"
      }
     ],
     "note": {
@@ -421,8 +402,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "start_build",
       "seat": "Otto",
-      "hold": "",
-      "why": "上次断在渠道上，不算没做成，重派"
+      "hold": ""
      }
     ],
     "note": {
@@ -453,8 +433,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "",
       "seat": "",
-      "hold": "NO_SEAT",
-      "why": "够分的都在忙，等空位；有空位的开发工位空出来后再派"
+      "hold": "NO_SEAT"
      }
     ],
     "note": {
@@ -473,7 +452,6 @@ window.LOGIC_SCENES = [
       "do": "start_build",
       "seat": "Reed",
       "hold": "",
-      "why": "没有够格的，降档派给Reed（要 58 分，差 3 分）；可以开工",
       "need": 58.0,
       "got": 55
      }
@@ -493,8 +471,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "start_build",
       "seat": "Iris",
-      "hold": "",
-      "why": "可以开工"
+      "hold": ""
      }
     ],
     "note": {
@@ -512,8 +489,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-27",
       "do": "",
       "seat": "",
-      "hold": "NO_SEAT",
-      "why": "够分的发布工位没额度或不在线，等恢复；额度恢复或上线后再派"
+      "hold": "NO_SEAT"
      }
     ],
     "note": {
@@ -544,29 +520,25 @@ window.LOGIC_SCENES = [
       "work": "DAY-31",
       "do": "start_build",
       "seat": "Reed",
-      "hold": "",
-      "why": "可以开工"
+      "hold": ""
      },
      {
       "work": "DAY-32",
       "do": "start_build",
       "seat": "Reed",
-      "hold": "",
-      "why": "可以开工"
+      "hold": ""
      },
      {
       "work": "DAY-33",
       "do": "start_build",
       "seat": "Iris",
-      "hold": "",
-      "why": "可以开工"
+      "hold": ""
      },
      {
       "work": "DAY-34",
       "do": "",
       "seat": "",
-      "hold": "NO_SEAT",
-      "why": "够分的都在忙，等空位；有空位的开发工位空出来后再派。这一轮的空位给了 DAY-31、DAY-32"
+      "hold": "NO_SEAT"
      }
     ],
     "note": {
@@ -597,22 +569,19 @@ window.LOGIC_SCENES = [
       "work": "DAY-41",
       "do": "",
       "seat": "",
-      "hold": "BUSY",
-      "why": "已有工位在做，它交回结果后再走"
+      "hold": "BUSY"
      },
      {
       "work": "DAY-42",
       "do": "",
       "seat": "",
-      "hold": "BUSY",
-      "why": "和 DAY-41 改到同一处，它合并或停下后再走"
+      "hold": "BUSY"
      },
      {
       "work": "DAY-43",
       "do": "start_build",
       "seat": "Otto",
-      "hold": "",
-      "why": "可以开工"
+      "hold": ""
      }
     ],
     "note": {
@@ -630,22 +599,19 @@ window.LOGIC_SCENES = [
       "work": "DAY-41",
       "do": "start_build",
       "seat": "Reed",
-      "hold": "",
-      "why": "按打回的意见返工"
+      "hold": ""
      },
      {
       "work": "DAY-42",
       "do": "",
       "seat": "",
-      "hold": "BUSY",
-      "why": "和 DAY-41 改到同一处，它合并或停下后再走"
+      "hold": "BUSY"
      },
      {
       "work": "DAY-44",
       "do": "",
       "seat": "",
-      "hold": "NO_SEAT",
-      "why": "同时在外面的单到上限了，有单交回就接着派"
+      "hold": "NO_SEAT"
      }
     ],
     "note": {
@@ -676,15 +642,13 @@ window.LOGIC_SCENES = [
       "work": "DAY-51",
       "do": "",
       "seat": "",
-      "hold": "NEEDS_OWNER",
-      "why": "等负责人答复后再走：多买一份云存储吗"
+      "hold": "NEEDS_OWNER"
      },
      {
       "work": "DAY-52",
       "do": "start_build",
       "seat": "Otto",
-      "hold": "",
-      "why": "可以开工"
+      "hold": ""
      }
     ],
     "note": {
@@ -702,8 +666,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-51",
       "do": "start_build",
       "seat": "Otto",
-      "hold": "",
-      "why": "可以开工"
+      "hold": ""
      }
     ],
     "note": {
@@ -721,8 +684,7 @@ window.LOGIC_SCENES = [
       "work": "DAY-51",
       "do": "",
       "seat": "",
-      "hold": "OWNER_STOPPED",
-      "why": "负责人喊停了，他解除后再走"
+      "hold": "OWNER_STOPPED"
      }
     ],
     "note": {
@@ -745,16 +707,15 @@ window.LOGIC_SCENES = [
   "rows": [
    {
     "fact": {
-     "zh": "任务全部关闭，但 Windows 部分还没有人实测。",
-     "en": "Every job is closed, yet nobody has tested the Windows half."
+     "zh": "任务全部关闭。主管收到一条目标缺口：Windows 还没有实测。",
+     "en": "Every job is closed. The project lead receives a gap in the goal: Windows is untested."
     },
     "steps": [
      {
       "work": "LEAD",
       "do": "start_plan",
       "seat": "Iris",
-      "hold": "",
-      "why": "疑难叫醒，想一次下一步"
+      "hold": ""
      }
     ],
     "note": {
@@ -772,24 +733,12 @@ window.LOGIC_SCENES = [
       "work": "DAY-61",
       "do": "start_build",
       "seat": "Reed",
-      "hold": "",
-      "why": "可以开工"
+      "hold": ""
      }
     ],
     "note": {
      "zh": "流程继续，不需要人来派单。",
      "en": "The loop turns again without anyone assigning work."
-    }
-   },
-   {
-    "fact": {
-     "zh": "每条标准都有证据，额度还剩一半以上。",
-     "en": "Every criterion has evidence. More than half the quota is left."
-    },
-    "steps": [],
-    "note": {
-     "zh": "不再派单。有剩余额度，也不制造任务。",
-     "en": "Nothing is dispatched. Spare quota is not a reason to invent work."
     }
    }
   ]
