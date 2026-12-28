@@ -119,7 +119,7 @@ Each round follows a fixed order. The same facts always give the same decision.
 
 1. **Can it be done?** Tools, permissions, devices and ability scores must fit. An author cannot review their own change.
 2. **What goes first?** The most valuable work. A task that blocks another inherits that task's value. Releases and project-lead planning come first. One slot in three goes to the started task that has waited longest, so nothing waits forever.
-3. **Who does it?** Qualified seats are compared in order: subscription before pay-as-you-go, then spare quota, then cost per attempt divided by the chance of success, with rework counted. If nobody qualifies, the strongest free seat steps in and the gap is recorded.
+3. **Who does it?** Qualified seats are compared by the expected cost of finished work: cost per attempt divided by the chance of success, with rework counted. Spare quota that would expire at the reset counts as zero cost and goes first. When two are within about 20% of each other, subscription and free go before pay-as-you-go. If nobody qualifies, the strongest free seat steps in and the gap is recorded.
 4. **Quota pace.** Providers with quota to spare before a reset move forward. Providers used too fast move back.
 5. **One last check.** Room, permissions and commits can change between the decision and the action.
 
