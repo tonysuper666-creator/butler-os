@@ -3046,6 +3046,21 @@ function renderAsks(asks) {
     const box = $("asks");
     const keep = new Set(asks.map(a => a.id));
     for (const n of [ ...box.children ]) if (!keep.has(n.dataset.id) || !n.classList.contains("busy")) n.remove();
+    const decision = state.view.decision;
+    if (!asks.length && decision) {
+        $("asks-block").querySelector("h2").firstChild.textContent = tr("决定进展", "Decision update");
+        box.replaceChildren(el("article", {class: "ask decision-result", role: "status"},
+            el("p", {class: "decision-label"}, tr("已选规则 · ", "Rule selected · ") + decision.rule),
+            el("p", {class: "q"}, tr("等待 Windows 实测", "Waiting for a Windows test")),
+            el("p", {class: "why"}, tr("下一步，用这两张照片测试导入，核对两张原图。拿到结果前，这项工作仍未完成。",
+                "Next, test the import and check both originals. This task stays open until the results are in.")),
+            photoPair(decision.photos),
+            el("div", {class: "decision-actions"},
+                el("a", {class: "primary", href: "#project-daybook"}, tr("查看项目", "View project")),
+                el("button", {class: "ghost", type: "button", onclick: () => window.location.reload()}, tr("重新体验", "Replay demo")))));
+        $("asks-block").scrollIntoView({block: "nearest"});
+        return;
+    }
     if (!asks.length) {
         box.replaceChildren(el("p", {
             class: "empty"
@@ -3057,6 +3072,13 @@ function renderAsks(asks) {
         if (box.querySelector(`[data-id="${a.id}"]`)) continue;
         box.append(askCard(a));
     }
+}
+
+function photoPair(photos) {
+    const photo = ({scene, label, name}) => el("div", {class: "photo-sample"},
+        el("span", {class: "landscape " + scene, "aria-hidden": true}),
+        el("div", {}, label, el("strong", {}, name)));
+    return el("div", {class: "photo-pair"}, photos.map(photo));
 }
 
 function askCard(a) {
@@ -3117,6 +3139,7 @@ function askCard(a) {
         go.textContent = opt ? `确定：${opt}` : "发送";
         note.placeholder = opt ? "想补充的话（可不写）" : "说说你的想法";
         if (!opt) note.focus();
+        confirm.scrollIntoView({block: "nearest"});
     };
     const opts = el("div", {
         class: "options"
@@ -3140,9 +3163,10 @@ function askCard(a) {
     confirm.append(note, el("div", {
         class: "row"
     }, cancel, go));
+    if (a.example) card.append(el("p", {class: "decision-label"}, a.example.project + "  /  " + a.id));
     card.append(el("p", {
         class: "q"
-    }, a.q), a.why ? el("p", {
+    }, a.q), a.example ? photoPair(a.example.photos) : null, a.why ? el("p", {
         class: "why"
     }, a.why) : null, el("div", {
         class: "ask-foot"
@@ -4443,7 +4467,7 @@ function applyUiLang(lang, notify = false) {
         }
         const btn = $("lang-toggle");
         if (btn) btn.textContent = target === "en" ? "中文" : "EN";
-        document.title = target === "en" ? "Butler · Workspace" : "Butler · 工作台";
+        document.title = target === "en" ? "Butler OS · Workspace" : "Butler OS · 工作台";
         for (const [sel, zhTxt, enTxt] of UI_TEXT_MAP) {
             document.querySelectorAll(sel).forEach(node => {
                 node.textContent = target === "en" ? enTxt : zhTxt;

@@ -4,6 +4,32 @@
 
 Recent improvements to Butler's private environment, newest first. Figures come from operating records. Anything marked “not yet measured” is an estimate that still needs live data.
 
+<a id="dec-28"></a>
+
+## 28 December 2026
+
+### One decision you can follow
+
+In the [interactive demo](https://tonysuper666-creator.github.io/butler-os/?lang=en#cockpit), two different pictures have the same filename. Choose how Daybook should handle them, then follow the decision into the project. Your answer resolves the question. The Windows test remains open. The demo uses fictional data throughout.
+
+### How far did the work get?
+
+We took all 156 engineering tasks created across the backend, dashboard and machine management from 26 December at 21:31 to 27 December at 21:31 UTC. Each task got the same four hours of observation from its own creation time. This window lets us compare tasks of the same age.
+
+- **96** had a matching change on the main branch.
+- Of those, **95** had a passing review from someone other than the author on the exact revision. For one older record we could not verify that match.
+- Of those 95, **84** also closed in the same window. **46 of the 84** directly referenced material from a main chat, including test cases, advice and work already started. Missing references do not establish that a task ran unaided.
+
+These counts describe one group of tasks. They cannot tell us how many updates reached users. To answer that question we need to follow each change to the service or release channel that actually uses it.
+
+### What changed behind the scenes
+
+- Machine load now affects how much work the scheduler sends. Sharing one machine or test device can still make an otherwise eligible agent wait.
+- Butler can collect results from several jobs in parallel, then record them in order. A reservation alone does not prove a job started.
+- A new model has contributed code that passed independent review and reached the main branch. We still need to trace a model all the way from discovery to a repeat assignment without manual help.
+
+The [public scheduler](../core/) remains the 24 December snapshot. The [previous overview and diagrams](https://github.com/tonysuper666-creator/butler-os/blob/eae26919a690711e6e2d42374d32eaa05b1bfc82/README.md) document that version. See the [roadmap](./ROADMAP.md) for the next tests.
+
 ## 24 December 2026, evening
 
 ### Documentation rewritten for the new design
@@ -75,7 +101,7 @@ The rewrite followed a measurement of the old core. In 24 hours it dispatched 17
 
 ### Long-term goal
 
-- **Planned**　Moving to other machines and models should be a configuration change. Weaker models alone should be able to finish the work, with stronger ones saved for the hard parts. Eventually Butler should no longer depend on the issue tracker it uses today. This work has not started; the [roadmap](ROADMAP.md#whats-next) lists the steps.
+- **Planned**　Moving to other machines and models should be a configuration change. Weaker models alone should be able to finish the work, with stronger ones saved for the hard parts. Eventually Butler should no longer depend on the issue tracker it uses today. This work has not started; the [roadmap](https://github.com/tonysuper666-creator/butler-os/blob/eae26919a690711e6e2d42374d32eaa05b1bfc82/docs/ROADMAP.md#whats-next) lists the steps.
 
 ## 14 December 2026
 
@@ -89,7 +115,7 @@ The lead agent gives you one place to bring every request, then assigns the work
 | Health probes: facts about machines, background jobs, builds and quota | Built, awaiting independent review |
 | Conversation: takes ideas, assigns work, follows through to results | In design |
 
-Probes come first because a review of one night on watch showed that reading task cards alone misses problems that never appear on a card. In a replay of that night, the probes caught all ten real problems without a false alarm. Reading cards alone caught none. The [roadmap](ROADMAP.md#a-lead-agent-for-the-whole-team) describes the parts, the replay method and the acceptance criteria.
+Probes come first because a review of one night on watch showed that reading task cards alone misses problems that never appear on a card. In a replay of that night, the probes caught all ten real problems without a false alarm. Reading cards alone caught none. The [14 December roadmap](https://github.com/tonysuper666-creator/butler-os/blob/492a9f6edd8fc03b3e104ccd1d037c69b1b1e771/docs/ROADMAP.md#a-lead-agent-for-the-whole-team) describes the parts, the replay method and the acceptance criteria.
 
 ### Build capacity up by half
 

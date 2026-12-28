@@ -1,55 +1,53 @@
-# Butler roadmap
+# Butler OS roadmap
 
 [简体中文](./ROADMAP.zh-CN.md)　[Back to the overview](../README.md)
 
-Status as of 24 December.
+**Updated 28 December** · The new core handles dispatch. The biggest test is whether the team can take a real request all the way to something the user can use after every direct chat window closes. **That end-to-end test is still open.**
 
 <a id="whats-next"></a>
 
-## Six things, and nothing else for now
+## Six long-term priorities
 
-The backend overhaul comes first. Other directions are paused and will resume from where they stopped.
+### 1. Deliver without someone chasing the work
 
-### 1. Backend overhaul
+Project leads break requests into tasks. The program assigns work and handles handoffs. Someone other than the author reviews the result. In an offline replay, queued work resumed on its own when agents became available again.
 
-- **So far:** the new dispatch core handles all dispatching. The old one is switched off, and going back takes one command. The backend has its own project lead. Releases follow a step table.
-- **Next:** make every role backed up, so lead agents no longer hand out and chase work; delete the old core and other old code no role uses; then put all contact with the current task platform behind one interface and read machines, paths, accounts and models from configuration. One step at a time, each proven on real work before the next begins.
-- **Done when:** the owner says one sentence and, with no lead agent stepping in, the task is written, built, reviewed and delivered; with every task closed and the goal still short, the system opens the next one itself; after a night with all chat windows closed there is a new release, or the ledger says why none was worth it; when one provider runs out, another carries on.
+**Next test** · Follow a real request through delivery. Record who supplied a missing solution, chased progress or took over a step. When the last task closes, check that the team picks up any remaining gap and stops once the goal is met, even with quota to spare.
 
-### 2. Panel redesign
+### 2. Make progress easy to read
 
-- **So far:** new overview and quota pages; the “waiting on you” loop is closed (a question appears, you answer, the answer is recorded in your words and the team carries on); one command deploys the panel and restores the previous version if it comes up unhealthy.
-- **Next:** landing and search, removing unused features, smoother conversations, files and settings pages, usage statistics and the iOS app. The old pages go once the new overview has been in steady use.
-- **Done when:** one look shows whether all is well, how much is running, whether anything waits on the owner and whether quota will last; quota figures match the providers' pages; it works well on a phone; the live version matches the main branch.
+The panel shows running jobs, remaining quota and decisions waiting for you. Reserving a slot and then releasing it before dispatch no longer resets the overview’s idle clock. Some failed sends can still make a long wait look like recent progress.
 
-### 3. Machine management
+**Next test** · Follow one task through a failed send, queueing, execution and delivery. Compare the panel with the records at each step. Can you tell what’s blocking the task, how long it’s been waiting and who acts next?
 
-- **So far:** machines are registered with what they can do and how many jobs they take; one that is offline, cannot open its disk or starts nothing is rested and released when it recovers; approved machines are cleared of leftover processes on a schedule, Apple build machines of build output, and spent throwaway simulators have just been added.
-- **Next:** set slots from measured processor, memory and disk load, with the hand-set number as the ceiling (queued).
-- **Done when:** load is measured; no machine that fits a waiting job sits idle; no job fails because memory or disk filled up; work from a lost machine continues elsewhere; the panel shows how each one is doing.
+### 3. Schedule around real machine load
 
-### 4. Finding and onboarding new models
+Measured load now determines how much new work a machine can take, up to its configured limit. A machine can have capacity while a particular test device is busy.
 
-- **So far:** newly released models are checked for every day; one with a working channel is marked as on trial, and only real work moves it to regular duty.
-- **Next:** connect discovery, seat creation, trial and regular duty end to end and prove it on real work. New models are not put to the test before the path is complete.
-- **Done when:** a model goes from release to real work without being wired in by hand, and delivery and rework decide whether it becomes a mainstay.
+**Next test** · Queue two tasks that need the same device and a third that can run without it. Check that only one task holds the device at a time, the third can proceed and the next waiting task starts when the device is free.
 
-### 5. Finding and tuning new skills
+### 4. Give new models a fair trial
 
-- **So far:** there is an admission rule: pin a revision, run a side-by-side trial under the same conditions, review it independently and count it stable only after several real tasks succeed. A new upstream release does not overwrite the one in use. The daily search for new skills has stopped; research agents look when something is needed. Installed tools and skills are still inventoried every day.
-- **Next:** connect this path of discovery and trial to the new core.
-- **Done when:** adopted skills show a reviewable improvement on real tasks, those without one stay out and no code of unknown origin is installed.
+Butler discovers candidate models and can put them on trial. Code from a new model has passed independent review and been merged. We still lack a continuous record linking discovery, research, trial, promotion and selection for another job.
 
-### 6. Improving existing skills
+**Next test** · Follow one model version. Show how external successes and failures informed its first trial, then trace how the model, provider channel, reasoning effort and independent review on that run influenced the next assignment. Leave unreported effort unknown.
 
-- **So far:** one comparison gave us writing rules: include only facts a model cannot work out itself; stale content is worse than none, so for things that change, say where to look; test with open questions.
-- **Next:** rework the team's existing skills by these rules and remove stale and duplicate material.
-- **Done when:** results are the same or better at a cheaper effort level, and the text holds no stale facts.
+### 5. Find skills worth adopting
+
+The team can investigate a skill when a need arises and pin a version for comparison. Upstream updates leave the active version in place. An installation record establishes only that the skill was available.
+
+**Next test** · Compare real tasks under matched conditions with and without the skill. Have an independent reviewer check which version was used, what was missed and how much rework followed before recommending wider use.
+
+### 6. Improve existing skills and prompts
+
+The team has replayed past misses with different instructions. Some versions caught more issues in a small sample. A consistent improvement on everyday work remains unproven.
+
+**Next test** · Remove stale or repeated instructions and run a blind comparison on fresh tasks. Check review outcomes, rework and measured usage together to see whether the team can save quota without sacrificing quality.
 
 <a id="a-lead-agent-for-the-whole-team"></a>
 
-## Where it is headed
+## Where this leads
 
-A general loop that installs on many machines and works with many kinds of model, whichever they are, without becoming bloated commercial software. It should run with only a few weak models and put good ones on the hard parts. In the end it will no longer depend on the current task platform. Installing it on someone else's computer is not required yet, but the groundwork comes first.
+The team should keep working when machines, models or task platforms change. Use models that fit the work, save the strongest ones for hard problems and leave decisions requiring personal authorization with the owner.
 
-The “lead agent” once planned has become a few fixed roles: Butler, project leads and the program. See [Architecture](./ARCHITECTURE.md).
+[Architecture](./ARCHITECTURE.md) · [Updates](./UPDATES.md)

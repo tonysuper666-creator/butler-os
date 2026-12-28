@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="268" viewBox="0 0 1200 268" role="img" aria-labelledby="title desc">
+  <title id="title">Butler OS</title>
+  <desc id="desc">A brass service bell connects a code change to its review and a package.</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2=".12">
+      <stop stop-color="#fcfaf5"/><stop offset="1" stop-color="#f2ecdf"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#bf8335"/><stop offset=".36" stop-color="#ffdf9c"/>
+      <stop offset=".62" stop-color="#b47b33"/><stop offset="1" stop-color="#593316"/>
+    </linearGradient>
+    <linearGradient id="foot">
+      <stop stop-color="#211d19"/><stop offset=".18" stop-color="#514e47"/>
+      <stop offset=".3" stop-color="#302d28"/><stop offset=".8" stop-color="#1d1b18"/><stop offset="1" stop-color="#474238"/>
+    </linearGradient>
+    <linearGradient id="brass">
+      <stop stop-color="#74411d"/><stop offset=".08" stop-color="#c98731"/><stop offset=".22" stop-color="#ffdf8e"/>
+      <stop offset=".34" stop-color="#fff1bf"/><stop offset=".48" stop-color="#dfa84d"/>
+      <stop offset=".69" stop-color="#b87728"/><stop offset=".84" stop-color="#875020"/>
+      <stop offset=".94" stop-color="#e6aa50"/><stop offset="1" stop-color="#9d5d1e"/>
+    </linearGradient>
+    <radialGradient id="polish" cx=".34" cy=".12" r=".87">
+      <stop stop-color="#fffbe9"/><stop offset=".38" stop-color="#fff1c6" stop-opacity=".53"/>
+      <stop offset=".86" stop-color="#ffca60" stop-opacity="0"/><stop offset="1" stop-color="#673711" stop-opacity=".42"/>
+    </radialGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#4a300f" stop-opacity=".4"/><stop offset="1" stop-color="#4a300f" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#c9bca2"/>
+    </pattern>
+    <linearGradient id="fade">
+      <stop stop-color="white" stop-opacity="0"/><stop offset=".45" stop-color="white"/>
+    </linearGradient>
+    <mask id="grid"><path fill="url(#fade)" d="M405 0h795v268H405z"/></mask>
+  </defs>
+  <rect width="1200" height="268" rx="22" fill="url(#paper)"/>
+  <path fill="url(#dots)" mask="url(#grid)" opacity=".72" d="M405 0h795v268H405z"/>
+  <g fill="none" stroke-linecap="round">
+    <g stroke="#d8c9ac" stroke-width="1.5">
+      <path d="M538 134h590M750 134a114 114 0 1 1 228 0 114 114 0 1 1-228 0"/>
+      <path stroke-dasharray="2 7" d="M733 134a131 131 0 1 1 262 0 131 131 0 1 1-262 0"/>
+    </g>
+    <g stroke-width="2.7" stroke="#b08a46">
+      <path d="M620 134h57c47 0 38-66 85-66h39M922 68h57c38 0 40 66 83 66h36"/>
+      <path d="M922 200h60c37 0 37-66 80-66M620 134h57c47 0 38 66 85 66h40"/>
+    </g>
+    <path d="m696 142 10-1 2 10m290-77 3 9-10 2" stroke="#986c26" stroke-width="3"/>
+    <path d="M779 56a114 114 0 0 1 161-7" stroke="#bb9149" stroke-width="2"/>
+    <circle cx="677" cy="134" r="5" fill="#ab813a"/><circle cx="1059" cy="134" r="5" fill="#ab813a"/>
+    <g fill="#fffef9" stroke="#cfbd9a" stroke-width="1.8">
+      <circle cx="608" cy="134" r="33"/><circle cx="994" cy="195" r="27"/>
+    </g>
+    <g stroke-linejoin="round" stroke="#38352f" stroke-width="3.6">
+      <path d="m598 125-9 9 9 9m20-18 9 9-9 9m-6-23-8 28"/>
+      <path d="m994 180 14 7v16l-14 7-14-7v-16zM980 187l14 8 14-8m-14 8v15" stroke-width="2.5"/>
+    </g>
+    <circle cx="1110" cy="134" r="32" fill="#215e50"/>
+    <path d="m1096 134 9 9 19-20" stroke="#fffdf4" stroke-linejoin="round" stroke-width="5.5"/>
+  </g>
+  <g transform="translate(864 134)">
+    <ellipse cy="74" rx="134" ry="24" fill="url(#shadow)"/>
+    <rect x="-103" y="56" width="206" height="18" rx="9" fill="url(#foot)"/>
+    <rect x="-110" y="46" width="220" height="20" rx="10" fill="url(#foot)"/>
+    <path d="M-105 51h210" stroke="#9f9281" stroke-width="2"/>
+    <rect x="-96" y="38" width="192" height="11" rx="5" fill="url(#rim)"/>
+    <rect x="-8" y="-60" width="16" height="19" rx="3" fill="url(#brass)"/>
+    <rect x="-23" y="-70" width="46" height="14" rx="7" fill="url(#brass)" stroke="#a46c27"/>
+    <path d="M-17-68h33" stroke="#ffedb4" stroke-width="2" stroke-linecap="round"/>
+    <path fill="url(#brass)" stroke="#b47724" stroke-width="1.2" d="M-89 35a89 86 0 0 1 178 0z"/>
+    <path fill="url(#polish)" d="M-89 35a89 86 0 0 1 178 0z"/>
+    <path d="M-77 11q15-48 67-56-46 19-54 55z" fill="#fff8db" opacity=".78"/>
+    <path d="M-88 24Q-20 12 88 24v11H-88z" fill="#603513" opacity=".14"/>
+    <rect x="-96" y="32" width="192" height="9" rx="4.5" fill="url(#rim)"/>
+    <rect x="-99" y="34" width="198" height="3" rx="1.5" fill="url(#brass)"/>
+    <path d="m-39-62-11-10m50-9v-13m39 32 11-10" stroke="#a57733" fill="none" stroke-width="3" stroke-linecap="round"/>
+  </g>
+  <text x="54" y="168" font-family="Georgia, 'Times New Roman', serif" font-size="118" letter-spacing="-4" fill="#23241f">Butler<tspan fill="#986725"> OS</tspan></text>
+</svg>
