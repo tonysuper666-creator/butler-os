@@ -22,35 +22,35 @@
   const PROOF = { ok: 14, no: 2, open: 11 };
 
   const STATIONS = [
-    { name: ["接收", "Capture"], who: ["管家", "Butler"], state: "run",
+    { id: "step-capture", name: ["接收", "Capture"], who: ["管家", "Butler"], state: "run",
       done: ["原话写进账本，你当场收到回应。", "Your words are in the ledger and you have a reply."],
       fail: ["同步中断时报警，从其他入口补收。", "A broken sync raises an alarm, and missed words are collected by another route."],
       now: ["偶有延迟，也发现过长对话漏收。", "Entries sometimes lag, and a long conversation once lost a message."] },
-    { name: ["规划", "Plan"], who: ["项目主管", "Project lead"], state: "run",
+    { id: "step-plan", name: ["规划", "Plan"], who: ["项目主管", "Project lead"], state: "run",
       done: ["写成任务：结果、证据、文件范围、前置条件、难度。", "The task states its result, evidence, files, prerequisites and difficulty."],
       fail: ["换另一位主管接着想，原话不用重说。", "Another lead takes over. You do not repeat yourself."],
       now: ["每天在用。好主意仍常来自和你聊天的主控。", "In daily use. Good ideas still often come from a chat model."] },
-    { name: ["派单", "Dispatch"], who: ["程序", "Program"], state: "run",
+    { id: "step-dispatch", name: ["派单", "Dispatch"], who: ["程序", "Program"], state: "run",
       done: ["工位确认开工。只占位不算。", "The seat confirms it started. A reservation does not count."],
       fail: ["写明等待原因和解除条件，原因只有六种。", "The reason for waiting is recorded with what would end it. There are only six."],
       now: ["每天在用。", "In daily use."] },
-    { name: ["开发", "Build"], who: ["工位", "A seat"], state: "run",
+    { id: "step-build", name: ["开发", "Build"], who: ["工位", "A seat"], state: "run",
       done: ["交回结果、提交、证据和未完成的部分。", "It hands back the result, commit, evidence and anything unfinished."],
       fail: ["第一次提高能力要求，第二次重新规划，再不成就停。", "First a higher ability bar, then a new plan, then a stop."],
       now: ["每天在用。", "In daily use."] },
-    { name: ["验收", "Review"], who: ["另一个工位", "Another seat"], state: "run",
+    { id: "step-review", name: ["验收", "Review"], who: ["另一个工位", "Another seat"], state: "run",
       done: ["对同一提交逐条核对。没跑过的标「未验」。", "Every requirement is checked on that commit. Anything not run is marked untested."],
       fail: ["退回，写明哪一条、怎样复现。", "It goes back with the failing item and steps to reproduce."],
       now: ["每天在用。偶有重复验收，程序也还不逐条校验结论。", "In daily use. Some work is reviewed twice, and the program does not yet check each verdict separately."] },
-    { name: ["发布", "Release"], who: ["程序，指定签名人", "Program, named signers"], state: "part",
+    { id: "step-release", name: ["发布", "Release"], who: ["程序，指定签名人", "Program, named signers"], state: "part",
       done: ["从用户更新的渠道取回安装包，核对就是验过的那一个。", "The package fetched from the users’ update channel is the one that was tested."],
       fail: ["退回上一版。一个平台停住，其他平台继续。", "It rolls back. One blocked platform does not hold up the others."],
       now: ["四个平台都走通过。卡住时还可能要人接手。", "All four platforms have shipped this way. A stuck release can still need a person."] },
-    { name: ["复核", "Verify"], who: ["项目主管", "Project lead"], state: "part",
+    { id: "step-verify", name: ["复核", "Verify"], who: ["项目主管", "Project lead"], state: "part",
       done: ["有证据说明原来的问题消失。", "There is evidence that the original problem is gone."],
       fail: ["回到规划，开下一件任务。", "Back to planning for another task."],
       now: ["多数只确认到渠道，还缺实际使用的证据。", "Most releases are confirmed only as far as the channel."] },
-    { name: ["继续或停止", "Continue or stop"], who: ["项目主管", "Project lead"], state: "part",
+    { id: "step-continue", name: ["继续或停止", "Continue or stop"], who: ["项目主管", "Project lead"], state: "part",
       done: ["每条标准都有证据就停，即使还有额度。", "Once every criterion has evidence, work stops, even with quota left."],
       fail: ["任务都关闭、目标没达到，会唤醒主管开下一件。", "If every task is closed but the goal is unmet, the lead is woken to open the next one."],
       now: ["从缺陷接着开下一件已经做到。有一种回退旧版本的情况还不会唤醒。", "Following a defect with the next task works. One case of returning to an older build does not wake the lead yet."] },
@@ -155,12 +155,20 @@
   $("note").textContent = t(["场景中的工位和任务均为虚构。状态截至 2026 年 12 月 28 日。", "The seats and jobs in the scenes are fictional. Status as of 28 December 2026."]);
   $("home").href = "index.html?lang=" + (zh ? "zh" : "en");
 
+  const routes = new Map();
   for (const [href, label, inner] of [["#loop", ["流程", "Loop"], 1], ["#compare", ["对比", "Compared"], 1], ["#trouble", ["异常", "Faults"], 1], ["#rules", ["规则", "Rules"], 1],
-    ["index.html?lang=" + (zh ? "zh" : "en"), ["界面演示", "Demo"]], ["logic.html?lang=" + (zh ? "en" : "zh"), ["English", "中文"]]]) {
+    [$("home").href, ["界面演示", "Demo"]]]) {
     const link = el("a", inner ? "inner" : "", t(label));
+    if (inner) routes.set(href, null);
     link.href = href;
     $("nav").append(link);
   }
+
+  const language = el("a", "", t(["English", "中文"]));
+  $("nav").append(language);
+  const syncLanguage = () => {
+    language.href = "logic.html?lang=" + (zh ? "en" : "zh") + (routes.has(location.hash) ? location.hash : "");
+  };
 
   const proof = $("proof");
   proof.append(el("strong", "", t(["27 项验收，由未参与实现的一方核对", "27 acceptance items, checked by a party that did not build it"])));
@@ -176,33 +184,66 @@
   proof.append(gauge, counts, el("p", "", t(["14 项里有 5 项只在隔离环境或历史回放中验证。还没有一件成果能证明全程无人代办。",
     "Five of the 14 passed only in isolation or in replays. No delivery yet proves the whole trip with nobody stepping in."])));
 
-  // Two tab lists share one behaviour: click or arrow keys select, and only the selected tab takes focus.
-  const tabs = (box, items, label, show) => {
+  // A tab click keeps the page in place. Only following a deep link jumps to its section.
+  const tabs = (box, panel, items, label, show) => {
+    const section = box.closest("section");
+    box.setAttribute("aria-labelledby", section.getAttribute("aria-labelledby"));
+    let selected = -1;
     const buttons = items.map((item, i) => {
       const button = el("button");
       button.type = "button";
+      button.id = "tab-" + item.id;
       button.setAttribute("role", "tab");
+      button.setAttribute("aria-controls", panel.id);
       label(button, item, i);
-      button.addEventListener("click", () => pick(i));
+      button.addEventListener("click", () => select(i));
+      routes.set("#" + item.id, () => {
+        pick(i);
+        section.scrollIntoView();
+      });
       box.append(button);
       return button;
     });
+    const reveal = () => {
+      if (box.scrollWidth <= box.clientWidth) return;
+      const bounds = box.getBoundingClientRect(), tab = buttons[selected].getBoundingClientRect();
+      if (tab.left < bounds.left) box.scrollLeft += tab.left - bounds.left;
+      else if (tab.right > bounds.right) box.scrollLeft += tab.right - bounds.right;
+    };
     const pick = i => {
-      buttons.forEach((b, n) => { b.setAttribute("aria-selected", String(n === i)); b.tabIndex = n === i ? 0 : -1; });
-      show(items[i], i);
+      const tab = buttons[i];
+      if (selected !== i) {
+        selected = i;
+        buttons.forEach((b, n) => {
+          b.setAttribute("aria-selected", String(n === i));
+          b.tabIndex = n === i ? 0 : -1;
+        });
+        panel.setAttribute("aria-labelledby", tab.id);
+        show(items[i], i);
+      }
+      if (box.contains(document.activeElement)) tab.focus({ preventScroll: true });
+      reveal();
+    };
+    const select = i => {
+      pick(i);
+      history.replaceState(null, "", "#" + items[i].id);
+      syncLanguage();
     };
     box.addEventListener("keydown", event => {
-      const step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[event.key];
-      if (!step) return;
+      const n = buttons.length;
+      const prev = (selected + n - 1) % n, next = (selected + 1) % n;
+      const index = { Home: 0, End: n - 1, ArrowRight: next, ArrowDown: next,
+        ArrowLeft: prev, ArrowUp: prev }[event.key];
+      if (!Number.isInteger(index)) return;
       event.preventDefault();
-      const next = (buttons.indexOf(document.activeElement) + step + buttons.length) % buttons.length;
-      pick(next);
-      buttons[next].focus();
+      select(index);
+      buttons[index].scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
     });
-    return pick;
+    if (!items.some(item => "#" + item.id === location.hash)) pick(0);
+    return reveal;
   };
 
-  tabs($("track"), STATIONS, (button, s) => {
+  tabs($("track"), $("station"), STATIONS, (button, s) => {
     button.dataset.state = s.state;
     button.append(el("b", "", t(s.name)), el("small", "", t(s.who)));
   }, (s, i) => {
@@ -219,7 +260,7 @@
     back.append(i < 7 ? t(["岗位要求的是能力，不是某个模型或聊天窗口。每个岗位至少有两家能胜任。", "A role is defined by ability, not by a particular model or chat window. At least two providers can fill each one."])
       : t(["目标没有达到，就从规划再走一遍。", "While the goal is unmet, the loop starts again from planning."]));
     $("station").replaceChildren(list, back);
-  })(0);
+  });
 
   $("compare-title").textContent = t(["和同类项目比，不同在哪里", "How it differs from similar projects"]);
   $("compare-lead").textContent = t(["对照 Paperclip、Gas Town、Agent Orchestrator 和 Symphony 在固定提交上的代码与文档。只做静态阅读，没有安装运行。",
@@ -243,7 +284,11 @@
   if (zh) $("sources").href = $("sources").href.replace("COMPARISON.md", "COMPARISON.zh-CN.md");
 
   const scenes = window.LOGIC_SCENES, say = pair => pair[zh ? "zh" : "en"];
-  const pickScene = tabs($("picks"), scenes, (button, s) => { button.textContent = say(s.title); }, s => {
+  const narrow = matchMedia("(max-width: 1020px)");
+  const orient = () => $("picks").setAttribute("aria-orientation", narrow.matches ? "horizontal" : "vertical");
+  orient();
+
+  const revealScene = tabs($("picks"), $("play"), scenes, (button, s) => { button.textContent = say(s.title); }, s => {
     const list = el("ol"), heads = el("div", "heads");
     heads.append(el("span", "", t(["事实", "Facts"])), el("span", "", t(["程序的决定", "The program decides"])));
     for (const row of s.rows) {
@@ -261,17 +306,13 @@
       item.append(el("p", "fact", say(row.fact)), decide);
       list.append(item);
     }
-    const chosen = $("picks").querySelector('[aria-selected="true"]');
-    $("picks").scrollLeft = chosen.offsetLeft - $("picks").offsetLeft;
     $("play").replaceChildren(el("h3", "", say(s.title)), el("p", "", say(s.lead)), heads, list);
-    if (started) history.replaceState(null, "", "#" + s.id);
   });
-  let started = false;
-  const linked = () => scenes.findIndex(s => "#" + s.id === location.hash);
-  const follow = () => { if (linked() >= 0) { pickScene(linked()); $("trouble").scrollIntoView(); } };
-  pickScene(Math.max(linked(), 0));
-  started = true;
-  addEventListener("hashchange", follow);
+
+  narrow.addEventListener("change", () => {
+    orient();
+    revealScene();
+  });
 
   for (const rule of RULES) {
     const card = el("article"), head = el("h3", "", t(rule.name)), list = el("ul");
@@ -280,5 +321,10 @@
     card.append(head, list);
     $("rule-list").append(card);
   }
+  const follow = () => {
+    syncLanguage();
+    routes.get(location.hash)?.();
+  };
+  addEventListener("hashchange", follow);
   follow();
 })();

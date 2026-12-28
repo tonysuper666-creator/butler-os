@@ -1,10 +1,10 @@
 # Butler OS
 
-**From one sentence to a problem solved.** A development system in which models from several providers, on several computers, run the whole job themselves.
+**Describe a problem once.** Butler OS coordinates AI agents across models and machines. The goal is for the team to plan, build, independently review, ship and verify the fix, even after you close every chat window.
 
 [The full logic](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en) · [How it differs](#compare) · [Where it stands](#status) · [Interface demo](https://tonysuper666-creator.github.io/butler-os/?lang=en#cockpit) · [简体中文](./README.zh-CN.md)
 
-Many tools already let a group of AI agents write code at once. Butler OS is meant to cover the whole trip. You say what you want. The team plans, builds, independently reviews and releases it, then confirms the problem is really gone. While the goal is unmet it carries on. Once it is met it stops. Closing every chat window should not stop the work.
+Every task is closed, but the problem is still there. [Should the team stop?](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#goal) Or see [who takes over after three interrupted runs, and who can review the work](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#lost).
 
 <a id="loop"></a>
 
@@ -14,14 +14,14 @@ Many tools already let a group of AI agents write code at once. Butler OS is mea
 
 | Step | What counts as done | If it fails |
 |:---|:---|:---|
-| **Capture** | Your words are in the ledger and you have a reply | A broken sync raises an alarm, and missed words are collected by another route |
-| **Plan** | The task states its result, evidence, files, prerequisites and difficulty | Another lead takes over. You do not repeat yourself |
-| **Dispatch** | The seat confirms it started. A reservation does not count | The reason for waiting is recorded with what would end it |
-| **Build** | It hands back the result, commit, evidence and anything unfinished | First a higher ability bar, then another approach, then a stop |
-| **Review** | Another seat checks every requirement on that commit. Anything not run is marked untested | It goes back with the failing item and steps to reproduce |
-| **Release** | The package fetched from the users' update channel is the one that was tested | It rolls back. One blocked platform does not hold up the others |
-| **Verify** | There is evidence that the original problem is gone | Back to planning for another task |
-| **Continue or stop** | Once every criterion has evidence, work stops, even with quota left | A gap in the goal wakes the lead to open the next task |
+| **[Capture](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-capture)** | Your words are in the ledger and you have a reply | A broken sync raises an alarm, and missed words are collected by another route |
+| **[Plan](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-plan)** | The task states its result, evidence, files, prerequisites and difficulty | Another lead takes over. You do not repeat yourself |
+| **[Dispatch](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-dispatch)** | The seat confirms it started. A reservation does not count | The reason for waiting is recorded with what would end it |
+| **[Build](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-build)** | It hands back the result, commit, evidence and anything unfinished | First a higher ability bar, then another approach, then a stop |
+| **[Review](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-review)** | Another seat checks every requirement on that commit. Anything not run is marked untested | It goes back with the failing item and steps to reproduce |
+| **[Release](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-release)** | The package fetched from the users' update channel is the one that was tested | It rolls back. One blocked platform does not hold up the others |
+| **[Verify](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-verify)** | There is evidence that the original problem is gone | Back to planning for another task |
+| **[Continue or stop](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-continue)** | Once every criterion has evidence, work stops, even with quota left | A gap in the goal wakes the lead to open the next task |
 
 Merged, packaged, published, available to users and actually fixed are five different facts. Each needs its own evidence.
 
@@ -37,7 +37,7 @@ Merged, packaged, published, available to users and actually fixed are five diff
 | [Quota](./docs/LOGIC.md#quota) | Use is spread over the time to each reset, and the strongest models are kept for hard work. If nothing is worth doing, leftover quota is fine |
 | [Choosing models](./docs/LOGIC.md#models) | Public results decide who qualifies. Our own reviewed results decide the order |
 | [Independent review](./docs/LOGIC.md#review) | There is no switch to turn it off, and authors cannot review themselves. Keys, payments and deleting user data need two non-authors, each running it |
-| [Failure and recovery](./docs/LOGIC.md#recovery) | Two failures bring a new plan. A lost channel is not a failure: another provider carries on |
+| [Failure and recovery](./docs/LOGIC.md#recovery) | Two failed attempts prompt a new plan. Interruptions don’t count against the agent. A qualified agent takes over when available |
 | [Machines](./docs/LOGIC.md#machines) | Measured load decides how much runs. When you use a machine, the team gives way |
 | [Release](./docs/LOGIC.md#release) | Updates are tested the way users receive them. A new package is tested again, and the way back is ready first |
 | [When it asks you](./docs/LOGIC.md#ask) | Four cases only: new spending, no way back, you in person, or a change of direction |
@@ -46,7 +46,7 @@ Merged, packaged, published, available to users and actually fixed are five diff
 | [Self-improvement](./docs/LOGIC.md#improve) | If a problem returns, the structure changes. Internal upkeep has to compete with product work |
 | [Limits](./docs/LOGIC.md#limits) and [portability](./docs/LOGIC.md#portable) | It does not evade limits or skip review. In the end it should not depend on one model, one computer or one task platform |
 
-The [full logic](./docs/LOGIC.md) gives the detail and status of each rule. In the [interactive version](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en), the public dispatch program computed every decision in nine scenes.
+[The full logic](./docs/LOGIC.md) explains each rule and its current status. The public code computes all 40 dispatch decisions across [nine fictional scenarios](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#clean).
 
 <a id="compare"></a>
 
@@ -101,7 +101,7 @@ Daybook is a fictional photo app. Two photos share a filename and you decide wha
 
 ## Reference implementation
 
-This repository publishes the design and a working dispatch program (a 24 December snapshot, a few days behind the logic above). The full service runs privately. There is no installable product here.
+The public dispatcher is a snapshot from 24 December 2026. The workflow and acceptance results are current as of 28 December. The full service runs privately. This repository has no installer.
 
 The dispatch program only works out the next step. The same facts give the same decision, or the same reason to wait. It uses no network, clock or model account to decide.
 

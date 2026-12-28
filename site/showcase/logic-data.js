@@ -334,8 +334,8 @@ window.LOGIC_SCENES = [
    "en": "Interrupted runs"
   },
   "lead": {
-   "zh": "限流、断网、登录过期，和任务做得好不好无关。",
-   "en": "Rate limits, dropped networks and expired logins say nothing about the work."
+   "zh": "四个开发工位之外，Nia 专做验收。她和 Iris 用同一家供应商，仍能独立验收。",
+   "en": "Four seats build. Nia only reviews. She can check Iris’s work independently even though they use the same provider."
   },
   "rows": [
    {
@@ -352,8 +352,8 @@ window.LOGIC_SCENES = [
      }
     ],
     "note": {
-     "zh": "不计入失败，不提高能力要求，换一家供应商接着做。",
-     "en": "No failure is recorded and the bar stays put. Another provider picks it up."
+     "zh": "Reed 接手。中断不算能力不足，开发门槛不变。",
+     "en": "Reed takes over. An interruption doesn’t count against the builder or raise the skill requirement."
     }
    },
    {
@@ -370,14 +370,14 @@ window.LOGIC_SCENES = [
      }
     ],
     "note": {
-     "zh": "连续中断三次，只选还没中断过的供应商。",
-     "en": "After three losses, only a provider that has not failed yet is tried."
+     "zh": "Iris 接第四棒，Nia 留作验收。若只剩 Iris，她不能验自己的改动。",
+     "en": "Iris takes the fourth turn, with Nia available to review. Iris alone couldn’t approve her own changes."
     }
    },
    {
     "fact": {
-     "zh": "四家都中断过。",
-     "en": "All four providers have failed."
+     "zh": "Iris 也遇到限流。",
+     "en": "Iris hits a rate limit too."
     },
     "steps": [
      {
@@ -388,8 +388,8 @@ window.LOGIC_SCENES = [
      }
     ],
     "note": {
-     "zh": "问题在渠道，继续派没有意义，等恢复。",
-     "en": "The channels are the problem. Sending it again would change nothing, so it waits."
+     "zh": "四家供应商都中断过，等待渠道恢复。",
+     "en": "All four providers have had interruptions. The job waits for a channel to recover."
     }
    },
    {
@@ -732,13 +732,13 @@ window.LOGIC_SCENES = [
      {
       "work": "DAY-61",
       "do": "start_build",
-      "seat": "Reed",
+      "seat": "Iris",
       "hold": ""
      }
     ],
     "note": {
-     "zh": "流程继续，不需要人来派单。",
-     "en": "The loop turns again without anyone assigning work."
+     "zh": "Iris 在 Windows 上接到实测任务，Nia 可以独立验收。还没有通过的证据。",
+     "en": "Iris gets the test on Windows. Nia can review it independently. There’s no evidence of a pass yet."
     }
    }
   ]

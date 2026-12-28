@@ -203,7 +203,7 @@ Two things are kept apart: **the work failed**, and **the channel broke**.
 | Second failure | Coding stops and planning starts again |
 | The new plan also fails twice | It stops and returns to the goal: continue, settle for less or drop it |
 | The same problem is rejected three times | It stops, whatever the approach |
-| Interrupted, rate-limited or logged out | Not counted as failure. Another provider continues |
+| Interrupted, rate-limited or logged out | The interruption does not count as a failed attempt. The dispatcher prefers an eligible agent that has not been interrupted |
 | Three interruptions in a row | Only providers that have not broken are used. If all have, it waits |
 | No receipt after sending | Check whether it ran before sending again |
 | The program restarts or is upgraded | Restore from the ledger, reconcile every item, repeat nothing that finished |
