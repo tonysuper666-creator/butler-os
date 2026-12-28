@@ -38,7 +38,7 @@ window.demoProjects = function(en, now) {
         queued: []
     });
     const agents = {
-        Aurora: route(t("版本协调", "Release lead"), "build-01", "openai", "GPT", "OpenAI", "GPT", "openai"),
+        [t("管家", "Butler")]: route(t("版本协调", "Release lead"), "build-01", "openai", "GPT", "OpenAI", "GPT", "openai"),
         Reed: route(t("移动端验证", "Mobile testing"), "build-02", "google", "Gemini", "Gemini", "Gemini", "gemini"),
         Vale: route(t("桌面端体验", "Desktop design"), "build-03", "codebuddy", "MiniMax M4 · CodeBuddy", "CodeBuddy", "MiniMax", "codebuddy"),
         Iris: route(t("独立复核", "Independent review"), "build-04", "minimax", "MiniMax M4", "MiniMax", "MiniMax", "mcode")
@@ -62,7 +62,7 @@ window.demoProjects = function(en, now) {
     }) ];
     const active = [ issue(20, "shared", "Iris", t("四端归档后保留原图", "Keep originals intact on all four platforms"), t("120 张样片逐一校验，归档前后文件一致。", "All 120 archived samples match the originals."), {
         covers: clients
-    }), issue(21, "shared", "Vale", t("识别改名后重复导入的原图", "Recognize renamed originals on reimport"), t("再次导入同一批样片，新增 0 张。", "Reimporting the same set added no photos.")), issue(22, "ios", "Reed", t("实况照片保留动静配对", "Preserve Live Photo pairs"), t("重新打开相册后，实况照片可正常播放。", "Live Photos play after reopening the album.")), issue(23, "android", "Reed", t("离线导入本地照片", "Import local photos offline"), t("断网导入后可立即打开原图。", "Originals open immediately after an offline import.")), issue(24, "mac", "Aurora", t("保留原始拍摄时间", "Preserve capture timestamps"), t("导入前后的拍摄时间和时区一致。", "Capture times and time zones match the source files.")), issue(25, "mac", "Aurora", t("外置盘重连后续传", "Resume imports after reconnecting a drive"), t("前 3 轮续传分别用时 3.2、2.6、2.9 秒。第 4 轮测试写入中断，结果待核对。", "The first 3 trials resumed in 3.2, 2.6 and 2.9 seconds. Trial 4 tests a mid-write disconnect. Its result is pending."), {
+    }), issue(21, "shared", "Vale", t("识别改名后重复导入的原图", "Recognize renamed originals on reimport"), t("再次导入同一批样片，新增 0 张。", "Reimporting the same set added no photos.")), issue(22, "ios", "Reed", t("实况照片保留动静配对", "Preserve Live Photo pairs"), t("重新打开相册后，实况照片可正常播放。", "Live Photos play after reopening the album.")), issue(23, "android", "Reed", t("离线导入本地照片", "Import local photos offline"), t("断网导入后可立即打开原图。", "Originals open immediately after an offline import.")), issue(24, "mac", t("管家", "Butler"), t("保留原始拍摄时间", "Preserve capture timestamps"), t("导入前后的拍摄时间和时区一致。", "Capture times and time zones match the source files.")), issue(25, "mac", t("管家", "Butler"), t("外置盘重连后续传", "Resume imports after reconnecting a drive"), t("前 3 轮续传分别用时 3.2、2.6、2.9 秒。第 4 轮测试写入中断，结果待核对。", "The first 3 trials resumed in 3.2, 2.6 and 2.9 seconds. Trial 4 tests a mid-write disconnect. Its result is pending."), {
         state: "running",
         receipt: "observed",
         lane: "agent_qa",
@@ -337,7 +337,7 @@ window.demoProjects = function(en, now) {
         output: {
             agents: 4,
             online: 4,
-            working_now: [ "Aurora" ],
+            working_now: [ t("管家", "Butler") ],
             h1: {
                 started: 6,
                 finished: 5,
@@ -361,7 +361,7 @@ window.demoProjects = function(en, now) {
             at: at(-24),
             what: t("开始执行", "Started"),
             card: "DAY-25",
-            agent: "Aurora",
+            agent: t("管家", "Butler"),
             machine: "build-01"
         }, {
             at: at(-6),
@@ -428,7 +428,7 @@ window.demoConversations = function(en, now) {
         archived: false
     };
     const projects = [ project ];
-    const people = [ [ "butler", "Aurora", "GPT", "openai", t("版本协调", "Release lead"), t("重复导入修复", "Repeat imports") ], [ "reed", "Reed", "Gemini", "google", t("移动端验证", "Mobile testing"), t("省电模式下的导入", "Battery saver") ], [ "vale", "Vale", "MiniMax M4 · CodeBuddy", "codebuddy", t("桌面端体验", "Desktop design"), t("同名照片怎么存", "Filename conflicts") ], [ "iris", "Iris", "MiniMax M4", "minimax", t("独立复核", "Independent review"), t("四端结果比对", "Cross-platform checks") ] ].map(([key, name, model, vendor, role, sessionTitle], index) => ({
+    const people = [ [ "butler", t("管家", "Butler"), "GPT", "openai", t("版本协调", "Release lead"), t("重复导入修复", "Repeat imports") ], [ "reed", "Reed", "Gemini", "google", t("移动端验证", "Mobile testing"), t("省电模式下的导入", "Battery saver") ], [ "vale", "Vale", "MiniMax M4 · CodeBuddy", "codebuddy", t("桌面端体验", "Desktop design"), t("同名照片怎么存", "Filename conflicts") ], [ "iris", "Iris", "MiniMax M4", "minimax", t("独立复核", "Independent review"), t("四端结果比对", "Cross-platform checks") ] ].map(([key, name, model, vendor, role, sessionTitle], index) => ({
         key: key,
         name: name,
         model: model,
@@ -437,7 +437,7 @@ window.demoConversations = function(en, now) {
         sessionTitle: sessionTitle,
         machine: "build-0" + (index + 1)
     }));
-    const [aurora, reed, vale, iris] = people;
+    const [butler, reed, vale, iris] = people;
     const who = p => ({
         name: p.name,
         role: p.role,
@@ -487,10 +487,10 @@ window.demoConversations = function(en, now) {
             count: messages.length
         });
     }
-    channel(aurora, t("120 张重导，新增 0 张。续传还差一轮。", "No duplicates in 120 photos. One resume test left."), [ [ 68, null, t("同一批照片从手机导过一次，换到电脑再导，为什么又多了一份？", "I imported these photos from my phone. Why did my computer add them again?") ], [ 59, aurora, t("手机把文件名改了，拾光就把它当成了新照片。我改成先比对原图内容。改过名字的原图会跳过，裁剪后的版本会留下。", "The phone renamed the files. Daybook treated each new name as a new photo. I changed the check to compare file contents. Renamed originals are skipped and crops are kept.") ], [ 26, null, t("再试一次，中途拔掉硬盘。接回去以后，已经存好的照片也别重来。", "Try unplugging the drive halfway through. When it reconnects, skip everything already saved.") ], [ 2, aurora, [ t("## 重导 120 张，新增 0 张", "## 120 photos reimported, 0 duplicates"), t("把整批照片改名后再导入，图库仍是 **120 张**。逐张核对过，原图内容都没变。", "I renamed the whole batch and imported it again. The library stayed at **120 photos**. Every original still matches its source."), t("macOS 断盘续传已过 **3 / 4 轮**。第 60 张存好后拔盘，接回去都从第 61 张开始。", "The Mac passed **3 of 4** planned trials. Each time I unplugged the drive after photo 60, it resumed at 61."), chart, t("第 4 轮正在测试写入途中断开硬盘，结果待核对。Iris 的四端比对还在排队，将检查是否有残缺或漏存的照片。", "Trial 4 is testing a mid-write disconnect. Its result is pending. Iris is queued to check all four libraries for missing or incomplete photos.") ].join("\n\n") ] ]);
-    channel(reed, t("离线导入通过，还缺锁屏后的完整日志。", "Offline passed. Waiting for the screen-off log."), [ [ 48, null, t("手机上还有哪种情况没测完？", "Which mobile case is still open?") ], [ 39, reed, t("iOS 已验证实况照片能配对，照片和短片可以一起回放。Android 断网导入也通过了。", "On iOS, Live Photos keep their motion clip and play back correctly. Android also passed offline import.") ], [ 18, aurora, t("Android 开省电模式以后，锁屏半小时再看。记下锁屏前后各存了多少张。", "On Android, turn on battery saver and lock the screen for 30 minutes. Record the counts before and after.") ], [ 9, reed, t("已把检查写进 DAY-26。上次日志在锁屏时就停了，还不能确认后台导入是否继续。\n\n我会核对三处数字：锁屏前已存、解锁后已存、重新打开图库后的总数。", "I added the check to DAY-26. The last log stops when the screen locks, so it can’t tell us whether the import continued.\n\nI’ll compare the count before locking, the count at unlock and the total after reopening the library.") ] ]);
+    channel(butler, t("120 张重导，新增 0 张。续传还差一轮。", "No duplicates in 120 photos. One resume test left."), [ [ 68, null, t("同一批照片从手机导过一次，换到电脑再导，为什么又多了一份？", "I imported these photos from my phone. Why did my computer add them again?") ], [ 59, butler, t("手机把文件名改了，拾光就把它当成了新照片。我改成先比对原图内容。改过名字的原图会跳过，裁剪后的版本会留下。", "The phone renamed the files. Daybook treated each new name as a new photo. I changed the check to compare file contents. Renamed originals are skipped and crops are kept.") ], [ 26, null, t("再试一次，中途拔掉硬盘。接回去以后，已经存好的照片也别重来。", "Try unplugging the drive halfway through. When it reconnects, skip everything already saved.") ], [ 2, butler, [ t("## 重导 120 张，新增 0 张", "## 120 photos reimported, 0 duplicates"), t("把整批照片改名后再导入，图库仍是 **120 张**。逐张核对过，原图内容都没变。", "I renamed the whole batch and imported it again. The library stayed at **120 photos**. Every original still matches its source."), t("macOS 断盘续传已过 **3 / 4 轮**。第 60 张存好后拔盘，接回去都从第 61 张开始。", "The Mac passed **3 of 4** planned trials. Each time I unplugged the drive after photo 60, it resumed at 61."), chart, t("第 4 轮正在测试写入途中断开硬盘，结果待核对。Iris 的四端比对还在排队，将检查是否有残缺或漏存的照片。", "Trial 4 is testing a mid-write disconnect. Its result is pending. Iris is queued to check all four libraries for missing or incomplete photos.") ].join("\n\n") ] ]);
+    channel(reed, t("离线导入通过，还缺锁屏后的完整日志。", "Offline passed. Waiting for the screen-off log."), [ [ 48, null, t("手机上还有哪种情况没测完？", "Which mobile case is still open?") ], [ 39, reed, t("iOS 已验证实况照片能配对，照片和短片可以一起回放。Android 断网导入也通过了。", "On iOS, Live Photos keep their motion clip and play back correctly. Android also passed offline import.") ], [ 18, butler, t("Android 开省电模式以后，锁屏半小时再看。记下锁屏前后各存了多少张。", "On Android, turn on battery saver and lock the screen for 30 minutes. Record the counts before and after.") ], [ 9, reed, t("已把检查写进 DAY-26。上次日志在锁屏时就停了，还不能确认后台导入是否继续。\n\n我会核对三处数字：锁屏前已存、解锁后已存、重新打开图库后的总数。", "I added the check to DAY-26. The last log stops when the screen locks, so it can’t tell us whether the import continued.\n\nI’ll compare the count before locking, the count at unlock and the total after reopening the library.") ] ]);
     channel(vale, t("同名的两张照片，建议都保留。", "I’d keep both when the contents differ."), [ [ 41, null, t("两台相机都拍了 IMG_001.jpg，去重会不会把其中一张吞掉？", "Both cameras saved an IMG_001.jpg. Could the duplicate check drop one?") ], [ 32, vale, t("内容不同就会识别为两张。Windows 还需要决定第二张在文件夹里叫什么。", "Different contents mean two distinct photos. Windows still needs a rule for naming the second file.") ], [ 12, vale, [ t("## 我建议默认保留两份", "## I’d keep both by default"), t("原图仍叫 **IMG_001.jpg**，新图另存为 **IMG_001 (2).jpg**。下次再导入这两张会直接跳过。", "Keep **IMG_001.jpg** and save the new photo as **IMG_001 (2).jpg**. Import the same pair again and both are skipped."), t("如果每次都问，整批导入会停下来等人选。DAY-27 等你决定，预览稿已放在成果里。", "Asking every time would pause the batch. DAY-27 is waiting for your choice. The preview is in Files & outcomes.") ].join("\n\n") ] ]);
-    channel(iris, t("我会按照片内容比对，不靠文件名和总数。", "I’ll compare contents, not just counts."), [ [ 34, aurora, t("四端都显示 120 张，总数一样就算过吗？", "All four libraries show 120 photos. Is the count enough?") ], [ 29, iris, t("还差一步。少了一张又重复一张，总数也能对上。我要把每张原图的校验值和样片清单逐一比对。", "A missing photo and a duplicate would cancel each other out. I’ll match each file against the sample checklist by its checksum.") ], [ 6, iris, [ t("## DAY-28 复核顺序", "## DAY-28 review order"), t("1. 用同一组 72 张 JPEG、36 张 HEIC 和 12 张 PNG 建库。\n2. 改名后重导，核对每张原图只出现一次。\n3. 单独导入一张裁剪版，确认图库变为 121 张。", "1. Start with 72 JPEGs, 36 HEICs and 12 PNGs.\n2. Rename and reimport. Check that each original appears exactly once.\n3. Add one cropped copy. The library should now contain 121 photos."), t("这项复核已排队。样片报告记录的是首轮导入，最终比对会另记结果。", "This review is queued. The sample report covers the first import. I’ll record the final comparison separately.") ].join("\n\n") ] ]);
+    channel(iris, t("我会按照片内容比对，不靠文件名和总数。", "I’ll compare contents, not just counts."), [ [ 34, butler, t("四端都显示 120 张，总数一样就算过吗？", "All four libraries show 120 photos. Is the count enough?") ], [ 29, iris, t("还差一步。少了一张又重复一张，总数也能对上。我要把每张原图的校验值和样片清单逐一比对。", "A missing photo and a duplicate would cancel each other out. I’ll match each file against the sample checklist by its checksum.") ], [ 6, iris, [ t("## DAY-28 复核顺序", "## DAY-28 review order"), t("1. 用同一组 72 张 JPEG、36 张 HEIC 和 12 张 PNG 建库。\n2. 改名后重导，核对每张原图只出现一次。\n3. 单独导入一张裁剪版，确认图库变为 121 张。", "1. Start with 72 JPEGs, 36 HEICs and 12 PNGs.\n2. Rename and reimport. Check that each original appears exactly once.\n3. Add one cropped copy. The library should now contain 121 photos."), t("这项复核已排队。样片报告记录的是首轮导入，最终比对会另记结果。", "This review is queued. The sample report covers the first import. I’ll record the final comparison separately.") ].join("\n\n") ] ]);
     function issue(n, person, minutes, title, status) {
         const identifier = "DAY-" + n;
         return {
@@ -506,11 +506,11 @@ window.demoConversations = function(en, now) {
             at: at(minutes)
         };
     }
-    const done = [ issue(24, aurora, 27, t("macOS 保留照片拍摄时间", "Preserve capture dates on macOS"), "done"), issue(23, reed, 38, t("Android 离线导入", "Import offline on Android"), "done"), issue(22, reed, 44, t("iOS 实况照片配对", "Pair Live Photos on iOS"), "done"), issue(21, vale, 49, t("跨端识别改名后的同一张照片", "Recognize renamed originals across devices"), "done"), issue(20, iris, 55, t("四端校验 120 张原图", "Check 120 originals on four platforms"), "done") ];
+    const done = [ issue(24, butler, 27, t("macOS 保留照片拍摄时间", "Preserve capture dates on macOS"), "done"), issue(23, reed, 38, t("Android 离线导入", "Import offline on Android"), "done"), issue(22, reed, 44, t("iOS 实况照片配对", "Pair Live Photos on iOS"), "done"), issue(21, vale, 49, t("跨端识别改名后的同一张照片", "Recognize renamed originals across devices"), "done"), issue(20, iris, 55, t("四端校验 120 张原图", "Check 120 originals on four platforms"), "done") ];
     const running = {
-        ...issue(25, aurora, 2, t("macOS 外置盘断开后续传", "Resume after a Mac drive disconnects"), "in_progress"),
+        ...issue(25, butler, 2, t("macOS 外置盘断开后续传", "Resume after a Mac drive disconnects"), "in_progress"),
         state: "running",
-        agentId: aurora.key,
+        agentId: butler.key,
         runId: "resume-04",
         since: at(24),
         progress: {
@@ -531,9 +531,16 @@ window.demoConversations = function(en, now) {
     };
     const asks = [ {
         ...blocked,
+        example: {
+            project: project.name,
+            photos: [
+                { scene: "coast", label: t("图库中", "In library"), name: "IMG_001.jpg" },
+                { scene: "peaks", label: t("待导入", "Incoming"), name: "IMG_001.jpg" }
+            ]
+        },
         q: question,
         since: blocked.at,
-        why: t("保留两份会给新照片加序号，原图不变，也不会暂停整批导入。", "Adding a number to the incoming filename keeps the original intact and the batch moving."),
+        why: t("建议把新照片存为 IMG_001 (2).jpg，不覆盖原图，也不用中断导入。", "Save the new photo as IMG_001 (2).jpg to keep the original and continue importing."),
         options: [ t("保留两份", "Keep both"), t("每次手动选择", "Ask each time") ],
         recommend: 0
     } ];
@@ -668,7 +675,7 @@ window.demoConversations = function(en, now) {
                         daybook: done.length
                     },
                     byActor: {
-                        Aurora: 1,
+                        [butler.name]: 1,
                         Reed: 2,
                         Vale: 1,
                         Iris: 1
@@ -759,6 +766,7 @@ window.demoConversations = function(en, now) {
     };
     window.demoNavigation = (state, setLayout, languageLink) => {
         const pages = new Set([ "workspace", "warroom", "outcomes", "cockpit" ]);
+        if (!window.location.hash) window.history.replaceState(null, "", "#cockpit");
         const route = () => {
             const name = window.location.hash.slice(1);
             if (name === "project-daybook") return "warroom";
@@ -923,6 +931,7 @@ window.demoConversations = function(en, now) {
         view.counts.blocked--;
         view.counts.review++;
         view.asks = view.asks.filter(row => row.id !== id);
+        view.decision = { rule, photos: ask.example.photos };
         const system = board.warroom.system;
         const stage = system.roadmap.milestones.find(row => row.key === "2.0");
         const windows = stage.platform_progress.groups.windows;

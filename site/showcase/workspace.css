@@ -4138,3 +4138,48 @@ body #desk-frame{min-height:0;flex:1 1 auto;height:auto}
  #desk-frame .composer-foot .demo-tip{font-size:11px}
 }
 @media(max-width:480px){#desk-frame #tabbar .tab{flex-direction:column;gap:2px}}
+
+/* Daybook sample. Both filenames stay legible even when the card is narrow. */
+.desk-wordmark strong, .panel-mobile-brand strong { white-space: nowrap; }
+.desk-wordmark strong { font-size: 30px; }
+.ask:has(.photo-pair) { container-type: inline-size; padding: 14px; }
+.ask .q { line-height: 1.45; text-wrap: pretty; }
+.photo-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 13px 0; }
+.photo-sample {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px;
+  border: 1px solid var(--line); border-radius: 11px; padding: 6px;
+  background: var(--card); color: var(--muted); font-size: 12px;
+}
+.photo-sample strong { display: block; color: var(--ink); font: 600 13px/1.5 var(--sans, system-ui); }
+.landscape { flex: 1 1 32%; max-width: 100px; height: 52px; border-radius: 7px; }
+.coast {
+  background:
+    radial-gradient(ellipse 76% 48% at 0% 104%, #334f50 99%, transparent),
+    radial-gradient(ellipse 86% 35% at 100% 94%, #f2c08b 99%, transparent),
+    linear-gradient(transparent 54%, #fff0c7 54% 56%, #679197 56%, #bbcebe),
+    radial-gradient(circle at 68% 32%, #ffffd9 8%, transparent 9%),
+    linear-gradient(#de8466, #ffd394 57%);
+}
+.peaks {
+  background:
+    linear-gradient(151deg, transparent 62%, #1f524d 62%),
+    linear-gradient(29deg, #397367 33%, transparent 33%),
+    conic-gradient(from 143deg at 57% 15%, #467487 37deg, #719aaa 37deg 81deg, transparent 81deg),
+    conic-gradient(from 139deg at 23% 31%, #92b5b5 88deg, transparent 88deg),
+    linear-gradient(#9acedd, #edf6ed 66%);
+}
+@container (max-width: 400px) {
+  .landscape { flex-basis: 100%; max-width: none; }
+  .photo-sample { padding-bottom: 8px; justify-content: center; text-align: center; }
+}
+.ask .opt:has(.tag) { border-color: var(--accent); font-weight: 600; }
+.ask .opt.chosen { box-shadow: inset 0 0 0 1px var(--accent); }
+.decision-label { color: var(--accent); margin: 0 0 8px; font-size: 14px; font-weight: 650; }
+.decision-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.decision-actions a { text-decoration: none; }
+.ask .confirm { scroll-margin-bottom: 12px; }
+@media (max-width: 420px) {
+  .ask:has(.photo-pair) { padding: 12px; }
+  .photo-pair { gap: 7px; margin-block: 10px; }
+  .decision-actions > * { font-size: 14px; padding-inline: 11px; }
+}
