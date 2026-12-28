@@ -1,10 +1,10 @@
 # Butler OS
 
-**从一句话，到问题真正解决。** 一套让多家模型、多台电脑自己协作的开发系统。
+**你说一句需求，AI 团队接着做。** Butler OS 协调不同模型和多台电脑。目标是让团队自己规划、开发、独立验收、发布，再确认问题真的解决。即使关掉所有聊天窗口，工作也应该继续。
 
 [完整逻辑](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh) · [和同类项目比](#compare) · [今天做到哪里](#status) · [界面演示](https://tonysuper666-creator.github.io/butler-os/?lang=zh#cockpit) · [English](./README.md)
 
-让一群 AI 同时写代码，已经有很多工具做得到。Butler OS 要接管的是完整的一程：你说想要什么，团队负责规划、开发、独立验收、发布，再确认问题真的消失。目标没达到就继续，达到了就停。关掉所有聊天窗口，工作也应当往下走。
+如果任务都做完了，你遇到的问题还在，团队该停吗？[看它怎样决定下一步](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#goal)。再试试[连续三人中断，谁接手、谁来验](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#lost)。
 
 <a id="loop"></a>
 
@@ -14,14 +14,14 @@
 
 | 步骤 | 怎样算完成 | 没成怎么办 |
 |:---|:---|:---|
-| **接收** | 原话写进账本，你当场收到回应 | 同步中断时报警，从其他入口补收 |
-| **规划** | 写成任务：结果、证据、文件范围、前置条件、难度 | 换另一位主管接着想，原话不用重说 |
-| **派单** | 工位确认开工。只占位不算 | 写明等待原因和解除条件 |
-| **开发** | 交回结果、提交、证据和未完成的部分 | 先提高能力要求，再换做法，再停 |
-| **验收** | 另一个工位对同一提交逐条核对，没跑过的标「未验」 | 退回，写明哪一条、怎样复现 |
-| **发布** | 从用户更新的渠道取回安装包，核对就是验过的那一个 | 退回上一版。一个平台停住，其他平台继续 |
-| **复核** | 有证据说明原来的问题消失 | 回到规划，开下一件任务 |
-| **继续或停止** | 每条标准都有证据就停，即使还有额度 | 目标有缺口就唤醒主管，开下一件 |
+| **[接收](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-capture)** | 原话写进账本，你当场收到回应 | 同步中断时报警，从其他入口补收 |
+| **[规划](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-plan)** | 写成任务：结果、证据、文件范围、前置条件、难度 | 换另一位主管接着想，原话不用重说 |
+| **[派单](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-dispatch)** | 工位确认开工。只占位不算 | 写明等待原因和解除条件 |
+| **[开发](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-build)** | 交回结果、提交、证据和未完成的部分 | 先提高能力要求，再换做法，再停 |
+| **[验收](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-review)** | 另一个工位对同一提交逐条核对，没跑过的标「未验」 | 退回，写明哪一条、怎样复现 |
+| **[发布](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-release)** | 从用户更新的渠道取回安装包，核对就是验过的那一个 | 退回上一版。一个平台停住，其他平台继续 |
+| **[复核](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-verify)** | 有证据说明原来的问题消失 | 回到规划，开下一件任务 |
+| **[继续或停止](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-continue)** | 每条标准都有证据就停，即使还有额度 | 目标有缺口就唤醒主管，开下一件 |
 
 合并、打包、上渠道、用户能更新、问题真正解决，是五件不同的事，各要各的证据。
 
@@ -37,7 +37,7 @@
 | [额度](./docs/LOGIC.zh-CN.md#quota) | 按距重置的时间匀速使用，最强的模型留给困难任务。没有值得做的事，剩下也可以 |
 | [选择模型](./docs/LOGIC.zh-CN.md#models) | 公开成绩决定是否合格，自己的独立验收结果决定先后 |
 | [独立验收](./docs/LOGIC.zh-CN.md#review) | 没有关闭的开关，作者不能验自己。密钥、付费、删除用户数据要两位非作者分别实测 |
-| [失败与恢复](./docs/LOGIC.zh-CN.md#recovery) | 两次没成就重新规划。渠道中断不算失败，换供应商继续 |
+| [失败与恢复](./docs/LOGIC.zh-CN.md#recovery) | 两次没做成就重新规划。渠道中断不算能力失败，由合格工位接续或等待恢复 |
 | [机器](./docs/LOGIC.zh-CN.md#machines) | 能跑几件由实测负载决定。你在用时，团队让出资源 |
 | [发布](./docs/LOGIC.zh-CN.md#release) | 用户怎样更新，就怎样测试更新。换包就重验，发布前先备好退回的办法 |
 | [什么时候问你](./docs/LOGIC.zh-CN.md#ask) | 只有四种：花新的钱、不能撤回、必须本人出面、改变大方向 |
@@ -46,7 +46,7 @@
 | [自我改进](./docs/LOGIC.zh-CN.md#improve) | 同样的问题再次出现就改结构。内部维护要和产品工作比较价值 |
 | [边界](./docs/LOGIC.zh-CN.md#limits)与[可移植](./docs/LOGIC.zh-CN.md#portable) | 不绕过限制和验收。最终不依赖某一家模型、某一台电脑或某一个任务平台 |
 
-[完整逻辑文档](./docs/LOGIC.zh-CN.md)写明了每一条的细节和现状。[可操作的版本](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh)里，九个场景里的决定都由公开的派单程序实际算出。
+[完整逻辑](./docs/LOGIC.zh-CN.md)逐条说明规则和现状。[九个互动场景](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#clean)采用虚构任务，40 个派单决定都由公开代码算出。
 
 <a id="compare"></a>
 
@@ -101,7 +101,7 @@
 
 ## 参考实现
 
-仓库公开的是设计和一版能运行的派单程序（12 月 24 日快照），比上面的逻辑晚几天。完整服务在内部运行，这里没有可安装的产品。
+公开派单代码是 2026 年 12 月 24 日的快照。流程说明和验收进度更新至 12 月 28 日。完整服务在内部运行，仓库暂未提供安装包。
 
 派单程序只负责算下一步：给它同一组事实，就得到同样的决定，或同样的等待理由。它做决定时不联网、不读时钟，也不需要模型账号。
 

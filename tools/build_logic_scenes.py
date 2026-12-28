@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import json
 import sys
+from dataclasses import replace
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -161,19 +162,25 @@ def scenes():
          ("同一问题退回三次就停，换过做法也照样计数。", "Three rejections for one problem stop the job, whatever the approach.")),
     ])
     gone = [(B, "Otto", LOST, "", "运行中断"), (B, "Reed", LOST, "", "登录过期"), (B, "Vale", LOST, "", "机器离线")]
+    # A separate reviewer on Iris's provider keeps the example at four providers.
+    reviewer = Seat("Nia", "Nia", roles=frozenset({R}), free=1, **CREW["Iris"])
+    recovery = crew() + [reviewer]
     yield scene("lost", ("执行中断", "Interrupted runs"),
-                ("限流、断网、登录过期，和任务做得好不好无关。", "Rate limits, dropped networks and expired logins say nothing about the work."), [
+                ("四个开发工位之外，Nia 专做验收。她和 Iris 用同一家供应商，仍能独立验收。",
+                 "Four seats build. Nia only reviews. She can check Iris’s work independently even though they use the same provider."), [
         (("Otto 做到一半，运行中断。", "Otto is cut off halfway."),
-         one(job(gone[0], stage=Stage.BUILD), crew()), "start_build Reed",
-         ("不计入失败，不提高能力要求，换一家供应商接着做。", "No failure is recorded and the bar stays put. Another provider picks it up.")),
+         one(job(gone[0], stage=Stage.BUILD), recovery), "start_build Reed",
+         ("Reed 接手。中断不算能力不足，开发门槛不变。",
+          "Reed takes over. An interruption doesn’t count against the builder or raise the skill requirement.")),
         (("Reed、Vale 也接连中断。", "Reed and Vale drop out too."),
-         one(job(*gone, stage=Stage.BUILD), crew()), "start_build Iris",
-         ("连续中断三次，只选还没中断过的供应商。", "After three losses, only a provider that has not failed yet is tried.")),
-        (("四家都中断过。", "All four providers have failed."),
-         one(job(*gone, (B, "Iris", LOST, "", "限流"), stage=Stage.BUILD), crew()), "NO_SEAT",
-         ("问题在渠道，继续派没有意义，等恢复。", "The channels are the problem. Sending it again would change nothing, so it waits.")),
+         one(job(*gone, stage=Stage.BUILD), recovery), "start_build Iris",
+         ("Iris 接第四棒，Nia 留作验收。若只剩 Iris，她不能验自己的改动。",
+          "Iris takes the fourth turn, with Nia available to review. Iris alone couldn’t approve her own changes.")),
+        (("Iris 也遇到限流。", "Iris hits a rate limit too."),
+         one(job(*gone, (B, "Iris", LOST, "", "限流"), stage=Stage.BUILD), recovery), "NO_SEAT",
+         ("四家供应商都中断过，等待渠道恢复。", "All four providers have had interruptions. The job waits for a channel to recover.")),
         (("有一家恢复了。", "One channel comes back."),
-         one(job(*gone, (B, "Iris", LOST, "", "限流"), stage=Stage.BUILD, channel_back=True), crew()), "start_build Otto",
+         one(job(*gone, (B, "Iris", LOST, "", "限流"), stage=Stage.BUILD, channel_back=True), recovery), "start_build Otto",
          ("自动继续，不需要人来催。", "The job resumes without anyone asking.")),
     ])
     signed = job(built, (R, "Vale", PASS, "a1"), stage=Stage.RELEASE, pr_head="a1", merged=True, ships=True)
@@ -229,14 +236,18 @@ def scenes():
          one(job(id="DAY-51", value=900, owner_stop=True), crew()), "OWNER_STOPPED",
          ("只有你能解除，换个名字重开也不行。", "Only you can lift it. Rewording the job does not get around it.")),
     ])
+    # For this test, the machine label tells us which OS each seat can test.
+    test_team = [replace(s, caps=frozenset({s.machine})) for s in crew() + [reviewer]]
+    windows_test = job(id="DAY-61", value=700, min_score=50.0, caps=frozenset({"Windows"}))
     yield scene("goal", ("任务都完成，目标没达到", "The jobs are done, the goal is not"),
                 ("最后一件任务关闭，不等于目标达到。", "Closing the last job does not mean the goal is met."), [
         (("任务全部关闭。主管收到一条目标缺口：Windows 还没有实测。", "Every job is closed. The project lead receives a gap in the goal: Windows is untested."),
          round_of_lead(job(id="LEAD", kind="lead", wake_key="gap-windows", wake_hard=True)), "start_plan Iris",
          ("差距就是新事实，会唤醒项目主管决定下一件任务。", "The gap is a new fact. It wakes the project lead to choose the next job.")),
         (("主管新开一件 Windows 实测。", "The lead opens a Windows test."),
-         round_of([job(id="DAY-61", value=700, min_score=50.0)], crew(), ROOMY), ["start_build Reed"],
-         ("流程继续，不需要人来派单。", "The loop turns again without anyone assigning work.")),
+         round_of([windows_test], test_team, ROOMY), ["start_build Iris"],
+         ("Iris 在 Windows 上接到实测任务，Nia 可以独立验收。还没有通过的证据。",
+          "Iris gets the test on Windows. Nia can review it independently. There’s no evidence of a pass yet.")),
     ])
 
 
