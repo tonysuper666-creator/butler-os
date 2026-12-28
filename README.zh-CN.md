@@ -5,17 +5,22 @@
 <p align="center"><strong>你说一句需求，AI 团队拆任务、动手做，再换人验。</strong></p>
 
 <p align="center">
-  <a href="https://tonysuper666-creator.github.io/butler-os/?lang=zh#cockpit"><strong>打开演示 ↗</strong></a>　·　<a href="#现在做到哪了">最新进展</a>　·　<a href="./docs/ARCHITECTURE.zh-CN.md">系统架构</a>　·　<a href="./README.md"><strong>English</strong></a>
+  <a href="https://tonysuper666-creator.github.io/butler-os/?lang=zh#cockpit"><strong>打开演示</strong></a> · <a href="#现在做到哪了">进展</a> · <a href="./docs/ARCHITECTURE.zh-CN.md">架构</a> · <a href="./README.md"><strong>English</strong></a>
 </p>
 
 Butler OS 把不同模型和多台电脑组织成一支开发团队。项目主管把目标拆成任务，程序找出有空、能做、有合适机器的 AI，做完交给另一位 AI 验收。关掉聊天窗口，任务和进度都还在。
 
-**试着做一个决定。** 两张不同的照片，都叫 `IMG_001.jpg`，怎么办？[打开「拾光」演示](https://tonysuper666-creator.github.io/butler-os/?lang=zh#cockpit)，选「保留两份」并确认。你会看到，等你决定的事少了一件，团队还欠一次 Windows 实测，得证明两张原图都在。
+**两张照片，同一个文件名。** [打开「拾光」演示](https://tonysuper666-creator.github.io/butler-os/?lang=zh#cockpit)，选「保留两份」并确认。等你决定的事少了一件，团队还欠一次 Windows 实测，得证明两张原图都在。
 
-[![Butler OS 演示。左侧两张同名照片等你决定，中间正在验证硬盘断开后能否续传，右侧是机器和额度。](./docs/images/daybook-zh.png)](https://tonysuper666-creator.github.io/butler-os/?lang=zh#cockpit)
+<a href="https://tonysuper666-creator.github.io/butler-os/?lang=zh#cockpit">
+  <picture>
+    <source media="(max-width: 640px)" srcset="./docs/images/decision-zh.png">
+    <img src="./docs/images/daybook-zh.png" width="100%" alt="打开 Butler OS 演示，选择怎样处理两张同名照片。">
+  </picture>
+</a>
 
 <p align="center">
-  <a href="https://tonysuper666-creator.github.io/butler-os/?lang=zh#workspace">看对话</a>　·　<a href="https://tonysuper666-creator.github.io/butler-os/?lang=zh#project-daybook">跟进项目</a>　·　<a href="https://tonysuper666-creator.github.io/butler-os/?lang=zh#outcomes">看成果</a>
+  <a href="https://tonysuper666-creator.github.io/butler-os/?lang=zh#workspace">看对话</a> · <a href="https://tonysuper666-creator.github.io/butler-os/?lang=zh#project-daybook">跟进项目</a> · <a href="https://tonysuper666-creator.github.io/butler-os/?lang=zh#outcomes">看成果</a>
 </p>
 
 「拾光」是虚构的相册应用。演示采用预设回复，数据只在当前页面生效，刷新即可重来。仓库公开了设计和一版能运行的派单程序，完整服务仍在内部使用。

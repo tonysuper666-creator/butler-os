@@ -5,17 +5,22 @@
 <p align="center"><strong>An AI development team that picks up where the chat left off.</strong></p>
 
 <p align="center">
-  <a href="https://tonysuper666-creator.github.io/butler-os/?lang=en#cockpit"><strong>Try the demo ↗</strong></a>　·　<a href="#where-it-stands">Progress</a>　·　<a href="./docs/ARCHITECTURE.md">Architecture</a>　·　<a href="./README.zh-CN.md"><strong>简体中文</strong></a>
+  <a href="https://tonysuper666-creator.github.io/butler-os/?lang=en#cockpit"><strong>Demo</strong></a> · <a href="#where-it-stands">Progress</a> · <a href="./docs/ARCHITECTURE.md">Architecture</a> · <a href="./README.zh-CN.md"><strong>简体中文</strong></a>
 </p>
 
-Butler OS coordinates AI agents across models and machines. A project lead turns a goal into tasks. The scheduler finds an available agent and a machine that can actually run the job. A different agent checks the result. The work record survives the chat that started it.
+Butler OS coordinates AI agents across models and machines. A project lead breaks down your goal. The scheduler matches each task to an agent and a machine, then assigns someone else to check the result.
 
-**Try a decision.** Two different photos are both named `IMG_001.jpg`. [Open the Daybook demo](https://tonysuper666-creator.github.io/butler-os/?lang=en#cockpit), choose **Keep both** and confirm. The question disappears from your queue. The team still owes you a Windows test showing that both originals survived.
+**Two photos, one filename.** [Open Daybook](https://tonysuper666-creator.github.io/butler-os/?lang=en#cockpit), choose **Keep both** and confirm. Your decision clears the queue, but the team still owes you a Windows test showing that both originals survived.
 
-[![Butler OS demo. Two photos with the same name await a decision. An interrupted import is being tested alongside it.](./docs/images/daybook-en.png)](https://tonysuper666-creator.github.io/butler-os/?lang=en#cockpit)
+<a href="https://tonysuper666-creator.github.io/butler-os/?lang=en#cockpit">
+  <picture>
+    <source media="(max-width: 640px)" srcset="./docs/images/decision-en.png">
+    <img src="./docs/images/daybook-en.png" width="100%" alt="Open the Butler OS demo to choose how to handle two photos with the same filename.">
+  </picture>
+</a>
 
 <p align="center">
-  <a href="https://tonysuper666-creator.github.io/butler-os/?lang=en#workspace">Chat</a>　·　<a href="https://tonysuper666-creator.github.io/butler-os/?lang=en#project-daybook">Project</a>　·　<a href="https://tonysuper666-creator.github.io/butler-os/?lang=en#outcomes">Outcomes</a>
+  <a href="https://tonysuper666-creator.github.io/butler-os/?lang=en#workspace">Chat</a> · <a href="https://tonysuper666-creator.github.io/butler-os/?lang=en#project-daybook">Project</a> · <a href="https://tonysuper666-creator.github.io/butler-os/?lang=en#outcomes">Outcomes</a>
 </p>
 
 Daybook is a fictional photo app. The demo uses preset replies and local sample data. Reload to reset it. This repository shares the design and a working snapshot of the scheduler. The full service runs privately.
