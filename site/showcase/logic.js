@@ -18,8 +18,8 @@
   };
   const state = kind => el("span", "state " + kind, t(STATE[kind]));
 
-  // Independent check of the 27 acceptance items, 28 December 2026. The list is in docs/ROADMAP.
-  const PROOF = { ok: 14, no: 2, open: 11 };
+  // Checked against both ROADMAP tables before publication. Replay is a subset of passes.
+  const PROOF = { "ok": 13, "no": 3, "open": 11, "replay": 4 };
 
   const STATIONS = [
     { id: "step-capture", name: ["接收", "Capture"], who: ["管家", "Butler"], state: "run",
@@ -93,7 +93,7 @@
       ["你使用机器时，团队让出资源。", "When you use a machine, the team gives way."]] },
     { state: "part", name: ["你的话", "Your words"], lines: [
       ["和谁说就由谁接。聊天不等于派活。", "Whoever you talk to takes it. A chat is not an order."],
-      ["由你的话产生的任务，第一条验收标准就是原话。", "When your words lead to a task, your own sentence is its first acceptance criterion."],
+      ["建任务时，应把你的原话列为第一条验收标准。", "When the team creates a task, it should list your exact words as the first acceptance criterion."],
       ["只有四种事问你：花新的钱、不能撤回、必须本人出面、改变大方向。", "Four things need you: new spending, no way back, you in person, or a change of direction."]] },
     { state: "part", name: ["规则与记忆", "Rules and memory"], lines: [
       ["每条规则只有一份正文。新规则注明取代了哪一条。", "Each rule has one authoritative text. A new rule names the one it replaces."],
@@ -156,6 +156,21 @@
   $("home").href = "index.html?lang=" + (zh ? "zh" : "en");
 
   const routes = new Map();
+  for (const [hash, question] of [
+    ["#goal", ["任务做完了，目标还差什么？", "All tasks done. What’s still missing?"]],
+    ["#lost", ["连续三次中断，谁来接手？", "Who takes over after three interruptions?"]],
+  ]) {
+    const link = el("a", "", t(question));
+    link.href = hash;
+    // Following the current fragment again does not fire hashchange.
+    link.addEventListener("click", event => {
+      if (location.hash === hash && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) {
+        event.preventDefault();
+        follow();
+      }
+    });
+    $("examples").append(link);
+  }
   for (const [href, label, inner] of [["#loop", ["流程", "Loop"], 1], ["#compare", ["对比", "Compared"], 1], ["#trouble", ["异常", "Faults"], 1], ["#rules", ["规则", "Rules"], 1],
     [$("home").href, ["界面演示", "Demo"]]]) {
     const link = el("a", inner ? "inner" : "", t(label));
@@ -171,7 +186,9 @@
   };
 
   const proof = $("proof");
-  proof.append(el("strong", "", t(["27 项验收，由未参与实现的一方核对", "27 acceptance items, checked by a party that did not build it"])));
+  const total = PROOF.ok + PROOF.no + PROOF.open;
+  proof.append(el("strong", "", t([`${total} 项独立验收`, `${total} independent checks`])),
+    el("p", "", t(["2026 年 12 月 28 日 23:42（北京时间）", "28 December 2026 · 23:42 Beijing time"])));
   const gauge = el("div", "gauge");
   gauge.setAttribute("aria-hidden", "true");
   for (const [cls, n] of [["ok", PROOF.ok], ["no", PROOF.no], ["", PROOF.open]]) for (let i = 0; i < n; i++) gauge.append(el("i", cls));
@@ -181,8 +198,13 @@
     item.append(el("dt", "", t(label)), el("dd", "", String(n)));
     counts.append(item);
   }
-  proof.append(gauge, counts, el("p", "", t(["14 项里有 5 项只在隔离环境或历史回放中验证。还没有一件成果能证明全程无人代办。",
-    "Five of the 14 passed only in isolation or in replays. No delivery yet proves the whole trip with nobody stepping in."])));
+  proof.append(gauge, counts, el("p", "", t([
+    `通过的 ${PROOF.ok} 项中，${PROOF.replay} 项只在隔离环境或回放中验证。尚无全程无人代办的交付证据。`,
+    `${PROOF.replay} of the ${PROOF.ok} passed only in isolation or replay. No delivery is proven to have gone unaided from start to finish.`])),
+    el("p", "failure", t(["S03 没过。模拟中，验收时追加的路径没有传给开发者和独立验收者。",
+      "S03 failed. In a simulation, a path added during review reached neither the developer nor the independent reviewer."])));
+  $("gaps").textContent = t([`查看 ${PROOF.no} 项缺口`, `See the ${PROOF.no} failed checks`]);
+  if (zh) $("gaps").href = $("gaps").href.replace("ROADMAP.md", "ROADMAP.zh-CN.md");
 
   // A tab click keeps the page in place. Only following a deep link jumps to its section.
   const tabs = (box, panel, items, label, show) => {
@@ -199,6 +221,7 @@
       button.addEventListener("click", () => select(i));
       routes.set("#" + item.id, () => {
         pick(i);
+        button.focus({ preventScroll: true });
         section.scrollIntoView();
       });
       box.append(button);

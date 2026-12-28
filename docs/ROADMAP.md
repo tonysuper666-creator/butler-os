@@ -6,13 +6,13 @@
 
 The biggest test is whether the team can turn one real request into something the user can use after every chat window has closed. **That end-to-end test is still open.**
 
-[27 acceptance items](#acceptance) · [Six long-term priorities](#whats-next) · [Where this leads](#a-lead-agent-for-the-whole-team)
+[27 acceptance items](#acceptance) · [Why 3 failed](#gaps) · [Six long-term priorities](#whats-next) · [Where this leads](#a-lead-agent-for-the-whole-team)
 
 <a id="acceptance"></a>
 
 ## 27 acceptance items, one by one
 
-Checked on 28 December 2026 by a party that did not build the system. **14 passed, 2 failed and 11 lack evidence.** "In isolation or replay only" means the result held in an isolated environment or a replay of past records, and has not been proved in daily operation.
+Independent review of 27 items on 28 December 2026 at 23:42 Beijing time. **13 passed, 3 failed, 11 lack evidence**. 4 of the 13 passed only in isolation or in replays. Those 4 still need confirmation in daily use.
 
 ### Do results improve?
 
@@ -37,7 +37,7 @@ Checked on 28 December 2026 by a party that did not build the system. **14 passe
 |:---|:---|:---|
 | S01 | Every task is closed but the goal still has a gap | **Failed** |
 | S02 | Many tasks are open and nobody is on them | Passed in isolation or replay only |
-| S03 | A goal contains paths, punctuation or jargon | Passed in isolation or replay only |
+| S03 | Paths, punctuation and jargon reach the team intact, including additions during review | **Failed** |
 | S04 | The chat model suddenly runs out of quota | No proof yet |
 | S05 | A model keeps returning unusable results | Passed in isolation or replay only |
 | S06 | Different agents keep finding the same problem | Passed |
@@ -51,10 +51,17 @@ Checked on 28 December 2026 by a party that did not build the system. **14 passe
 | S14 | An upgrade or restart happens mid-run | Passed |
 | S15 | An improvement the team found becomes something you can use | Passed |
 
-**The two that failed:**
+**Scope of the passes.** R05 and S15 show that the team can spot defects during planned product tests. R06 involved extra guidance from a chat model, so these results leave open whether the team can find a new direction or deliver without help.
 
-- **S01** · Following a defect with the next task works. When a product goes back to an older package, the lead is not woken again.
-- **S11** · When two chat models each register the same request, it may still be dispatched twice.
+<a id="gaps"></a>
+
+### Why 3 failed
+
+**S01 · A rollback goes unnoticed.** A product went from build A to B and back to A in a replay. Butler recognized A but failed to alert the lead when the gap returned. A proposed fix passed 15 isolated checks. Independent review and live verification are still pending.
+
+**S03 · An extra condition gets lost during review.** All 6 goals checked earlier reached planning intact, as did 2 instructions sent together. Timing mattered. Imagine asking to export photos, then adding “Also try exporting to `My Photos/`” during review. In a simulation the ledger kept the message, yet neither the developer nor the independent reviewer received the path. Both requests could still show as complete. We have no evidence that a real user’s request was missed.
+
+**S11 · The same request causes repeat work.** The team received the same request in 2 messages on a single task. The old version triggered rework in all 4 replays. A proposed fix kept the original review in those 4 cases and still requested review in 6 cases where requirements changed. We still need to confirm that both channels receive a receipt after a real delivery.
 
 <a id="whats-next"></a>
 

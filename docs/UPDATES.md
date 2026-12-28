@@ -8,12 +8,16 @@ Recent improvements to Butler's private environment, newest first. Figures come 
 
 ## 28 December 2026
 
+### Acceptance update at 23:42 Beijing time
+
+We changed the result for preserving requests from “Passed in isolation or replay only” to “Failed”. The earlier checks covered the initial request. A new replay showed that a path added during review could reach the ledger but miss both the developer and reviewer. The updated tally is **13 passed, 3 failed, 11 lack evidence**. 4 of the 13 passed only in isolation or in replays. [Why 3 failed](./ROADMAP.md#gaps)
+
 ### The full logic, in public
 
 - New: the [full logic](./LOGIC.md), twenty sections that say who owns each step, what counts as done, what happens when it fails and where it stands today.
 - New: an [interactive page](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en). The public dispatch program computed the decisions in its nine scenes, and CI checks them again whenever the code changes.
 - New: a [comparison with similar projects](./COMPARISON.md). Each statement links to a source at a fixed commit, and it says where those projects are more mature.
-- The [roadmap](./ROADMAP.md#acceptance) lists the result of all 27 acceptance items, including the two that failed.
+- The [roadmap](./ROADMAP.md#acceptance) lists the result of all 27 acceptance items.
 - The home page and demo use a more restrained palette, and the decorative header image is gone.
 
 ### One decision you can follow

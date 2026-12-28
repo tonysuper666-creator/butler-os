@@ -104,12 +104,12 @@ If the facts have not changed, the same question is not put to a model twice.
 
 - Whoever you talk to takes it. They reply first, and only work for the team is registered.
 - **A chat is not an order.** Ideas, preferences, decisions and instructions are recorded separately.
-- When your words lead to a task, its first acceptance criterion is your own sentence.
-- A later message is judged as an addition, a correction, a replacement or a new matter. If a seat already started on the old wording, the correction is tracked until later work covers it.
+- A task created from your request should quote your words as its first acceptance criterion.
+- A later message is judged as an addition, a correction, a replacement or a new matter. If a seat already started on the old wording, the team should track the correction until later work covers it.
 - Each matter has its own owner, context and record, and you can open it for a closer discussion.
 - The same sentence arriving by two routes should be handled once.
 
-**Partial.** In daily use. When two chat models register the same request at different times, it can still be dispatched twice.
+**Partial.** In replays, an addition during review could reach the ledger but miss the developer and reviewer. Repeating an unchanged request could also cause unnecessary rework. [Why 3 failed](./ROADMAP.md#gaps)
 
 <a id="dispatch"></a>
 
@@ -313,7 +313,7 @@ The final form does not depend on one model, one computer or one task platform. 
 
 ## 20. Proof
 
-A party that did not build the system checked 27 acceptance items: **14 passed, 2 failed and 11 lack evidence**. Five of the 14 passed only in isolation or in replays of past data. Each result is listed in the [roadmap](./ROADMAP.md#acceptance).
+Independent review of 27 items on 28 December 2026 at 23:42 Beijing time. **13 passed, 3 failed, 11 lack evidence**. 4 of the 13 passed only in isolation or in replays. [Item by item](./ROADMAP.md#acceptance) · [Why 3 failed](./ROADMAP.md#gaps)
 
 Three proofs matter most, and none is complete:
 
