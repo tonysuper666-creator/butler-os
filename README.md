@@ -2,7 +2,7 @@
 
 **Describe a problem once.** Butler OS coordinates AI agents across models and machines. The goal is for the team to plan, build, independently review, ship and verify the fix, even after you close every chat window.
 
-[The full logic](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en) · [How it differs](#compare) · [Where it stands](#status) · [Interface demo](https://tonysuper666-creator.github.io/butler-os/?lang=en#cockpit) · [简体中文](./README.zh-CN.md)
+[The full logic](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en) · [How it differs](#compare) · [Acceptance progress](#status) · [Interface demo](https://tonysuper666-creator.github.io/butler-os/?lang=en#cockpit) · [简体中文](./README.zh-CN.md)
 
 Every task is closed, but the problem is still there. [Should the team stop?](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#goal) Or see [who takes over after three interrupted runs, and who can review the work](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#lost).
 
@@ -31,7 +31,7 @@ Merged, packaged, published, available to users and actually fixed are five diff
 |:---|:---|
 | [Goals above tasks](./docs/LOGIC.md#goals) | Closing every task does not mean the goal is met. A goal can always answer: what we want, what is true, the evidence, the gap, the next step, the owner, why it is not moving and what needs you |
 | [Roles](./docs/LOGIC.md#roles) | The program handles time, quota, conflicts and proof. Models handle understanding, trade-offs and approach. A role is defined by ability, not by a particular model or window |
-| [Your words](./docs/LOGIC.md#words) | A chat is not an order. When your words lead to a task, your own sentence is its first acceptance criterion |
+| [Your words](./docs/LOGIC.md#words) | Casual conversation doesn’t trigger work. A new task should quote your request as its first acceptance criterion |
 | [Dispatch](./docs/LOGIC.md#dispatch) | Ability decides who qualifies, then spare quota, then cost ÷ chance of success. The same facts give the same decision |
 | [Waiting](./docs/LOGIC.md#waits) | There are only six reasons. A wait nobody can explain is treated as a fault |
 | [Quota](./docs/LOGIC.md#quota) | Use is spread over the time to each reset, and the strongest models are kept for hard work. If nothing is worth doing, leftover quota is fine |
@@ -67,9 +67,11 @@ They are more mature in other ways. You can install them today, they support mor
 
 <a id="status"></a>
 
-## Where it stands
+## Acceptance progress
 
-**28 December 2026.** A party that did not build the system checked 27 acceptance items: **14 passed, 2 failed and 11 lack evidence**. Five of the 14 passed only in isolation or in replays. [Item by item](./docs/ROADMAP.md#acceptance)
+Independent review of 27 items on 28 December 2026 at 23:42 Beijing time. **13 passed, 3 failed, 11 lack evidence**. 4 of the 13 passed only in isolation or in replays. [Item by item](./docs/ROADMAP.md#acceptance) · [Why 3 failed](./docs/ROADMAP.md#gaps)
+
+For example, during review you add “Also try exporting to `My Photos/`.” In a simulation, Butler saved the message but neither the developer nor the reviewer saw the new condition.
 
 The three most important proofs are still missing:
 

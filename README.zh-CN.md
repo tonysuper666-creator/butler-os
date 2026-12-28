@@ -2,7 +2,7 @@
 
 **你说一句需求，AI 团队接着做。** Butler OS 协调不同模型和多台电脑。目标是让团队自己规划、开发、独立验收、发布，再确认问题真的解决。即使关掉所有聊天窗口，工作也应该继续。
 
-[完整逻辑](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh) · [和同类项目比](#compare) · [今天做到哪里](#status) · [界面演示](https://tonysuper666-creator.github.io/butler-os/?lang=zh#cockpit) · [English](./README.md)
+[完整逻辑](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh) · [和同类项目比](#compare) · [验收进展](#status) · [界面演示](https://tonysuper666-creator.github.io/butler-os/?lang=zh#cockpit) · [English](./README.md)
 
 如果任务都做完了，你遇到的问题还在，团队该停吗？[看它怎样决定下一步](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#goal)。再试试[连续三人中断，谁接手、谁来验](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#lost)。
 
@@ -31,7 +31,7 @@
 |:---|:---|
 | [目标在任务之上](./docs/LOGIC.zh-CN.md#goals) | 任务全部关闭，不代表目标达到。每个目标随时能回答：想要什么、做到哪里、凭什么、差距、下一步、谁负责、为什么没动、哪件事要你定 |
 | [角色与分工](./docs/LOGIC.zh-CN.md#roles) | 程序负责时间、额度、冲突和凭据，模型负责理解、取舍和方案。岗位认能力，不认某个模型或窗口 |
-| [你的话](./docs/LOGIC.zh-CN.md#words) | 聊天不等于派活。由你的话产生的任务，第一条验收标准就是原话 |
+| [你的话](./docs/LOGIC.zh-CN.md#words) | 闲聊不会派活。建任务时，应把你的原话列为第一条验收标准 |
 | [派单](./docs/LOGIC.zh-CN.md#dispatch) | 先看谁合格，再看哪家额度富余，然后比较成本 ÷ 做成的机会。同样的事实得到同样的决定 |
 | [等待](./docs/LOGIC.zh-CN.md#waits) | 只有六种理由。说不出原因的等待按故障处理 |
 | [额度](./docs/LOGIC.zh-CN.md#quota) | 按距重置的时间匀速使用，最强的模型留给困难任务。没有值得做的事，剩下也可以 |
@@ -67,9 +67,11 @@
 
 <a id="status"></a>
 
-## 今天做到哪里
+## 验收进展
 
-**2026 年 12 月 28 日。** 27 项验收由没有参与实现的一方核对：**14 项通过，2 项没过，11 项缺证据**。通过的里面有 5 项只在隔离环境或历史回放中验证。[逐项结果](./docs/ROADMAP.zh-CN.md#acceptance)
+2026 年 12 月 28 日 23:42（北京时间），独立核对 27 项验收结果。**13 项通过，3 项没过，11 项缺证据**。通过的 13 项中，4 项只在隔离环境或历史回放中验证。[逐项结果](./docs/ROADMAP.zh-CN.md#acceptance) · [为什么有 3 项没过](./docs/ROADMAP.zh-CN.md#gaps)
+
+例如，验收时补一句「也试试导出到 `My Photos/`」。在模拟中，管家记下了这句话，开发者和验收人却都没收到这个条件。
 
 三项最重要的证明仍然欠缺：
 

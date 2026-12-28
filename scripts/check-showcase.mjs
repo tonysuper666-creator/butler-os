@@ -45,7 +45,9 @@ assert(!/\b\w*fetch\s*\(/i.test(demo), "The demo API must never forward requests
 const repo = "https://github.com/tonysuper666-creator/butler-os";
 const repoLink = '<a href="' + repo + '" target="_blank" rel="noreferrer noopener">GitHub</a>';
 const sourcesLink = '<a id="sources" href="' + repo + '/blob/main/docs/COMPARISON.md" target="_blank" rel="noreferrer noopener">Sources</a>';
-const local = { ...files, "index.html": html.replace(repoLink, ""), "logic.html": logic.replace(repoLink, "").replace(sourcesLink, "") };
+const gapsLink = '<a id="gaps" href="' + repo + '/blob/main/docs/ROADMAP.md#gaps" target="_blank" rel="noreferrer noopener">See the gaps</a>';
+assert(logic.includes(gapsLink), "Missing roadmap gaps link");
+const local = { ...files, "index.html": html.replace(repoLink, ""), "logic.html": logic.replace(repoLink, "").replace(sourcesLink, "").replace(gapsLink, "") };
 const url = /\b(?:https?|wss?|ftp|file|mailto|javascript):|(?<!\\)\/\/[\w.\[]/i;
 const network = /@import\b|\b(?:sendBeacon|serviceWorker|window\.open|location\.(?:assign|replace|href)|new\s+(?:SharedWorker|Worker|WebSocket|XMLHttpRequest))\b/i;
 for (const name of names) {
@@ -77,6 +79,36 @@ assert(app.includes('$("showcase-mode").textContent = tr("离线演示", "Offlin
 
 assert(files["logic.js"].includes("The seats and jobs in the scenes are fictional.") &&
   files["logic.js"].includes("场景中的工位和任务均为虚构。"), "Missing disclosure on the logic page");
+
+// Read the public verdicts without executing any page code.
+const proof = JSON.parse(files["logic.js"].match(/const PROOF = (\{[^}]+\});/)?.[1] ?? "null");
+const items = (prefix, n) => Array.from({ length: n }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
+const ids = [...items("R", 12), ...items("S", 15)];
+const read = path => decode.decode(readFileSync(path)).replaceAll("**", "");
+const verdicts = new Map();
+for (const zh of [false, true]) {
+  const suffix = zh ? ".zh-CN.md" : ".md";
+  const roadmap = read("docs/ROADMAP" + suffix);
+  assert(roadmap.includes('<a id="gaps"></a>'), "Missing gaps anchor in ROADMAP" + suffix);
+  const labels = zh ? ["通过", "通过，仅隔离或回放", "没过", "缺证据"]
+    : ["Passed", "Passed in isolation or replay only", "Failed", "No proof yet"];
+  const rows = [...roadmap.matchAll(/^\| ([RS]\d+) \|.*\| ([^|]+) \|$/gm)];
+  assert.deepEqual(rows.map(m => m[1]).sort(), ids, "Missing or duplicate acceptance item in ROADMAP" + suffix);
+  for (const [, id, label] of rows) {
+    const result = labels.indexOf(label);
+    assert(result >= 0, "Unknown verdict for " + id);
+    if (zh) assert.equal(result, verdicts.get(id), "Translation mismatch for " + id);
+    else verdicts.set(id, result);
+  }
+  const count = code => [...verdicts.values()].filter(v => v === code).length;
+  const ok = count(0) + count(1), no = count(2), open = count(3), replay = count(1);
+  assert.deepEqual(proof, { ok, no, open, replay }, "Logic page and ROADMAP disagree");
+  const summary = zh ? `${ok} 项通过，${no} 项没过，${open} 项缺证据。通过的 ${ok} 项中，${replay} 项`
+    : `${ok} passed, ${no} failed, ${open} lack evidence. ${replay} of the ${ok}`;
+  for (const name of ["README", "docs/LOGIC", "docs/ROADMAP"]) {
+    assert(read(name + suffix).includes(summary), "Incorrect acceptance summary in " + name + suffix);
+  }
+}
 
 if (stage) {
   // Never merge into an existing output directory or re-read unchecked bytes.
