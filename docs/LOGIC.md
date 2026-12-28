@@ -34,8 +34,8 @@ You say what you want. The team turns it into something you can use, then keeps 
 | Capture | Butler | Your words are in the ledger and you have a reply | A broken sync raises an alarm and missed words are collected by another route | Running. Entries sometimes lag, and a long conversation once lost a message |
 | Plan | Project lead | The task states its result, evidence, files, prerequisites and difficulty | Another lead takes over. You do not repeat yourself | Running. Good ideas still often come from a lead model in chat |
 | Dispatch | Program | The seat confirms it started. A reservation does not count | The reason for waiting is recorded, with what would end it | Running |
-| Build | A seat | It hands back the result, commit, evidence and anything unfinished | A stronger seat, then a new approach, then a stop | Running |
-| Review | Another seat | Each requirement has a verdict on that commit. Anything not run is marked untested | It goes back with the failing item and steps to reproduce | Running. Some work is reviewed more than once |
+| Build | A seat | It hands back the result, commit, evidence and anything unfinished | A higher ability bar, then a new approach, then a stop | Running |
+| Review | Another seat | Every requirement is checked on that commit. Anything not run is marked untested | It goes back with the failing item and steps to reproduce | Running. Some work is reviewed more than once |
 | Release | Program, with named signers | The package fetched from the users' update channel is the one that was tested | It rolls back. One blocked platform does not hold up the others | Partial. A stuck release can still need a person |
 | Verify | Project lead | There is evidence that the original problem is gone | Back to planning for another task | Partial. Most releases are confirmed only as far as the channel |
 | Continue or stop | Project lead | Every criterion has evidence, so work stops | A gap wakes the lead to open the next task | Partial. One case of returning to an older build does not wake it yet |
@@ -117,8 +117,8 @@ Each round follows a fixed order. The same facts always give the same decision.
 
 1. **Can it be done?** Tools, permissions, devices and ability scores must fit. An author cannot review their own change.
 2. **What goes first?** The most valuable work. A task that blocks another inherits that task's value. Releases and leads come first. One slot in three goes to the started task that has waited longest, so nothing waits forever.
-3. **Who does it?** The qualified seat with the lowest total cost: cost per attempt divided by the chance of success, with rework counted.
-4. **Quota pace.** Providers used too fast move back. Providers with quota to spare before a reset move forward.
+3. **Who does it?** Qualified seats are compared in order: spare quota, subscription before pay-as-you-go, then cost per attempt divided by the chance of success, with rework counted. If nobody qualifies, the strongest free seat steps in and the gap is recorded.
+4. **Quota pace.** Providers with quota to spare before a reset move forward. Providers used too fast move back.
 5. **One last check.** Room, permissions and commits can change between the decision and the action.
 
 Work is divided according to its natural shape: one person, several people, competing proposals, design before code, a script, or not at all. It is never split just to fill slots. Building must stay in step with the capacity to review, merge and sign.
@@ -187,7 +187,7 @@ The environment counts too. The same model can perform differently with other to
 - Risk sets the depth. A wording change needs a look at the diff, an ordinary feature must be run, and a high-risk change must also prove it can be undone.
 - Signing keys, payments and deleting user data need two non-authors, each running it themselves, on different model families.
 
-**Running.**
+**Running.** Per-item verdicts are part of the instructions; the program itself checks only the overall one. Changes to the written rules are approved by you and skip this step.
 
 <a id="recovery"></a>
 
@@ -197,7 +197,7 @@ Two things are kept apart: **the work failed**, and **the channel broke**.
 
 | What happened | Response |
 |:---|:---|
-| First failure | A stronger seat, with the reason attached |
+| First failure | The ability bar goes up one level, with the reason attached. A seat that could not do it is replaced; work sent back by a reviewer may return to its author |
 | Second failure | Coding stops and planning starts again |
 | The new plan also fails twice | It stops and returns to the goal: continue, settle for less or drop it |
 | The same problem is rejected three times | It stops, whatever the approach |

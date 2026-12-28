@@ -4,7 +4,7 @@
 
 [The full logic](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en) · [How it differs](#compare) · [Where it stands](#status) · [Interface demo](https://tonysuper666-creator.github.io/butler-os/?lang=en#cockpit) · [简体中文](./README.zh-CN.md)
 
-Many tools let a group of AI agents write code at once. A person still splits the work, watches progress, chases merges and confirms the release. Butler OS is meant to take that over too. You say what you want. The team plans, builds, reviews and releases it, then confirms the problem is really gone. While the goal is unmet it carries on. Once it is met it stops. Closing every chat window does not stop the work.
+Many tools already let a group of AI agents write code at once. Butler OS is meant to cover the whole trip. You say what you want. The team plans, builds, independently reviews and releases it, then confirms the problem is really gone. While the goal is unmet it carries on. Once it is met it stops. Closing every chat window should not stop the work.
 
 <a id="loop"></a>
 
@@ -17,8 +17,8 @@ Many tools let a group of AI agents write code at once. A person still splits th
 | **Capture** | Your words are in the ledger and you have a reply | A broken sync raises an alarm, and missed words are collected by another route |
 | **Plan** | The task states its result, evidence, files, prerequisites and difficulty | Another lead takes over. You do not repeat yourself |
 | **Dispatch** | The seat confirms it started. A reservation does not count | The reason for waiting is recorded with what would end it |
-| **Build** | It hands back the result, commit, evidence and anything unfinished | First a stronger seat, then another approach, then a stop |
-| **Review** | Another seat gives a verdict on every requirement for that commit. Anything not run is marked untested | It goes back with the failing item and steps to reproduce |
+| **Build** | It hands back the result, commit, evidence and anything unfinished | First a higher ability bar, then another approach, then a stop |
+| **Review** | Another seat checks every requirement on that commit. Anything not run is marked untested | It goes back with the failing item and steps to reproduce |
 | **Release** | The package fetched from the users' update channel is the one that was tested | It rolls back. One blocked platform does not hold up the others |
 | **Verify** | There is evidence that the original problem is gone | Back to planning for another task |
 | **Continue or stop** | Once every criterion has evidence, work stops, however much quota is left | A gap in the goal wakes the lead to open the next task |
@@ -32,11 +32,11 @@ Merged, packaged, published, available to users and actually fixed are five diff
 | [Goals above tasks](./docs/LOGIC.md#goals) | Closing every task does not mean the goal is met. A goal can always answer: what we want, what is true, the evidence, the gap, the next step, the owner, why it is not moving and what needs you |
 | [Roles](./docs/LOGIC.md#roles) | The program handles time, quota, conflicts and proof. Models handle understanding, trade-offs and approach. A post asks for ability, not for a particular model or window |
 | [Your words](./docs/LOGIC.md#words) | A chat is not an order. When your words lead to a task, your own sentence is its first acceptance criterion |
-| [Dispatch](./docs/LOGIC.md#dispatch) | Ability decides who qualifies, then cost ÷ chance of success. The same facts give the same decision |
+| [Dispatch](./docs/LOGIC.md#dispatch) | Ability decides who qualifies, then spare quota, then cost ÷ chance of success. The same facts give the same decision |
 | [Waiting](./docs/LOGIC.md#waits) | There are only six reasons. A wait nobody can explain is treated as a fault |
 | [Quota](./docs/LOGIC.md#quota) | Use is spread over the time to each reset, and the strongest models are kept for hard work. If nothing is worth doing, leftover quota is fine |
 | [Choosing models](./docs/LOGIC.md#models) | Public results decide who qualifies. Our own reviewed results decide the order |
-| [Independent review](./docs/LOGIC.md#review) | It cannot be turned off, and authors cannot review themselves. Keys, payments and deleting user data need two non-authors, each running it |
+| [Independent review](./docs/LOGIC.md#review) | There is no switch to turn it off, and authors cannot review themselves. Keys, payments and deleting user data need two non-authors, each running it |
 | [Failure and recovery](./docs/LOGIC.md#recovery) | Two failures bring a new plan. A lost channel is not a failure: another provider carries on |
 | [Machines](./docs/LOGIC.md#machines) | Measured load decides how much runs. When you use a machine, the team gives way |
 | [Release](./docs/LOGIC.md#release) | Updates are tested the way users receive them. A new package is tested again, and the way back is ready first |
@@ -56,12 +56,12 @@ We read the code and documentation of Paperclip, Gas Town, Agent Orchestrator an
 
 | Question | The four projects | Butler OS |
 |:---|:---|:---|
-| **What counts as done** | Mostly a merge, or whatever the workflow defines | Fetched from the users' update channel and matched, then the original problem confirmed gone (partial) |
-| **After every task closes** | A completion notice, or a judgement by an optional watchdog or daily routine | The goal exists apart from its tasks. A gap opens the next one. Full evidence stops the work (partial) |
-| **Who gets the work** | A person or lead model assigns it, or it queues by priority and age | Among those who qualify, the lowest cost ÷ chance of success. Anyone can recompute it (running) |
-| **How quota is used** | Usage and reset times are read. At the limit it waits, stops or changes account | Spread evenly across providers. Those ahead give way, those behind go first (running) |
-| **Independent review** | It can be configured, and can be off | Always required, never off, with one verdict per requirement (running) |
-| **Repeated failure** | A limited number of retries, then a person or lead model | Two failures bring a new plan. The same problem rejected three times stops the task, whatever the approach (running) |
+| **What counts as done** | Mostly a merge, or whatever the workflow defines | Fetched from the users' update channel and matched to what was tested, then the original problem confirmed gone (partial) |
+| **After every task closes** | A completion notice, more polling, or an optional watchdog or standing-objective mode that looks for more work | The goal carries its own criteria, apart from its tasks. A gap opens the next one. Full evidence stops the work (partial) |
+| **Who gets the work** | A person or lead model assigns it, or it queues by priority and age | Ability decides who qualifies, then spare quota, then cost ÷ chance of success. The same facts give the same decision (running) |
+| **How quota is used** | All read quota or rate-limit data. Most wait, stop or change account near or at the limit | Spread evenly across providers. Those ahead give way, those behind go first (running) |
+| **Independent review** | It can be configured, and can be off | Required for every task that goes through dispatch, with no switch to turn it off. Authors are excluded and a verdict covers one commit (running) |
+| **Repeated failure** | Some cap retries and escalate. Others keep retrying or return the work to the same agent | Two failures bring a new plan. The same problem rejected three times stops the task, whatever the approach (running) |
 
 They are more mature in other ways. You can install them today, they support more agents, and their desktop, mobile, permission and merge-queue features are more complete. [Sources for each point, and their strengths](./docs/COMPARISON.md)
 
