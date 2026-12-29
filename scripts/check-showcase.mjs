@@ -109,7 +109,7 @@ for (const zh of [false, true]) {
   const suffix = zh ? ".zh-CN.md" : ".md";
   const updates = "docs/UPDATES" + suffix;
   assert.equal(read(updates).split('<a id="starts"></a>').length, 2, "Expected one task start section in " + updates);
-  assert(read("README" + suffix).includes("](./" + updates + "#starts)"), "Missing run report in README" + suffix);
+  const intro = read("README" + suffix).split("](./" + updates + "#starts)")[0].split("[").at(-1);
   const report = "https://tonysuper666-creator.github.io/butler-os/logic.html?lang=" + (zh ? "zh" : "en") + "#timing";
   for (const doc of [updates, "README" + suffix]) assert(read(doc).includes("](" + report + ")"), "Missing comparison in " + doc);
   // Each row in both update logs must match the interactive chart, including the original groups.
@@ -122,6 +122,10 @@ for (const zh of [false, true]) {
     const i = index % windows.hours.length, view = Math.floor(index / windows.hours.length);
     const sum = fn => views[view].reduce((n, group) => n + fn(group), 0);
     const size = sum(g => g.size), closed = sum(g => g.rows[i][0]), dropped = sum(g => g.rows[i][1]);
+    if (!view && i === windows.hours.length - 1) {
+      assert.deepEqual(intro.match(/\d+/g)?.map(Number),
+        [size, windows.hours[i], sum(g => g.rows[i][2]), sum(g => g.rows[i][3]), closed], "Check the latest counts in README" + suffix);
+    }
     const group = ["", "&group=verified", "&group=unknown"][view];
     if (!i) assert(match[1].endsWith(" " + size + "](" + report.replace("#", group + "#") + ")"), updates);
     else assert.equal(match[1], "");
