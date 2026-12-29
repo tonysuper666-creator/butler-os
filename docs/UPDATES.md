@@ -50,16 +50,19 @@ At 06:33 UTC that day, 24 of the 38 tasks still awaited their first assignment. 
 
 <a id="starts"></a>
 
-#### How many tasks started within four hours of registration?
+#### December 29 — 16 verified starts and 6 closures within four hours
 
-**Across the two products, we verified that 16 of these 38 tasks started within four hours.** Work began within four hours on all 12 tasks registered before 05:00 UTC and on 4 of the 26 registered from 05:00 onward. Each dot represents one task. Filled dots show verified starts.
+Forty assignments went unconfirmed for the first four hours. Of these, 38 later became new task cards. Two were added to existing cards without creating new ones or restarting the clock. Each new card’s four-hour window began when its creation was first confirmed. Only 16 of 38 had a verified start, requiring a matching task and run ID plus a recorded start time.
+
+Of the cards whose creation was confirmed before 05:00 UTC, 12 of 12 had verified starts. From 05:00 UTC onward, the figure was 4 of 26. The data don’t explain the gap.
+
+By the end of their respective windows, 6 of the 16 had closed, 1 was withdrawn and 9 remained open. Of the other 22, 20 remained open and 2 were withdrawn. Missing records don’t rule out a start. Closure alone doesn’t prove delivery to users.
 
 ![Tasks with recorded starts out of all tasks registered in each UTC hour. 01:00 3/3, 02:00 3/3, 03:00 5/5, 04:00 1/1, 05:00 3/17, 06:00 1/9](./images/task-starts.svg)
 
-- Of the 16 tasks that started, 6 closed, one was withdrawn and 9 were still open at the end of their respective windows.
-- Of the other 22 tasks, two were withdrawn and 20 remained open without a verified start.
+**After eight hours, the same 16 tasks still accounted for every verified start.** One more of those tasks closed. One task without a verified start was withdrawn. In all, 7 had closed, 4 had been withdrawn and 27 remained open. We used each card’s own registration time across both products and checked the records at 10:15 and 14:15 UTC on 29 December.
 
-We checked the records at 10:15 UTC on 29 December. For the decision table, the clock starts when the lead makes a decision. For this chart, it starts when the team registers a task. Neither of the two additions reset the clock. We required a run linked to the task and an actual start time. Four hours is a comparison window. We check separately whether the results reached users.
+[Compare four and eight hours](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#timing) · [简体中文](./UPDATES.zh-CN.md#starts)
 
 [Day 1 report](#dec-28) · [Acceptance progress](../README.md#status)
 

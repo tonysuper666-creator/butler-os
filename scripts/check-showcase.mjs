@@ -89,12 +89,25 @@ const proof = JSON.parse(files["logic.js"].match(/const PROOF = (\{[^}]+\});/)?.
 const items = (prefix, n) => Array.from({ length: n }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
 const ids = [...items("R", 12), ...items("S", 15)];
 const read = path => decode.decode(readFileSync(path)).replaceAll("**", "");
+// Reconcile the two observations with the original registration-hour chart.
+const windows = JSON.parse(files["logic.js"].match(/const WINDOWS = (\{[^\n]+\});/)?.[1] ?? "null");
+const chart = read("docs/images/task-starts.svg");
+assert.deepEqual(windows.hours, [4, 8]);
+for (const [group, mark] of [[windows.verified, "started"], [windows.unknown, "unconfirmed"]]) {
+  assert.equal(group.size, chart.split('<use href="#' + mark + '"').length - 1);
+  assert.equal(group.rows.length, windows.hours.length);
+  for (const pair of group.rows) {
+    assert(pair.length === 2 && pair.every(n => Number.isInteger(n) && n >= 0) && pair[0] + pair[1] <= group.size);
+  }
+}
 const verdicts = new Map();
 for (const zh of [false, true]) {
   const suffix = zh ? ".zh-CN.md" : ".md";
   const updates = "docs/UPDATES" + suffix;
   assert.equal(read(updates).split('<a id="starts"></a>').length, 2, "Expected one task start section in " + updates);
   assert(read("README" + suffix).includes("](./" + updates + "#starts)"), "Missing run report in README" + suffix);
+  const report = "https://tonysuper666-creator.github.io/butler-os/logic.html?lang=" + (zh ? "zh" : "en") + "#timing";
+  for (const doc of [updates, "README" + suffix]) assert(read(doc).includes("](" + report + ")"), "Missing comparison in " + doc);
   const roadmap = read("docs/ROADMAP" + suffix);
   const labels = zh ? ["通过", "通过，仅隔离或回放", "没过", "缺证据"]
     : ["Passed", "Passed in isolation or replay only", "Failed", "No proof yet"];
