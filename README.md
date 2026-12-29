@@ -81,7 +81,9 @@ The three most important proofs are still missing:
 2. The team recovers by itself from lost dispatches, expired logins, failed checks and full machines.
 3. Every chat window stays closed for a whole night, and real results are there in the morning.
 
-"Running" means used every day. "Partial" means in daily use with known gaps. [Recent operating figures and how they were counted](./docs/UPDATES.md#dec-28)
+"Running" means used every day. "Partial" means in daily use with known gaps.
+
+The share of engineering tasks closed within four hours rose from 53.8% to 56.8%. The count fell from **84 to 42**. [Compare the two days, starting before tickets were created](./docs/UPDATES.md#two-days)
 
 ## Interface demo
 

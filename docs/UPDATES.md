@@ -8,6 +8,38 @@ Updates from the private Butler service distinguish operating records, isolated 
 
 ## 29 December 2026
 
+<a id="two-days"></a>
+
+### A higher completion rate, half as many tasks closed
+
+**New engineering tasks fell from 156 to 74.** Starting the clock when a ticket exists leaves out work that stalled before it got one.
+
+| Engineering tasks | Day 1 | Day 2 |
+|:---|---:|---:|
+| Confirmed new tasks | 156 | 74 |
+| Of those, merged into the main branch | 96 | 45 |
+| Of those, approved before merge by a non-author on the same revision | 95 | 45 |
+| Of those, also closed | **84** | **42** |
+| Share of all new tasks | 53.8% | 56.8% |
+
+We followed each new backend, dashboard and machine management task for four hours from confirmed creation. One merge on day 1 lacked a verifiable review record. Of the closed tasks, 46 on day 1 and 20 on day 2 directly cited material from a chat model. Others may also have involved help. Verifying delivery still requires checking the running version or the user's update channel.
+
+#### What happened before a ticket existed?
+
+We widened the scope to all work across two products and followed each lead's decision for four hours. This table counts decisions. Several can add work to the same task.
+
+| Decisions to open or extend a task | Day 1 | Day 2 |
+|:---|---:|---:|
+| Total | 315 | 220 |
+| Opened a new task | 273 | 145 |
+| Added to an existing task | 41 | 35 |
+| Withdrawn | 1 | 0 |
+| No confirmed outcome within four hours | **0** | **40** |
+
+Of those 40 decisions, 35 had a recorded platform rate limit. They could still have succeeded later. The volume and mix of work changed across the two days. These figures alone cannot tell us whether the team got faster or how much of the decline came from rate limits.
+
+We grouped decisions by when the lead made them. The two 24-hour windows began at 21:31 UTC on 26 and 27 December 2026. Records run through 01:31 UTC on 29 December. [Day 1 report](#dec-28) · [Acceptance progress](../README.md#status)
+
 ### Recheck at 02:24 Beijing time
 
 A rollback alerted the lead again. When two chat models forwarded an identical request while the task was open, the team kept the original review. We verified both fixes in isolation on the running version. [Replay results and limits](./ROADMAP.md#rechecked)
