@@ -36,9 +36,19 @@ We widened the scope to all work across two products and followed each lead's de
 | Withdrawn | 1 | 0 |
 | No confirmed outcome within four hours | **0** | **40** |
 
-Of those 40 decisions, 35 had a recorded platform rate limit. They could still have succeeded later. The volume and mix of work changed across the two days. These figures alone cannot tell us whether the team got faster or how much of the decline came from rate limits.
+Of those 40 decisions, 35 had a recorded platform rate limit. The volume and mix of work changed across the two days. These figures alone cannot tell us whether the team got faster or how much of the decline came from rate limits.
 
-We grouped decisions by when the lead made them. The two 24-hour windows began at 21:31 UTC on 26 and 27 December 2026. Records run through 01:31 UTC on 29 December. [Day 1 report](#dec-28) · [Acceptance progress](../README.md#status)
+We grouped decisions by when the lead made them. The two 24-hour windows began at 21:31 UTC on 26 and 27 December 2026. Both tables use records through 01:31 UTC on 29 December.
+
+<a id="follow-up"></a>
+
+#### What happened to the 40 unconfirmed decisions?
+
+**All 40 eventually had a matching task. The median time from decision to confirmation was about 12 hours and 42 minutes.** We traced each decision by its original ID. The team opened 38 tasks and added the other two requests to two of those tasks. The last confirmation arrived at 06:15 UTC on 29 December. The table above keeps the original four-hour results.
+
+At 06:33 UTC that day, 24 of the 38 tasks still awaited their first assignment. The other 14 had run IDs. Five had closed, one was withdrawn and eight were in development, review or merge. A run ID can refer to queued work. To verify delivery, we still need to check the running version or the update channel for each product.
+
+[Day 1 report](#dec-28) · [Acceptance progress](../README.md#status)
 
 ### Recheck at 02:24 Beijing time
 
