@@ -10,7 +10,7 @@ Updates from the private Butler service distinguish operating records, isolated 
 
 <a id="two-days"></a>
 
-### A higher completion rate, half as many tasks closed
+### Half as many tasks passed independent review, merged and closed in four hours
 
 **New engineering tasks fell from 156 to 74.** Starting the clock when a ticket exists leaves out work that stalled before it got one.
 
@@ -22,7 +22,7 @@ Updates from the private Butler service distinguish operating records, isolated 
 | Of those, also closed | **84** | **42** |
 | Share of all new tasks | 53.8% | 56.8% |
 
-We followed each new backend, dashboard and machine management task for four hours from confirmed creation. One merge on day 1 lacked a verifiable review record. Of the closed tasks, 46 on day 1 and 20 on day 2 directly cited material from a chat model. Others may also have involved help. Verifying delivery still requires checking the running version or the user's update channel.
+We followed each new backend, dashboard and machine management task for four hours from confirmed creation. One merge on day 1 lacked a verifiable review record. Among tasks that met all three conditions, 46 of 84 on day 1 and 20 of 42 on day 2 directly cited material from a chat model. Others may also have involved help. Verifying delivery still requires checking the running version or the user's update channel.
 
 #### What happened before a ticket existed?
 
