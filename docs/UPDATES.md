@@ -48,6 +48,19 @@ We grouped decisions by when the lead made them. The two 24-hour windows began a
 
 At 06:33 UTC that day, 24 of the 38 tasks still awaited their first assignment. The other 14 had run IDs. Five had closed, one was withdrawn and eight were in development, review or merge. A run ID can refer to queued work. To verify delivery, we still need to check the running version or the update channel for each product.
 
+<a id="starts"></a>
+
+#### How many tasks started within four hours of registration?
+
+**We verified work had begun on 16 of the 38 tasks.** Work began within four hours on all 12 tasks registered before 05:00 UTC and on 4 of the 26 registered from 05:00 onward. Each dot represents one task. Filled dots show verified starts.
+
+![Tasks with recorded starts out of all tasks registered in each UTC hour. 01:00 3/3, 02:00 3/3, 03:00 5/5, 04:00 1/1, 05:00 3/17, 06:00 1/9](./images/task-starts.svg)
+
+- Of the 16 tasks that started, 6 closed, one was withdrawn and 9 were still open at the end of their respective windows.
+- Of the other 22 tasks, two were withdrawn and 20 remained open without a verified start.
+
+We checked the records at 10:15 UTC on 29 December. The earlier table starts the clock at the decision. Here it starts at registration. Neither of the two additions reset the clock. We required a run linked to the task and an actual start time. Four hours is a comparison window. We check separately whether the results reached users.
+
 [Day 1 report](#dec-28) · [Acceptance progress](../README.md#status)
 
 ### Recheck at 02:24 Beijing time
