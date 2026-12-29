@@ -46,7 +46,7 @@ We grouped decisions by when the lead made them. The two 24-hour windows began a
 
 **All 40 eventually had a matching task. The median time from decision to confirmation was about 12 hours and 42 minutes.** We traced each decision by its original ID. The team opened 38 tasks and added the other two requests to two of those tasks. The last confirmation arrived at 06:15 UTC on 29 December. The table above keeps the original four-hour results.
 
-At 06:33 UTC that day, 24 of the 38 tasks still awaited their first assignment. The other 14 had run IDs. Five had closed, one was withdrawn and eight were in development, review or merge. A run ID can refer to queued work. Verifying delivery still requires checking the running version and the update channel.
+At 06:33 UTC that day, 24 of the 38 tasks still awaited their first assignment. The other 14 had run IDs. Five had closed, one was withdrawn and eight were in development, review or merge. A run ID can refer to queued work. To verify delivery, we still need to check the running version or the update channel for each product.
 
 [Day 1 report](#dec-28) · [Acceptance progress](../README.md#status)
 
