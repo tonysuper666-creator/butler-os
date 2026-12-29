@@ -1,7 +1,8 @@
 "use strict";
 // Renders the logic page. The decisions come from logic-data.js, which core/decide.py produced.
 (() => {
-  const asked = new URLSearchParams(location.search).get("lang");
+  const params = new URLSearchParams(location.search);
+  const asked = params.get("lang");
   const zh = asked ? asked === "zh" : /^zh\b/i.test(navigator.language || "");
   const t = pair => pair[zh ? 0 : 1];
   const $ = id => document.getElementById(id);
@@ -171,7 +172,7 @@
     });
     $("examples").append(link);
   }
-  for (const [href, label, inner] of [["#loop", ["流程", "Loop"], 1], ["#compare", ["对比", "Compared"], 1], ["#trouble", ["异常", "Faults"], 1], ["#rules", ["规则", "Rules"], 1],
+  for (const [href, label, inner] of [["#loop", ["流程", "Loop"], 1], ["#timing", ["实测", "Report"], 1], ["#compare", ["对比", "Compared"], 1], ["#trouble", ["异常", "Faults"], 1], ["#rules", ["规则", "Rules"], 1],
     [$("home").href, ["界面演示", "Demo"]]]) {
     const link = el("a", inner ? "inner" : "", t(label));
     if (inner) routes.set(href, null);
@@ -182,8 +183,65 @@
   const language = el("a", "", t(["English", "中文"]));
   $("nav").append(language);
   const syncLanguage = () => {
-    language.href = "logic.html?lang=" + (zh ? "en" : "zh") + (routes.has(location.hash) ? location.hash : "");
+    const active = $("cohorts").querySelector('[aria-pressed="true"]')?.value;
+    const filter = active && active !== "all" ? "&group=" + active : "";
+    language.href = "logic.html?lang=" + (zh ? "en" : "zh") + filter + (routes.has(location.hash) ? location.hash : "");
   };
+
+  // The two observations refer to the same tasks. Each pair is [closed, withdrawn].
+  const WINDOWS = {"hours":[4,8],"verified":{"size":16,"rows":[[6,1],[7,1]]},"unknown":{"size":22,"rows":[[0,2],[0,3]]}};
+  const groups = [WINDOWS.verified, WINDOWS.unknown];
+  const groupSize = selected => selected.reduce((sum, group) => sum + group.size, 0);
+  $("timing-date").textContent = t(["实际记录 · 2026 年 12 月 29 日", "Run report · 29 December 2026"]);
+  $("timing-title").textContent = t(["八小时后，能核实开工的仍是 16 张", "Still 16 verified starts after eight hours"]);
+  $("timing-lead").textContent = t([
+    "跟踪同一批 38 张任务卡，每张从确认建单时算起。前四小时有开工记录的 16 张里，又有 1 张结单。另 22 张仍缺开工记录。",
+    "We tracked 38 tasks from the time each was registered. Of the 16 with a verified start in the first four hours, one more closed by hour eight. The other 22 still lacked a start record."
+  ]);
+  $("timing-note").textContent = t([
+    "每格一张卡，按状态分组。缺记录不能断定没开工。结单后还要核实用户能否用上。",
+    "Each mark represents a task, grouped by status. A missing record can hide a start. Delivery to users needs a separate check."
+  ]);
+  const filters = $("cohorts");
+  function showGroup(button, selected) {
+    for (const item of filters.children) item.setAttribute("aria-pressed", String(item === button));
+    syncLanguage();
+    const size = groupSize(selected);
+    const rows = WINDOWS.hours.map((hour, i) => {
+      const total = col => selected.reduce((sum, group) => sum + group.rows[i][col], 0);
+      const closed = total(0), withdrawn = total(1);
+      const row = el("div", "observation");
+      const heading = el("h3", "", t([`满 ${hour} 小时`, `After ${hour} hours`]));
+      const marks = el("div", "marks"), breakdown = el("ul");
+      marks.setAttribute("aria-hidden", "true");
+      for (const [state, count, label] of [
+        ["closed", closed, ["结单", "closed"]],
+        ["unfinished", size - closed - withdrawn, ["未结", "open"]],
+        ["withdrawn", withdrawn, ["撤下", "withdrawn"]],
+      ]) {
+        for (let j = 0; j < count; j++) marks.append(el("i", state));
+        breakdown.append(el("li", state, t([`${label[0]} ${count}`, `${count} ${label[1]}`])));
+      }
+      row.append(heading, marks, breakdown);
+      return row;
+    });
+    $("windows").replaceChildren(...rows);
+  }
+  const views = [
+    ["all", ["全部", "All"], groups],
+    ["verified", ["核实开工", "Verified starts"], [groups[0]]],
+    ["unknown", ["未核实", "Unverified"], [groups[1]]],
+  ];
+  for (const [key, label, selected] of views) {
+    const button = el("button", "", t(label) + " " + groupSize(selected));
+    button.value = key;
+    button.type = "button";
+    button.setAttribute("aria-controls", "windows");
+    button.addEventListener("click", () => showGroup(button, selected));
+    filters.append(button);
+  }
+  const initial = Math.max(0, views.findIndex(([key]) => key === params.get("group")));
+  showGroup(filters.children[initial], views[initial][2]);
 
   const proof = $("proof");
   const total = PROOF.ok + PROOF.no + PROOF.open;
@@ -317,7 +375,7 @@
     table.tBodies[0].append(line);
   }
   $("sources").textContent = t(["对比依据与各项目的长处", "Sources and strengths of each project"]);
-  $("starts").textContent = t(["运行记录 · 多少任务在四小时内开工？", "Run report · Starts within four hours"]);
+  $("starts").textContent = t(["按建单时刻看开工数 ↗", "See starts by registration hour ↗"]);
   if (zh) {
     for (const id of ["gaps", "sources", "starts"]) $(id).href = $(id).href.replace(".md", ".zh-CN.md");
   }
