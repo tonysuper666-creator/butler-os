@@ -12,18 +12,23 @@
 
 ## 完整流程
 
-![接收、规划、派单、开发、验收、发布、复核、继续或停止。目标没达到，回到规划。](./docs/images/loop-zh.svg)
+<p align="center">
+  <picture>
+    <source media="(max-width: 767px)" srcset="./docs/images/loop-mobile-zh.svg">
+    <img src="./docs/images/loop-zh.svg" alt="接收、规划、派单、开发、验收、发布、复核、继续或停止。目标没达到，回到规划。">
+  </picture>
+</p>
 
-| 步骤 | 怎样算完成 | 没成怎么办 |
-|:---|:---|:---|
-| **[接收](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-capture)** | 原话写进账本，你当场收到回应 | 同步中断时报警，从其他入口补收 |
-| **[规划](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-plan)** | 写成任务：结果、证据、文件范围、前置条件、难度 | 换另一位主管接着想，原话不用重说 |
-| **[派单](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-dispatch)** | 工位确认开工。只占位不算 | 写明等待原因和解除条件 |
-| **[开发](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-build)** | 交回结果、提交、证据和未完成的部分 | 先提高能力要求，再换做法，再停 |
-| **[验收](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-review)** | 另一个工位对同一提交逐条核对，没跑过的标「未验」 | 退回，写明哪一条、怎样复现 |
-| **[发布](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-release)** | 从用户更新的渠道取回安装包，核对就是验过的那一个 | 退回上一版。一个平台停住，其他平台继续 |
-| **[复核](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-verify)** | 有证据说明原来的问题消失 | 回到规划，开下一件任务 |
-| **[继续或停止](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-continue)** | 每条标准都有证据就停，即使还有额度 | 目标有缺口就唤醒主管，开下一件 |
+| 怎样算完成 | 没成怎么办 |
+|:---|:---|
+| **[接收](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-capture)**<br>原话写进账本，你当场收到回应 | 同步中断时报警，从其他入口补收 |
+| **[规划](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-plan)**<br>写成任务：结果、证据、文件范围、前置条件、难度 | 换另一位主管接着想，原话不用重说 |
+| **[派单](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-dispatch)**<br>工位确认开工。只占位不算 | 写明等待原因和解除条件 |
+| **[开发](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-build)**<br>交回结果、提交、证据和未完成的部分 | 先提高能力要求，再换做法，再停 |
+| **[验收](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-review)**<br>另一个工位对同一提交逐条核对，没跑过的标「未验」 | 退回，写明哪一条、怎样复现 |
+| **[发布](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-release)**<br>从用户更新的渠道取回安装包，核对就是验过的那一个 | 退回上一版。一个平台停住，其他平台继续 |
+| **[复核](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-verify)**<br>有证据说明原来的问题消失 | 回到规划，开下一件任务 |
+| **[继续或停止](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#step-continue)**<br>每条标准都有证据就停，即使还有额度 | 目标有缺口就唤醒主管，开下一件 |
 
 合并、打包、上渠道、用户能更新、问题真正解决，是五件不同的事，各要各的证据。
 
@@ -56,14 +61,14 @@
 
 我们读了 Paperclip、Gas Town、Agent Orchestrator 和 Symphony 在固定提交上的代码与文档。只做静态阅读，没有安装运行。括号里是 Butler OS 的现状。
 
-| 问题 | 四个同类项目 | Butler OS |
-|:---|:---|:---|
-| **怎样算完成** | 以合并为主要终点，或由工作流自行定义 | 从用户更新的渠道取回，核对就是验过的那一个，再确认原来的问题消失（部分） |
-| **任务全部关闭以后** | 通知完成、继续轮询，或由可选的看门狗、常设目标模式接着找下一件 | 目标带着验收标准，独立于任务。有缺口就开下一件，标准都有证据就停（部分） |
-| **派给谁** | 由人或带队的模型指派，或按优先级和时间排队 | 先看是否合格，再看哪家额度富余，然后比较成本 ÷ 做成的机会。同样的事实，得到同样的决定（在跑） |
-| **额度怎样用** | 都读取额度或限流信息，多数在接近或达到上限时等待、停止或换账号 | 多家供应商之间匀速使用，超前的让出，落后的先用（在跑） |
-| **独立验收** | 可以配置，也可以关闭 | 经过派单程序的任务都要，没有关闭的开关。作者被排除，结论绑定提交（在跑） |
-| **反复失败** | 有的限次重试后上交，有的持续重试或退回原来的 agent | 两次失败就重新规划。同一问题被退回三次就停，换做法也照样计数（在跑） |
+| 同类项目 | Butler OS |
+|:---|:---|
+| **怎样算完成**<br>以合并为主要终点，或由工作流自行定义 | 从用户更新的渠道取回，核对就是验过的那一个，再确认原来的问题消失（部分） |
+| **全部结单后**<br>通知完成、继续轮询，或由可选的看门狗、常设目标模式接着找下一件 | 目标带着验收标准，独立于任务。有缺口就开下一件，标准都有证据就停（部分） |
+| **派给谁**<br>由人或带队的模型指派，或按优先级和时间排队 | 先看是否合格，再看哪家额度富余，然后比较成本 ÷ 做成的机会。同样的事实，得到同样的决定（在跑） |
+| **额度怎样用**<br>都读取额度或限流信息，多数在接近或达到上限时等待、停止或换账号 | 多家供应商之间匀速使用，超前的让出，落后的先用（在跑） |
+| **独立验收**<br>可以配置，也可以关闭 | 经过派单程序的任务都要，没有关闭的开关。作者被排除，结论绑定提交（在跑） |
+| **反复失败**<br>有的限次重试后上交，有的持续重试或退回原来的 agent | 两次失败就重新规划。同一问题被退回三次就停，换做法也照样计数（在跑） |
 
 它们也有更成熟的地方：今天就能安装，支持的 agent 更多，桌面、手机、组织权限和合并队列更完整。[逐项出处和它们的长处](./docs/COMPARISON.zh-CN.md)
 
