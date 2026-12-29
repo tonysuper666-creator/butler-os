@@ -98,12 +98,14 @@
 
 「拾光」是虚构的相册应用。两张照片同名，由你决定怎样处理。选「保留两份」并确认，等你决定的事少了一件，团队还欠一次 Windows 实测。演示采用预设回复，刷新即可重来。
 
-<a href="https://tonysuper666-creator.github.io/butler-os/?lang=zh#cockpit">
-  <picture>
-    <source media="(max-width: 640px)" srcset="./docs/images/decision-zh.png">
-    <img src="./docs/images/daybook-zh.png" width="100%" alt="打开 Butler OS 演示，选择怎样处理两张同名照片。">
-  </picture>
-</a>
+<p align="center">
+  <a href="https://tonysuper666-creator.github.io/butler-os/?lang=zh#cockpit">
+    <picture>
+      <source media="(max-width: 767px)" srcset="./docs/images/decision-zh.png">
+      <img src="./docs/images/daybook-zh.png" alt="打开 Butler OS 演示，选择怎样处理两张同名照片。">
+    </picture>
+  </a>
+</p>
 
 <details>
 <summary>运行面板的总览、对话和额度页（虚构数据）</summary>
