@@ -105,6 +105,7 @@ footer { display:flex; justify-content:space-between; gap:20px; padding-block:18
 
 #timing { display:grid; grid-template-columns:minmax(0, 4fr) minmax(0, 5fr); align-items:center; gap:64px; }
 .dateline { margin-bottom:12px; font-size:14px; color:var(--ok); font-weight:600; }
+#cohort-label { margin-bottom:8px; font-size:14px; font-weight:600; }
 #cohorts { display:flex; gap:4px; padding:4px; background:var(--wash); border-radius:10px; width:fit-content; max-width:100%; }
 #cohorts button { padding:8px 14px; min-height:40px; border-radius:7px; line-height:1.35; text-align:center; font-size:14px; color:var(--muted); }
 #cohorts button:hover { color:var(--now); }
@@ -112,7 +113,8 @@ footer { display:flex; justify-content:space-between; gap:20px; padding-block:18
 .measure-plot { min-width:0; font-variant-numeric:tabular-nums; }
 .observation { margin-top:21px; display:grid; grid-template-columns:auto minmax(0,1fr); align-items:baseline; gap:8px 12px; }
 .observation h3 { font-size:15px; font-weight:600; }
-.observation ul { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:4px 18px; font-size:14px; }
+.observation .receipts { font-size:13px; color:var(--muted); text-align:right; }
+.observation ul { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:4px 18px; font-size:14px; }
 .observation li { display:flex; align-items:center; gap:6px; }
 .marks { grid-area:2 / 1 / 3 / -1; display:flex; gap:3px; }
 .marks i { flex:1; height:20px; border-radius:2px; }
@@ -129,7 +131,8 @@ footer { display:flex; justify-content:space-between; gap:20px; padding-block:18
   #cohorts button { padding:6px 7px; flex:auto; font-size:13px; }
   .observation { display:flex; flex-direction:column; align-items:stretch; }
   .marks { gap:2px; }
-  .observation ul { justify-content:flex-start; font-size:13px; gap:4px 14px; }
+  .observation .receipts { text-align:left; }
+  .observation ul { font-size:13px; gap:4px 14px; }
 }
 @media (forced-colors: active) {
   #cohorts button[aria-pressed="true"] { outline:2px solid ButtonText; }

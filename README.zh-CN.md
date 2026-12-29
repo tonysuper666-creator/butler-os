@@ -4,7 +4,7 @@
 
 [工作流程](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh) · [和同类项目比](#compare) · [验收进展](#status) · [界面演示](https://tonysuper666-creator.github.io/butler-os/?lang=zh#cockpit) · [English](./README.md)
 
-**12 月 29 日运行记录**　[38 张新单，4 小时内核实开工 16 张、结单 6 张](./docs/UPDATES.zh-CN.md#starts) · [对照第 4 和第 8 小时](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#timing)
+**12 月 29 日运行记录**　[38 张新单各自从确认建单起算，4 小时内核实开工 16 张，结单 6 张](./docs/UPDATES.zh-CN.md#starts) · [对照第 4、8、12 小时](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#timing)
 
 **模拟场景**　[任务做完了，问题还在，团队该停吗？](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#goal) · [连续三次中断，谁接手、谁来验？](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#lost)
 
@@ -87,7 +87,7 @@
 
 四小时内通过独立验收、合入并结单的工程任务占比从 53.8% 升到 56.8%，件数却从 **84 降到 42**。[两日对照](./docs/UPDATES.zh-CN.md#two-days)
 
-把范围扩大到两个产品的全部工作后，[40 条超过四小时才确认的交办](./docs/UPDATES.zh-CN.md#follow-up)最终对应 38 张新任务单。**16 张在建单后四小时内有开工记录**，其中 6 张在这段时间内结单。用户能否用上还要另行核实。[按建单时间看开工数](./docs/UPDATES.zh-CN.md#starts)
+我们跟踪了两个产品中[超过四小时才确认的 40 条交办](./docs/UPDATES.zh-CN.md#follow-up)。其中 38 条新建任务，2 条追加到原单。**38 张新单中，16 张在建单后四小时内有开工记录**，其中 6 张同期结单。用户能否用上还需另行核实。[按建单时间看开工数](./docs/UPDATES.zh-CN.md#starts)
 
 ## 界面演示
 
