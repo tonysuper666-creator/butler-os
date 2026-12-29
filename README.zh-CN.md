@@ -2,9 +2,11 @@
 
 **你说一句需求，AI 团队接着做。** Butler OS 协调不同模型和多台电脑。目标是让团队自己规划、开发、独立验收、发布，再确认问题真的解决。即使关掉所有聊天窗口，工作也应该继续。
 
-[完整逻辑](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh) · [和同类项目比](#compare) · [验收进展](#status) · [界面演示](https://tonysuper666-creator.github.io/butler-os/?lang=zh#cockpit) · [English](./README.md)
+[工作流程](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh) · [和同类项目比](#compare) · [验收进展](#status) · [界面演示](https://tonysuper666-creator.github.io/butler-os/?lang=zh#cockpit) · [English](./README.md)
 
-如果任务都做完了，你遇到的问题还在，团队该停吗？[看它怎样决定下一步](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#goal)。再试试[连续三人中断，谁接手、谁来验](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#lost)。
+**12 月 29 日运行记录**　[38 张任务单里，有多少在建单后四小时内开工？](./docs/UPDATES.zh-CN.md#starts)
+
+**模拟场景**　[任务做完了，问题还在，团队该停吗？](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#goal) · [连续三次中断，谁接手、谁来验？](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#lost)
 
 <a id="loop"></a>
 
@@ -85,7 +87,7 @@
 
 四小时内通过独立验收、合入并结单的工程任务占比从 53.8% 升到 56.8%，件数却从 **84 降到 42**。[两日对照](./docs/UPDATES.zh-CN.md#two-days)
 
-[40 条迟到的交办](./docs/UPDATES.zh-CN.md#follow-up)最终对应 38 张新任务单。其中 **16 张在建单后四小时内有开工记录**，6 张在同一期限内结单。[按建单时间看开工数](./docs/UPDATES.zh-CN.md#starts)
+把范围扩大到两个产品的全部工作后，[40 条超过四小时才确认的交办](./docs/UPDATES.zh-CN.md#follow-up)最终对应 38 张新任务单。**16 张在建单后四小时内有开工记录**，其中 6 张在这段时间内结单。用户能否用上还要另行核实。[按建单时间看开工数](./docs/UPDATES.zh-CN.md#starts)
 
 ## 界面演示
 

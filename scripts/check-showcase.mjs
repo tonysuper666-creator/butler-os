@@ -46,8 +46,12 @@ const repo = "https://github.com/tonysuper666-creator/butler-os";
 const repoLink = '<a href="' + repo + '" target="_blank" rel="noreferrer noopener">GitHub</a>';
 const sourcesLink = '<a id="sources" href="' + repo + '/blob/main/docs/COMPARISON.md" target="_blank" rel="noreferrer noopener">Sources</a>';
 const gapsLink = '<a id="gaps" href="' + repo + '/blob/main/docs/ROADMAP.md#gaps" target="_blank" rel="noreferrer noopener">See the gaps</a>';
-assert(logic.includes(gapsLink), "Missing roadmap gaps link");
-const local = { ...files, "index.html": html.replace(repoLink, ""), "logic.html": logic.replace(repoLink, "").replace(sourcesLink, "").replace(gapsLink, "") };
+const startsLink = '<a id="starts" href="' + repo + '/blob/main/docs/UPDATES.md#starts" target="_blank" rel="noreferrer noopener">Task start times</a>';
+const local = { ...files, "index.html": html.replace(repoLink, "") };
+for (const link of [repoLink, sourcesLink, gapsLink, startsLink]) {
+  assert(local["logic.html"].includes(link), "Missing destination " + link);
+  local["logic.html"] = local["logic.html"].replace(link, "");
+}
 const url = /\b(?:https?|wss?|ftp|file|mailto|javascript):|(?<!\\)\/\/[\w.\[]/i;
 const network = /@import\b|\b(?:sendBeacon|serviceWorker|window\.open|location\.(?:assign|replace|href)|new\s+(?:SharedWorker|Worker|WebSocket|XMLHttpRequest))\b/i;
 for (const name of names) {
@@ -88,6 +92,9 @@ const read = path => decode.decode(readFileSync(path)).replaceAll("**", "");
 const verdicts = new Map();
 for (const zh of [false, true]) {
   const suffix = zh ? ".zh-CN.md" : ".md";
+  const updates = "docs/UPDATES" + suffix;
+  assert.equal(read(updates).split('<a id="starts"></a>').length, 2, "Expected one task start section in " + updates);
+  assert(read("README" + suffix).includes("](./" + updates + "#starts)"), "Missing run report in README" + suffix);
   const roadmap = read("docs/ROADMAP" + suffix);
   const labels = zh ? ["通过", "通过，仅隔离或回放", "没过", "缺证据"]
     : ["Passed", "Passed in isolation or replay only", "Failed", "No proof yet"];
