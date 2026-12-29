@@ -104,13 +104,19 @@ for (const [group, mark] of [[windows.verified, "started"], [windows.unknown, "u
     if (!i) assert.equal(started, mark === "started" ? group.size : 0);
   }
 }
+const loopLabels = path => Array.from(read(path).matchAll(/<text [^>]*>([^<]+)<\/text>/g), m => m[1]).filter(t => !/^\d+$/.test(t));
 const verdicts = new Map();
 for (const zh of [false, true]) {
   const suffix = zh ? ".zh-CN.md" : ".md";
   const updates = "docs/UPDATES" + suffix;
+  const lang = zh ? "zh" : "en";
+  const desktop = "docs/images/loop-" + lang + ".svg", phone = "docs/images/loop-mobile-" + lang + ".svg";
+  const cover = read("README" + suffix);
+  assert(cover.includes('srcset="./' + phone + '"') && cover.includes('src="./' + desktop + '"'), "Missing loop image");
+  assert.deepEqual(loopLabels(phone), loopLabels(desktop), "The two loop sizes must show the same steps, owners and outcomes");
   assert.equal(read(updates).split('<a id="starts"></a>').length, 2, "Expected one task start section in " + updates);
-  const intro = read("README" + suffix).split("](./" + updates + "#starts)")[0].split("[").at(-1);
-  const report = "https://tonysuper666-creator.github.io/butler-os/logic.html?lang=" + (zh ? "zh" : "en") + "#timing";
+  const intro = cover.split("](./" + updates + "#starts)")[0].split("[").at(-1);
+  const report = "https://tonysuper666-creator.github.io/butler-os/logic.html?lang=" + lang + "#timing";
   for (const doc of [updates, "README" + suffix]) assert(read(doc).includes("](" + report + ")"), "Missing comparison in " + doc);
   // Each row in both update logs must match the interactive chart, including the original groups.
   const section = read(updates).split('<a id="starts"></a>')[1].split(/^### /m)[0];

@@ -12,18 +12,21 @@
 
 ## The loop
 
-![Capture, plan, dispatch, build, review, release, verify, then continue or stop. An unmet goal returns to planning.](./docs/images/loop-en.svg)
+<picture>
+  <source media="(max-width: 900px)" srcset="./docs/images/loop-mobile-en.svg">
+  <img src="./docs/images/loop-en.svg" alt="Capture, plan, dispatch, build, review, release, verify, then continue or stop. An unmet goal returns to planning.">
+</picture>
 
-| Step | What counts as done | If it fails |
-|:---|:---|:---|
-| **[Capture](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-capture)** | Your words are in the ledger and you have a reply | A broken sync raises an alarm, and missed words are collected by another route |
-| **[Plan](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-plan)** | The task states its result, evidence, files, prerequisites and difficulty | Another lead takes over. You do not repeat yourself |
-| **[Dispatch](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-dispatch)** | The seat confirms it started. A reservation does not count | The reason for waiting is recorded with what would end it |
-| **[Build](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-build)** | It hands back the result, commit, evidence and anything unfinished | First a higher ability bar, then another approach, then a stop |
-| **[Review](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-review)** | Another seat checks every requirement on that commit. Anything not run is marked untested | It goes back with the failing item and steps to reproduce |
-| **[Release](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-release)** | The package fetched from the users' update channel is the one that was tested | It rolls back. One blocked platform does not hold up the others |
-| **[Verify](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-verify)** | There is evidence that the original problem is gone | Back to planning for another task |
-| **[Continue or stop](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-continue)** | Once every criterion has evidence, work stops, even with quota left | A gap in the goal wakes the lead to open the next task |
+| What counts as done | If it fails |
+|:---|:---|
+| **[Capture](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-capture)**<br>Your words are in the ledger and you have a reply | A broken sync raises an alarm, and missed words are collected by another route |
+| **[Plan](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-plan)**<br>The task states its result, evidence, files, prerequisites and difficulty | Another lead takes over. You do not repeat yourself |
+| **[Dispatch](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-dispatch)**<br>The seat confirms it started. A reservation does not count | The reason for waiting is recorded with what would end it |
+| **[Build](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-build)**<br>It hands back the result, commit, evidence and anything unfinished | First a higher ability bar, then another approach, then a stop |
+| **[Review](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-review)**<br>Another seat checks every requirement on that commit. Anything not run is marked untested | It goes back with the failing item and steps to reproduce |
+| **[Release](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-release)**<br>The package fetched from the users' update channel is the one that was tested | It rolls back. One blocked platform does not hold up the others |
+| **[Verify](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-verify)**<br>There is evidence that the original problem is gone | Back to planning for another task |
+| **[Continue or stop](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#step-continue)**<br>Once every criterion has evidence, work stops, even with quota left | A gap in the goal wakes the lead to open the next task |
 
 Merged, packaged, published, available to users and actually fixed are five different facts. Each needs its own evidence.
 

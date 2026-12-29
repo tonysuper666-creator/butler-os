@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="516" height="654" viewBox="0 0 344 436" role="img" aria-labelledby="title desc" font-family="system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="17" fill="#131722">
+  <title id="title">Butler OS 的完整流程</title>
+  <desc id="desc">接收、规划、派单、开发、验收、发布、复核、继续或停止。目标没达到，回到规划。标准都有证据，就停止。</desc>
+  <rect x=".5" y=".5" width="343" height="435" rx="12" fill="#f7f7f5" stroke="#e0e2e6"/>
+  <path stroke="#d5d9de" d="M16 40H328M16 360H328"/>
+  <path stroke="#b9bdc6" stroke-width="2" d="M27 67V333"/>
+  <g transform="translate(0 67)">
+    <circle cx="27" r="12" fill="#136c42" stroke="#136c42" stroke-width="1.5"/>
+    <text x="27" y="5" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">1</text>
+    <text x="52" y="6" font-weight="650">接收</text>
+    <text x="326" y="5" font-size="15" fill="#454c59" text-anchor="end">管家</text>
+  </g>
+  <g transform="translate(0 105)">
+    <circle cx="27" r="12" fill="#136c42" stroke="#136c42" stroke-width="1.5"/>
+    <text x="27" y="5" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">2</text>
+    <text x="52" y="6" font-weight="650">规划</text>
+    <text x="326" y="5" font-size="15" fill="#454c59" text-anchor="end">项目主管</text>
+  </g>
+  <g transform="translate(0 143)">
+    <circle cx="27" r="12" fill="#136c42" stroke="#136c42" stroke-width="1.5"/>
+    <text x="27" y="5" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">3</text>
+    <text x="52" y="6" font-weight="650">派单</text>
+    <text x="326" y="5" font-size="15" fill="#454c59" text-anchor="end">程序</text>
+  </g>
+  <g transform="translate(0 181)">
+    <circle cx="27" r="12" fill="#136c42" stroke="#136c42" stroke-width="1.5"/>
+    <text x="27" y="5" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">4</text>
+    <text x="52" y="6" font-weight="650">开发</text>
+    <text x="326" y="5" font-size="15" fill="#454c59" text-anchor="end">工位</text>
+  </g>
+  <g transform="translate(0 219)">
+    <circle cx="27" r="12" fill="#136c42" stroke="#136c42" stroke-width="1.5"/>
+    <text x="27" y="5" font-size="14" font-weight="700" text-anchor="middle" fill="#ffffff">5</text>
+    <text x="52" y="6" font-weight="650">验收</text>
+    <text x="326" y="5" font-size="15" fill="#454c59" text-anchor="end">另一个工位</text>
+  </g>
+  <g transform="translate(0 257)">
+    <circle cx="27" r="12" fill="#fffaf5" stroke="#a34400" stroke-width="1.5"/>
+    <text x="27" y="5" font-size="14" font-weight="700" text-anchor="middle" fill="#a34400">6</text>
+    <text x="52" y="6" font-weight="650">发布</text>
+    <text x="326" y="5" font-size="15" fill="#454c59" text-anchor="end">程序，指定签名人</text>
+  </g>
+  <g transform="translate(0 295)">
+    <circle cx="27" r="12" fill="#fffaf5" stroke="#a34400" stroke-width="1.5"/>
+    <text x="27" y="5" font-size="14" font-weight="700" text-anchor="middle" fill="#a34400">7</text>
+    <text x="52" y="6" font-weight="650">复核</text>
+    <text x="326" y="5" font-size="15" fill="#454c59" text-anchor="end">项目主管</text>
+  </g>
+  <g transform="translate(0 333)">
+    <circle cx="27" r="12" fill="#fffaf5" stroke="#a34400" stroke-width="1.5"/>
+    <text x="27" y="5" font-size="14" font-weight="700" text-anchor="middle" fill="#a34400">8</text>
+    <text x="52" y="6" font-weight="650">继续或停止</text>
+    <text x="326" y="5" font-size="15" fill="#454c59" text-anchor="end">项目主管</text>
+  </g>
+  <g font-size="15" font-weight="600">
+    <path d="M34 388a8 8 0 0 0-7-12h-7m4-4-4 4 4 4" fill="none" stroke="#264796" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="52" y="386" fill="#264796">目标没达到，回到规划</text>
+    <path d="m20 410 5 5 10-11" fill="none" stroke="#136c42" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="52" y="415" fill="#136c42">目标达到，停止</text>
+    <circle cx="27" cy="22" r="6" fill="#136c42"/>
+    <text x="42" y="27" fill="#136c42">在跑</text>
+    <circle cx="193" cy="22" r="6" stroke="#a34400" stroke-width="2" fill="#fffaf5"/>
+    <text x="208" y="27" fill="#a34400">部分</text>
+  </g>
+</svg>
