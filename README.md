@@ -12,10 +12,12 @@
 
 ## The loop
 
-<picture>
-  <source media="(max-width: 900px)" srcset="./docs/images/loop-mobile-en.svg">
-  <img src="./docs/images/loop-en.svg" alt="Capture, plan, dispatch, build, review, release, verify, then continue or stop. An unmet goal returns to planning.">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(max-width: 767px)" srcset="./docs/images/loop-mobile-en.svg">
+    <img src="./docs/images/loop-en.svg" alt="Capture, plan, dispatch, build, review, release, verify, then continue or stop. An unmet goal returns to planning.">
+  </picture>
+</p>
 
 | What counts as done | If it fails |
 |:---|:---|
@@ -59,7 +61,7 @@ Merged, packaged, published, available to users and actually fixed are five diff
 
 We read the code and documentation of Paperclip, Gas Town, Agent Orchestrator and Symphony at fixed commits. This was static reading; nothing was installed or run. Brackets give the current state of Butler OS.
 
-| The four projects | Butler OS |
+| Peer projects | Butler OS |
 |:---|:---|
 | **What counts as done**<br>Mostly a merge, or whatever the workflow defines | Check the package from the live update channel against the tested build. Verify that the original problem is gone (partial) |
 | **After every task closes**<br>Notify the user, keep polling, or let a watchdog or a standing goal trigger new work | The goal carries its own criteria, apart from its tasks. A gap opens the next one. Full evidence stops the work (partial) |
