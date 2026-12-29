@@ -14,7 +14,7 @@
 
 <p align="center">
   <picture>
-    <source media="(max-width: 767px)" srcset="./docs/images/loop-mobile-en.svg">
+    <source media="(max-width: 1119px)" srcset="./docs/images/loop-mobile-en.svg">
     <img src="./docs/images/loop-en.svg" alt="Capture, plan, dispatch, build, review, release, verify, then continue or stop. An unmet goal returns to planning.">
   </picture>
 </p>
@@ -98,12 +98,14 @@ We followed [40 decisions still unconfirmed after four hours](./docs/UPDATES.md#
 
 Daybook is a fictional photo app. Two photos share a filename and you decide what happens. Choose **Keep both** and confirm: your decision leaves the queue, but the team still owes a Windows test. Replies are preset. Reload to start again.
 
-<a href="https://tonysuper666-creator.github.io/butler-os/?lang=en#cockpit">
-  <picture>
-    <source media="(max-width: 640px)" srcset="./docs/images/decision-en.png">
-    <img src="./docs/images/daybook-en.png" width="100%" alt="Open the Butler OS demo to choose how to handle two photos with the same filename.">
-  </picture>
-</a>
+<p align="center">
+  <a href="https://tonysuper666-creator.github.io/butler-os/?lang=en#cockpit">
+    <picture>
+      <source media="(max-width: 1119px)" srcset="./docs/images/decision-en.png">
+      <img src="./docs/images/daybook-en.png" alt="Open the Butler OS demo to choose how to handle two photos with the same filename.">
+    </picture>
+  </a>
+</p>
 
 <details>
 <summary>The operating panel, in Chinese, with fictional data</summary>
