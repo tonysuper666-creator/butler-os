@@ -75,7 +75,9 @@ thead th { font-size:13px; font-weight:400; color:var(--muted); border-top:0; pa
 tbody th { width:19%; font-weight:600; }
 td { width:35%; color:var(--muted); }
 td:last-child { width:46%; color:var(--ink); padding-right:0; }
-.more { margin-top:12px; font-size:14px; }
+.column-label { display:none; }
+.more { display:flex; flex-wrap:wrap; gap:2px 28px; margin-top:12px; font-size:14px; color:var(--now); }
+.more a { padding-block:6px; text-underline-offset:4px; }
 
 .scenes { display:grid; grid-template-columns:264px minmax(0,1fr); gap:30px; margin-top:24px; align-items:start; }
 .picks button { display:block; width:100%; padding:10px 14px; border-radius:7px; line-height:1.4; }
@@ -118,5 +120,9 @@ footer { display:flex; justify-content:space-between; gap:20px; padding-block:18
   .play { padding:17px 16px 4px; } .play li { grid-template-columns:minmax(0,1fr); }
   .play .fact { font-weight:500; } .heads { display:none; } .play ol { margin-top:14px; }
   table, tbody, tr, tbody th, td { display:block; width:auto; } thead { position:absolute; clip-path:inset(50%); }
-  tr { padding:13px 0; border-top:1px solid var(--line); } tbody th, td, td:last-child { width:auto; border:0; padding:0; } td { margin-top:5px; }
+  tr { padding:18px 0; border-top:1px solid var(--line); }
+  tbody th, td, td:last-child { width:auto; border:0; padding:0; }
+  td { margin-top:12px; }
+  .column-label { display:block; margin-bottom:2px; font-size:13px; font-weight:600; }
+  td:last-child .column-label { color:var(--now); }
 }

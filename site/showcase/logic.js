@@ -213,7 +213,6 @@
     el("p", "failure", t(["S03 没过。模拟中，验收时追加的路径没有传给开发者和独立验收者。",
       "S03 failed. In a simulation, a path added during review reached neither the developer nor the independent reviewer."])));
   $("gaps").textContent = t(["查看漏掉的条件和复验记录", "See the missing condition and replay results"]);
-  if (zh) $("gaps").href = $("gaps").href.replace("ROADMAP.md", "ROADMAP.zh-CN.md");
 
   // A tab click keeps the page in place. Only following a deep link jumps to its section.
   const tabs = (box, panel, items, label, show) => {
@@ -310,10 +309,18 @@
     name.scope = "row";
     mine.append(" ", state(row.state));
     line.append(name, el("td", "", t(row.them)), mine);
+    for (const cell of line.querySelectorAll("td")) {
+      const label = el("span", "column-label", headRow.cells[cell.cellIndex].textContent);
+      label.setAttribute("aria-hidden", "true");
+      cell.prepend(label);
+    }
     table.tBodies[0].append(line);
   }
-  $("sources").textContent = t(["逐项出处，以及它们更成熟的地方", "Sources for each point, and where they are more mature"]);
-  if (zh) $("sources").href = $("sources").href.replace("COMPARISON.md", "COMPARISON.zh-CN.md");
+  $("sources").textContent = t(["对比依据与各项目的长处", "Sources and strengths of each project"]);
+  $("starts").textContent = t(["运行记录 · 多少任务在四小时内开工？", "Run report · Starts within four hours"]);
+  if (zh) {
+    for (const id of ["gaps", "sources", "starts"]) $(id).href = $(id).href.replace(".md", ".zh-CN.md");
+  }
 
   const scenes = window.LOGIC_SCENES, say = pair => pair[zh ? "zh" : "en"];
   const narrow = matchMedia("(max-width: 1020px)");

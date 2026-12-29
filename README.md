@@ -2,9 +2,11 @@
 
 **Describe a problem once.** Butler OS coordinates AI agents across models and machines. The goal is for the team to plan, build, independently review, ship and verify the fix, even after you close every chat window.
 
-[The full logic](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en) · [How it differs](#compare) · [Acceptance progress](#status) · [Interface demo](https://tonysuper666-creator.github.io/butler-os/?lang=en#cockpit) · [简体中文](./README.zh-CN.md)
+[How it works](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en) · [How it differs](#compare) · [Acceptance progress](#status) · [Interface demo](https://tonysuper666-creator.github.io/butler-os/?lang=en#cockpit) · [简体中文](./README.zh-CN.md)
 
-Every task is closed, but the problem is still there. [Should the team stop?](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#goal) Or see [who takes over after three interrupted runs, and who can review the work](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#lost).
+**Run report · 29 Dec** · [How many of 38 tasks started within four hours of registration?](./docs/UPDATES.md#starts)
+
+**Simulations** · [All tasks closed, problem unresolved. Should the team stop?](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#goal) · [Who takes over after three interruptions?](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#lost)
 
 <a id="loop"></a>
 
@@ -85,7 +87,7 @@ The three most important proofs are still missing:
 
 The share of engineering tasks independently approved, merged and closed within four hours rose from 53.8% to 56.8%. The count fell from **84 to 42**. [Compare the two days](./docs/UPDATES.md#two-days)
 
-[The 40 delayed decisions](./docs/UPDATES.md#follow-up) led to 38 new tasks. **Work started on 16 within four hours of registration.** 6 closed in that window. [See starts by registration hour](./docs/UPDATES.md#starts)
+Across all work on two products, [40 decisions still unconfirmed after four hours](./docs/UPDATES.md#follow-up) led to 38 new tasks. **Work started on 16 within four hours of registration.** Six of those closed in that window. We still need to verify delivery to users. [See starts by registration hour](./docs/UPDATES.md#starts)
 
 ## Interface demo
 

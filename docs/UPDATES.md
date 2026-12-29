@@ -20,7 +20,7 @@ Updates from the private Butler service distinguish operating records, isolated 
 | Of those, merged into the main branch | 96 | 45 |
 | Of those, approved before merge by a non-author on the same revision | 95 | 45 |
 | Of those, also closed | **84** | **42** |
-| Share of all new tasks | 53.8% | 56.8% |
+| Share of the new engineering tasks above | 53.8% | 56.8% |
 
 We followed each new backend, dashboard and machine management task for four hours from confirmed creation. One merge on day 1 lacked a verifiable review record. Among tasks that met all three conditions, 46 of 84 on day 1 and 20 of 42 on day 2 directly cited material from a chat model. Others may also have involved help. Verifying delivery still requires checking the running version or the user's update channel.
 
@@ -52,14 +52,14 @@ At 06:33 UTC that day, 24 of the 38 tasks still awaited their first assignment. 
 
 #### How many tasks started within four hours of registration?
 
-**We verified work had begun on 16 of the 38 tasks.** Work began within four hours on all 12 tasks registered before 05:00 UTC and on 4 of the 26 registered from 05:00 onward. Each dot represents one task. Filled dots show verified starts.
+**Across the two products, we verified that 16 of these 38 tasks started within four hours.** Work began within four hours on all 12 tasks registered before 05:00 UTC and on 4 of the 26 registered from 05:00 onward. Each dot represents one task. Filled dots show verified starts.
 
 ![Tasks with recorded starts out of all tasks registered in each UTC hour. 01:00 3/3, 02:00 3/3, 03:00 5/5, 04:00 1/1, 05:00 3/17, 06:00 1/9](./images/task-starts.svg)
 
 - Of the 16 tasks that started, 6 closed, one was withdrawn and 9 were still open at the end of their respective windows.
 - Of the other 22 tasks, two were withdrawn and 20 remained open without a verified start.
 
-We checked the records at 10:15 UTC on 29 December. The earlier table starts the clock at the decision. Here it starts at registration. Neither of the two additions reset the clock. We required a run linked to the task and an actual start time. Four hours is a comparison window. We check separately whether the results reached users.
+We checked the records at 10:15 UTC on 29 December. For the decision table, the clock starts when the lead makes a decision. For this chart, it starts when the team registers a task. Neither of the two additions reset the clock. We required a run linked to the task and an actual start time. Four hours is a comparison window. We check separately whether the results reached users.
 
 [Day 1 report](#dec-28) · [Acceptance progress](../README.md#status)
 
