@@ -52,17 +52,31 @@ At 06:33 UTC that day, 24 of the 38 tasks still awaited their first assignment. 
 
 #### December 29 — 16 verified starts and 6 closures within four hours
 
-Forty assignments went unconfirmed for the first four hours. Of these, 38 later became new task cards. Two were added to existing cards without creating new ones or restarting the clock. Each new card’s four-hour window began when its creation was first confirmed. Only 16 of 38 had a verified start, requiring a matching task and run ID plus a recorded start time.
+Forty decisions to open or update tasks went unconfirmed for the first four hours. Of these, 38 later became new task cards. Two were added to existing cards without creating new ones or restarting the clock. Each new card’s four-hour window began when its creation was first confirmed. Only 16 of 38 had a verified start, requiring a matching task and run ID plus a recorded start time.
 
 Of the cards whose creation was confirmed before 05:00 UTC, 12 of 12 had verified starts. From 05:00 UTC onward, the figure was 4 of 26. The data don’t explain the gap.
 
-By the end of their respective windows, 6 of the 16 had closed, 1 was withdrawn and 9 remained open. Of the other 22, 20 remained open and 2 were withdrawn. Missing records don’t rule out a start. Closure alone doesn’t prove delivery to users.
-
 ![Tasks with recorded starts out of all tasks registered in each UTC hour. 01:00 3/3, 02:00 3/3, 03:00 5/5, 04:00 1/1, 05:00 3/17, 06:00 1/9](./images/task-starts.svg)
 
-**After eight hours, the same 16 tasks still accounted for every verified start.** One more of those tasks closed. One task without a verified start was withdrawn. In all, 7 had closed, 4 had been withdrawn and 27 remained open. We used each card’s own registration time across both products and checked the records at 10:15 and 14:15 UTC on 29 December.
+**What happened to the same tasks?** Each clock starts at confirmed registration. A run ID shows the platform accepted the task. Verifying a start also requires a matching timestamp. Select a group to track the same tasks from hour 4 onward.
 
-[Compare four and eight hours](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#timing) · [简体中文](./UPDATES.zh-CN.md#starts)
+| Start by hour 4 | Age | Run ID | Verified start | Closed | Open | Withdrawn |
+|:---|---:|---:|---:|---:|---:|---:|
+| [All 38](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#timing) | 4 h | 16 | 16 | 6 | 29 | 3 |
+|  | 8 h | 16 | 16 | 7 | 27 | 4 |
+|  | 12 h | 21 | 16 | 8 | 26 | 4 |
+| [Recorded 16](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en&group=verified#timing) | 4 h | 16 | 16 | 6 | 9 | 1 |
+|  | 8 h | 16 | 16 | 7 | 8 | 1 |
+|  | 12 h | 16 | 16 | 7 | 8 | 1 |
+| [Missing 22](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en&group=unknown#timing) | 4 h | 0 | 0 | 0 | 20 | 2 |
+|  | 8 h | 0 | 0 | 0 | 19 | 3 |
+|  | 12 h | 5 | 0 | 1 | 18 | 3 |
+
+**Five more tasks had run IDs by hour 12.** All five lacked a verifiable start time. One had already closed. Between hours 4 and 12, the number of closed tasks rose from 6 to 8, while verified starts stayed at 16. A task can close before its start time is recorded. Delivery still needs separate confirmation.
+
+Snapshots were taken on 29 December at 10:15, 14:15 and 18:16 UTC. Where a run ID had no timestamp, we counted it only for windows in which we could already verify its presence on the same attempt. We never used the observation time as the start time.
+
+[简体中文](./UPDATES.zh-CN.md#starts)
 
 [Day 1 report](#dec-28) · [Acceptance progress](../README.md#status)
 

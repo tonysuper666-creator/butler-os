@@ -89,15 +89,19 @@ const proof = JSON.parse(files["logic.js"].match(/const PROOF = (\{[^}]+\});/)?.
 const items = (prefix, n) => Array.from({ length: n }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
 const ids = [...items("R", 12), ...items("S", 15)];
 const read = path => decode.decode(readFileSync(path)).replaceAll("**", "");
-// Reconcile the two observations with the original registration-hour chart.
+// Reconcile each observation with the original registration-hour chart.
 const windows = JSON.parse(files["logic.js"].match(/const WINDOWS = (\{[^\n]+\});/)?.[1] ?? "null");
 const chart = read("docs/images/task-starts.svg");
-assert.deepEqual(windows.hours, [4, 8]);
+assert.deepEqual(windows.hours, [4, 8, 12]);
 for (const [group, mark] of [[windows.verified, "started"], [windows.unknown, "unconfirmed"]]) {
   assert.equal(group.size, chart.split('<use href="#' + mark + '"').length - 1);
   assert.equal(group.rows.length, windows.hours.length);
-  for (const pair of group.rows) {
-    assert(pair.length === 2 && pair.every(n => Number.isInteger(n) && n >= 0) && pair[0] + pair[1] <= group.size);
+  for (const [i, pair] of group.rows.entries()) {
+    if (i) assert(pair.every((n, j) => n >= group.rows[i - 1][j]), "Cumulative counts cannot decrease");
+    const [closed, withdrawn, numbered, started] = pair;
+    assert(pair.length === 4 && pair.every(n => Number.isInteger(n) && n >= 0));
+    assert(closed + withdrawn <= group.size && started <= numbered && numbered <= group.size);
+    if (!i) assert.equal(started, mark === "started" ? group.size : 0);
   }
 }
 const verdicts = new Map();
@@ -108,6 +112,21 @@ for (const zh of [false, true]) {
   assert(read("README" + suffix).includes("](./" + updates + "#starts)"), "Missing run report in README" + suffix);
   const report = "https://tonysuper666-creator.github.io/butler-os/logic.html?lang=" + (zh ? "zh" : "en") + "#timing";
   for (const doc of [updates, "README" + suffix]) assert(read(doc).includes("](" + report + ")"), "Missing comparison in " + doc);
+  // Each row in both update logs must match the interactive chart, including the original groups.
+  const section = read(updates).split('<a id="starts"></a>')[1].split(/^### /m)[0];
+  const records = [...section.matchAll(/^\| ([^|]*) \| (\d+) h \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|$/gm)];
+  const groups = [windows.verified, windows.unknown];
+  const views = [groups, [groups[0]], [groups[1]]];
+  assert.equal(records.length, views.length * windows.hours.length, "Missing follow-up in " + updates);
+  for (const [index, match] of records.entries()) {
+    const i = index % windows.hours.length, view = Math.floor(index / windows.hours.length);
+    const sum = fn => views[view].reduce((n, group) => n + fn(group), 0);
+    const size = sum(g => g.size), closed = sum(g => g.rows[i][0]), dropped = sum(g => g.rows[i][1]);
+    const group = ["", "&group=verified", "&group=unknown"][view];
+    if (!i) assert(match[1].endsWith(" " + size + "](" + report.replace("#", group + "#") + ")"), updates);
+    else assert.equal(match[1], "");
+    assert.deepEqual(match.slice(2).map(Number), [windows.hours[i], sum(g => g.rows[i][2]), sum(g => g.rows[i][3]), closed, size - closed - dropped, dropped], updates);
+  }
   const roadmap = read("docs/ROADMAP" + suffix);
   const labels = zh ? ["通过", "通过，仅隔离或回放", "没过", "缺证据"]
     : ["Passed", "Passed in isolation or replay only", "Failed", "No proof yet"];

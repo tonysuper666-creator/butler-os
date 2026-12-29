@@ -182,36 +182,69 @@
 
   const language = el("a", "", t(["English", "中文"]));
   $("nav").append(language);
+  const viewPath = (lang, group, hash) => {
+    const filter = group && group !== "all" ? "&group=" + group : "";
+    return "logic.html?lang=" + lang + filter + (routes.has(hash) ? hash : "");
+  };
   const syncLanguage = () => {
     const active = $("cohorts").querySelector('[aria-pressed="true"]')?.value;
-    const filter = active && active !== "all" ? "&group=" + active : "";
-    language.href = "logic.html?lang=" + (zh ? "en" : "zh") + filter + (routes.has(location.hash) ? location.hash : "");
+    language.href = viewPath(zh ? "en" : "zh", active, location.hash);
   };
 
-  // The two observations refer to the same tasks. Each pair is [closed, withdrawn].
-  const WINDOWS = {"hours":[4,8],"verified":{"size":16,"rows":[[6,1],[7,1]]},"unknown":{"size":22,"rows":[[0,2],[0,3]]}};
+  // Groups stay fixed at hour four. Each row counts tasks [closed, withdrawn, with a run ID, verified starts].
+  const WINDOWS = {"hours":[4,8,12],"verified":{"size":16,"rows":[[6,1,16,16],[7,1,16,16],[7,1,16,16]]},"unknown":{"size":22,"rows":[[0,2,0,0],[0,3,0,0],[1,3,5,0]]}};
   const groups = [WINDOWS.verified, WINDOWS.unknown];
   const groupSize = selected => selected.reduce((sum, group) => sum + group.size, 0);
-  $("timing-date").textContent = t(["实际记录 · 2026 年 12 月 29 日", "Run report · 29 December 2026"]);
-  $("timing-title").textContent = t(["八小时后，能核实开工的仍是 16 张", "Still 16 verified starts after eight hours"]);
-  $("timing-lead").textContent = t([
-    "跟踪同一批 38 张任务卡，每张从确认建单时算起。前四小时有开工记录的 16 张里，又有 1 张结单。另 22 张仍缺开工记录。",
-    "We tracked 38 tasks from the time each was registered. Of the 16 with a verified start in the first four hours, one more closed by hour eight. The other 22 still lacked a start record."
-  ]);
+  $("timing-date").textContent = t(["运行记录 · 2026 年 12 月 29 日", "Run report · 29 December 2026"]);
+  $("cohort-label").textContent = t(["前 4 小时的开工记录", "Start records in the first 4 hours"]);
   $("timing-note").textContent = t([
-    "每格一张卡，按状态分组。缺记录不能断定没开工。结单后还要核实用户能否用上。",
-    "Each mark represents a task, grouped by status. A missing record can hide a start. Delivery to users needs a separate check."
+    "每格一张卡，按状态排列。有运行号说明平台已接单，核实开工还要有匹配的开始时间。结单后仍需确认用户收到成果。",
+    "Each mark is a task, sorted by status. A run ID confirms acceptance. A verified start also needs a matching timestamp. Delivery requires separate evidence."
   ]);
   const filters = $("cohorts");
   function showGroup(button, selected) {
     for (const item of filters.children) item.setAttribute("aria-pressed", String(item === button));
     syncLanguage();
     const size = groupSize(selected);
-    const rows = WINDOWS.hours.map((hour, i) => {
+    const counts = WINDOWS.hours.map((hour, i) => {
       const total = col => selected.reduce((sum, group) => sum + group.rows[i][col], 0);
-      const closed = total(0), withdrawn = total(1);
+      return { hour, closed: total(0), withdrawn: total(1), numbered: total(2), started: total(3) };
+    });
+    const last = counts.at(-1);
+    $("timing-title").textContent = t([
+      `满 ${last.hour} 小时，${size} 张中有 ${last.closed} 张结单`,
+      `${last.closed} of ${size} tasks closed by hour ${last.hour}`
+    ]);
+    $("timing-lead").textContent = t({
+      all: [
+        "这 38 张任务卡都曾在建单时遇到延迟。每张从确认建单起单独计时。前 4 小时内，16 张有开工记录，22 张缺记录。",
+        "These 38 tasks faced registration delays. Each clock starts at confirmed registration. By hour 4, 16 had a recorded start and 22 lacked one."
+      ],
+      verified: [
+        "38 张延迟建单的任务中，这 16 张在各自确认建单后 4 小时内有开工记录。任务、运行号和开始时间均可核对。",
+        "Of the 38 tasks delayed at registration, these 16 had a verified start within 4 hours of registration. Each record includes a matching task, run ID and start time."
+      ],
+      unknown: [
+        "38 张延迟建单的任务中，这 22 张在各自确认建单后 4 小时内缺开工记录。即使后来补回开始时间，这里仍跟踪原来的 22 张。",
+        "Of the 38 tasks delayed at registration, these 22 lacked a start record at hour 4. They stay in this group even if a start time arrives later."
+      ]
+    }[button.value]);
+    const unconfirmed = last.numbered - last.started;
+    if (unconfirmed) {
+      const detail = document.createElement("strong");
+      detail.textContent = t([
+        `到第 ${last.hour} 小时，有 ${unconfirmed} 张拿到了运行号，但还缺可核实的开工时间。`,
+        `At hour ${last.hour}, ${unconfirmed} ${unconfirmed === 1 ? "task had a run ID" : "tasks had run IDs"} without a verified start time.`
+      ]);
+      $("timing-lead").append(" ", detail);
+    }
+    const rows = counts.map(({ hour, closed, withdrawn, numbered, started }) => {
       const row = el("div", "observation");
       const heading = el("h3", "", t([`满 ${hour} 小时`, `After ${hour} hours`]));
+      const receipts = el("p", "receipts", t([
+        `有运行号 ${numbered} · 核实开工 ${started}`,
+        `${numbered} with run IDs · ${started} verified starts`,
+      ]));
       const marks = el("div", "marks"), breakdown = el("ul");
       marks.setAttribute("aria-hidden", "true");
       for (const [state, count, label] of [
@@ -222,26 +255,37 @@
         for (let j = 0; j < count; j++) marks.append(el("i", state));
         breakdown.append(el("li", state, t([`${label[0]} ${count}`, `${count} ${label[1]}`])));
       }
-      row.append(heading, marks, breakdown);
+      row.append(heading, receipts, marks, breakdown);
       return row;
     });
     $("windows").replaceChildren(...rows);
   }
   const views = [
     ["all", ["全部", "All"], groups],
-    ["verified", ["核实开工", "Verified starts"], [groups[0]]],
-    ["unknown", ["未核实", "Unverified"], [groups[1]]],
+    ["verified", ["有记录", "Recorded"], [groups[0]]],
+    ["unknown", ["缺记录", "Missing"], [groups[1]]],
   ];
   for (const [key, label, selected] of views) {
     const button = el("button", "", t(label) + " " + groupSize(selected));
     button.value = key;
     button.type = "button";
     button.setAttribute("aria-controls", "windows");
-    button.addEventListener("click", () => showGroup(button, selected));
+    button.addEventListener("click", () => {
+      if (location.host) {
+        history.replaceState(history.state, "", viewPath(zh ? "zh" : "en", key, "#timing"));
+      }
+      showGroup(button, selected);
+    });
     filters.append(button);
   }
-  const initial = Math.max(0, views.findIndex(([key]) => key === params.get("group")));
-  showGroup(filters.children[initial], views[initial][2]);
+  function restoreGroup() {
+    const group = new URLSearchParams(location.search).get("group");
+    const index = Math.max(0, views.findIndex(([key]) => key === group));
+    const button = filters.children[index];
+    if (button.getAttribute("aria-pressed") !== "true") showGroup(button, views[index][2]);
+  }
+  restoreGroup();
+  addEventListener("popstate", restoreGroup);
 
   const proof = $("proof");
   const total = PROOF.ok + PROOF.no + PROOF.open;

@@ -4,7 +4,7 @@
 
 [How it works](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en) · [How it differs](#compare) · [Acceptance progress](#status) · [Interface demo](https://tonysuper666-creator.github.io/butler-os/?lang=en#cockpit) · [简体中文](./README.zh-CN.md)
 
-**Run report · 29 Dec** · [38 new tasks, 16 verified starts and 6 closures in four hours](./docs/UPDATES.md#starts) · [Compare hours 4 and 8](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#timing)
+**Run report · 29 Dec** · [38 tasks, 16 verified starts and 6 closures within four hours of each registration](./docs/UPDATES.md#starts) · [Compare hours 4, 8 and 12](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#timing)
 
 **Simulations** · [All tasks closed, problem unresolved. Should the team stop?](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#goal) · [Who takes over after three interruptions?](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#lost)
 
@@ -87,7 +87,7 @@ The three most important proofs are still missing:
 
 The share of engineering tasks independently approved, merged and closed within four hours rose from 53.8% to 56.8%. The count fell from **84 to 42**. [Compare the two days](./docs/UPDATES.md#two-days)
 
-Across all work on two products, [40 decisions still unconfirmed after four hours](./docs/UPDATES.md#follow-up) led to 38 new tasks. **Work started on 16 within four hours of registration.** Six of those closed in that window. We still need to verify delivery to users. [See starts by registration hour](./docs/UPDATES.md#starts)
+We followed [40 decisions still unconfirmed after four hours](./docs/UPDATES.md#follow-up) across two products. They led to 38 new tasks and two updates. **16 of the 38 had a recorded start within four hours of registration.** Six of those closed in that window. Delivery to users still needs verification. [See starts by registration hour](./docs/UPDATES.md#starts)
 
 ## Interface demo
 
