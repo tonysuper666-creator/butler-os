@@ -83,7 +83,7 @@ The three most important proofs are still missing:
 
 "Running" means used every day. "Partial" means in daily use with known gaps.
 
-The share of engineering tasks independently approved, merged and closed within four hours rose from 53.8% to 56.8%. The count fell from **84 to 42**. [Compare the two days from the decision to open a ticket](./docs/UPDATES.md#two-days)
+The share of engineering tasks independently approved, merged and closed within four hours rose from 53.8% to 56.8%. The count fell from **84 to 42**. [Compare the two days](./docs/UPDATES.md#two-days) · [What happened to the 40 unconfirmed decisions?](./docs/UPDATES.md#follow-up)
 
 ## Interface demo
 
