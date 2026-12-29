@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="508" height="270" viewBox="0 0 508 270" role="img" aria-labelledby="title desc" font-family="system-ui, sans-serif" font-size="20" fill="#202837" style="font-variant-numeric:tabular-nums">
+  <title id="title">Work started within four hours of task registration, 29 December 2026</title>
+  <desc id="desc">By registration hour, UTC. A filled dot marks a verified start. 01:00, 3 of 3. 02:00, 3 of 3. 03:00, 5 of 5. 04:00, 1 of 1. 05:00, 3 of 17. 06:00, 1 of 9.</desc>
+  <defs>
+    <circle id="started" r="6.7" fill="#136c42"/>
+    <circle id="unconfirmed" r="5.7" stroke="#697689" stroke-width="2" fill="none"/>
+  </defs>
+  <rect x=".5" y=".5" width="507" height="269" rx="12" fill="#f7f7f5" stroke="#d7dce1"/>
+  <path d="M18 39H490" fill="none" stroke="#ccd2db"/>
+  <g font-weight="600" fill="#455365" font-size="18">
+    <text x="18" y="27">UTC</text>
+    <text x="488" y="27" text-anchor="end">≤ 4 h</text>
+  </g>
+  <g transform="translate(0 64)">
+    <text x="18" y="7">01:00</text>
+    <use href="#started" x="111"/><use href="#started" x="128"/><use href="#started" x="145"/>
+    <text x="488" y="7" text-anchor="end">3 / 3</text>
+  </g>
+  <g transform="translate(0 100)">
+    <text x="18" y="7">02:00</text>
+    <use href="#started" x="111"/><use href="#started" x="128"/><use href="#started" x="145"/>
+    <text x="488" y="7" text-anchor="end">3 / 3</text>
+  </g>
+  <g transform="translate(0 136)">
+    <text x="18" y="7">03:00</text>
+    <use href="#started" x="111"/><use href="#started" x="128"/><use href="#started" x="145"/><use href="#started" x="162"/><use href="#started" x="179"/>
+    <text x="488" y="7" text-anchor="end">5 / 5</text>
+  </g>
+  <g transform="translate(0 172)">
+    <text x="18" y="7">04:00</text>
+    <use href="#started" x="111"/>
+    <text x="488" y="7" text-anchor="end">1 / 1</text>
+  </g>
+  <g transform="translate(0 208)">
+    <text x="18" y="7">05:00</text>
+    <use href="#started" x="111"/><use href="#started" x="128"/><use href="#started" x="145"/><use href="#unconfirmed" x="162"/><use href="#unconfirmed" x="179"/><use href="#unconfirmed" x="196"/><use href="#unconfirmed" x="213"/><use href="#unconfirmed" x="230"/><use href="#unconfirmed" x="247"/><use href="#unconfirmed" x="264"/><use href="#unconfirmed" x="281"/><use href="#unconfirmed" x="298"/><use href="#unconfirmed" x="315"/><use href="#unconfirmed" x="332"/><use href="#unconfirmed" x="349"/><use href="#unconfirmed" x="366"/><use href="#unconfirmed" x="383"/>
+    <text x="488" y="7" text-anchor="end">3 / 17</text>
+  </g>
+  <g transform="translate(0 244)">
+    <text x="18" y="7">06:00</text>
+    <use href="#started" x="111"/><use href="#unconfirmed" x="128"/><use href="#unconfirmed" x="145"/><use href="#unconfirmed" x="162"/><use href="#unconfirmed" x="179"/><use href="#unconfirmed" x="196"/><use href="#unconfirmed" x="213"/><use href="#unconfirmed" x="230"/><use href="#unconfirmed" x="247"/>
+    <text x="488" y="7" text-anchor="end">1 / 9</text>
+  </g>
+</svg>
