@@ -4,7 +4,7 @@
 
 [How it works](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en) · [How it differs](#compare) · [Acceptance progress](#status) · [Interface demo](https://tonysuper666-creator.github.io/butler-os/?lang=en#cockpit) · [简体中文](./README.zh-CN.md)
 
-**Run report · 29 Dec** · [38 tasks, 16 verified starts and 6 closures within four hours of each registration](./docs/UPDATES.md#starts) · [Compare hours 4, 8 and 12](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#timing)
+**Run report · 29 Dec** · [Of 38 tasks at hour 12, 21 had run IDs, 16 had verified starts and 8 had closed](./docs/UPDATES.md#starts) · [Compare hours 4, 8 and 12](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#timing)
 
 **Simulations** · [All tasks closed, problem unresolved. Should the team stop?](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#goal) · [Who takes over after three interruptions?](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#lost)
 

@@ -72,9 +72,9 @@ Of the cards whose creation was confirmed before 05:00 UTC, 12 of 12 had verifie
 |  | 8 h | 0 | 0 | 0 | 19 | 3 |
 |  | 12 h | 5 | 0 | 1 | 18 | 3 |
 
-**Five more tasks had run IDs by hour 12.** All five lacked a verifiable start time. One had already closed. Between hours 4 and 12, the number of closed tasks rose from 6 to 8, while verified starts stayed at 16. A task can close before its start time is recorded. Delivery still needs separate confirmation.
+**Of the 8 tasks closed by hour 12, 7 had a verified start time and 1 had only a run ID.** That last task was one of the five with newly observed IDs. The other four were still open. Whether the user could use the result requires a separate check.
 
-Snapshots were taken on 29 December at 10:15, 14:15 and 18:16 UTC. Where a run ID had no timestamp, we counted it only for windows in which we could already verify its presence on the same attempt. We never used the observation time as the start time.
+We compiled the counts for hours 4, 8 and 12 at 10:15, 14:15 and 18:16 UTC on 29 December. Each task had its own cutoff. An extra check at **17:01 UTC** found run IDs for all five tasks, more than 52 minutes before the earliest of their 12-hour cutoffs. We matched each ID to the same attempt at the final check. The observation tells us the ID existed by 17:01. The start time remains unknown.
 
 [简体中文](./UPDATES.zh-CN.md#starts)
 

@@ -201,6 +201,11 @@
     "每格一张卡，按状态排列。有运行号说明平台已接单，核实开工还要有匹配的开始时间。结单后仍需确认用户收到成果。",
     "Each mark is a task, sorted by status. A run ID confirms acceptance. A verified start also needs a matching timestamp. Delivery requires separate evidence."
   ]);
+  $("timing-question").textContent = t(["为什么能确认接单，却查不到开工时间？", "How can a task have a run ID with no start time?"]);
+  $("timing-answer").textContent = t([
+    "12 月 29 日 17:01 UTC，我们在 5 张卡各自满 12 小时前看到了运行号。18:16 汇总时，核对到了同一次派单，仍然缺开始时间。5 张中有 1 张已经结单。观察到运行号的时间不能算作开工时间。",
+    "At 17:01 UTC on 29 December we saw run IDs for five tasks before each reached 12 hours. The 18:16 check matched the same attempts. One task had closed. All five still lacked a start time, so we counted only their IDs."
+  ]);
   const filters = $("cohorts");
   function showGroup(button, selected) {
     for (const item of filters.children) item.setAttribute("aria-pressed", String(item === button));
