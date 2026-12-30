@@ -4,7 +4,7 @@
 
 [工作流程](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh) · [和同类项目比](#compare) · [验收进展](#status) · [界面演示](https://tonysuper666-creator.github.io/butler-os/?lang=zh#cockpit) · [English](./README.md)
 
-**12 月 29 日运行记录**　[38 张新单满 12 小时，21 张有运行号，16 张能核实开工，8 张已结单](./docs/UPDATES.zh-CN.md#starts) · [对照第 4、8、12 小时](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#timing)
+**12 月 30 日运行记录**　[38 张新单满 24 小时，26 张有运行号，18 张能核实开工，15 张已结单](./docs/UPDATES.zh-CN.md#starts) · [分组看进展](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#timing)
 
 **模拟场景**　[任务做完了，问题还在，团队该停吗？](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#goal) · [连续三次中断，谁接手、谁来验？](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=zh#lost)
 

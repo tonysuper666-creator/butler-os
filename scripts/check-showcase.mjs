@@ -92,7 +92,7 @@ const read = path => decode.decode(readFileSync(path)).replaceAll("**", "");
 // Reconcile each observation with the original registration-hour chart.
 const windows = JSON.parse(files["logic.js"].match(/const WINDOWS = (\{[^\n]+\});/)?.[1] ?? "null");
 const chart = read("docs/images/task-starts.svg");
-assert.deepEqual(windows.hours, [4, 8, 12]);
+assert.deepEqual(windows.hours, [4, 8, 12, 16, 20, 24]);
 for (const [group, mark] of [[windows.verified, "started"], [windows.unknown, "unconfirmed"]]) {
   assert.equal(group.size, chart.split('<use href="#' + mark + '"').length - 1);
   assert.equal(group.rows.length, windows.hours.length);
@@ -119,7 +119,7 @@ for (const zh of [false, true]) {
   const report = "https://tonysuper666-creator.github.io/butler-os/logic.html?lang=" + lang + "#timing";
   for (const doc of [updates, "README" + suffix]) assert(read(doc).includes("](" + report + ")"), "Missing comparison in " + doc);
   // Each row in both update logs must match the interactive chart, including the original groups.
-  const section = read(updates).split('<a id="starts"></a>')[1].split(/^### /m)[0];
+  const section = read(updates).split('<a id="starts"></a>')[1].split(/^## /m)[0];
   const records = [...section.matchAll(/^\| ([^|]*) \| (\d+) h \| (\d+) \| (\d+) \| (\d+) \| (\d+) \| (\d+) \|$/gm)];
   const groups = [windows.verified, windows.unknown];
   const views = [groups, [groups[0]], [groups[1]]];

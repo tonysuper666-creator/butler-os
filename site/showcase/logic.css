@@ -103,21 +103,23 @@ td:last-child { width:46%; color:var(--ink); padding-right:0; }
 footer { display:flex; justify-content:space-between; gap:20px; padding-block:18px 30px; font-size:13px; color:var(--muted); }
 #rules { border-bottom:0; }
 
-#timing { display:grid; grid-template-columns:minmax(0, 4fr) minmax(0, 5fr); align-items:center; gap:64px; }
-.dateline { margin-bottom:12px; font-size:14px; color:var(--ok); font-weight:600; }
+#timing { display:grid; grid-template-columns:minmax(0, 4fr) minmax(0, 5fr); align-items:start; gap:64px; }
+.dateline { margin-bottom:18px; font-size:14px; color:var(--ok); font-weight:600; }
+#timing-title { margin-top:22px; }
 #cohort-label { margin-bottom:8px; font-size:14px; font-weight:600; }
 #cohorts { display:flex; gap:4px; padding:4px; background:var(--wash); border-radius:10px; width:fit-content; max-width:100%; }
 #cohorts button { padding:8px 14px; min-height:40px; border-radius:7px; line-height:1.35; text-align:center; font-size:14px; color:var(--muted); }
 #cohorts button:hover { color:var(--now); }
 #cohorts button[aria-pressed="true"] { background:var(--raised); color:var(--ink); box-shadow:0 1px 3px #0002; font-weight:600; }
 .measure-plot { min-width:0; font-variant-numeric:tabular-nums; }
-.observation { margin-top:21px; display:grid; grid-template-columns:auto minmax(0,1fr); align-items:baseline; gap:8px 12px; }
+.observation + .observation { margin-top:15px; }
+.observation { display:grid; grid-template-columns:auto minmax(0,1fr); align-items:baseline; gap:5px 12px; }
 .observation h3 { font-size:15px; font-weight:600; }
 .observation .receipts { font-size:13px; color:var(--muted); text-align:right; }
 .observation ul { grid-column:1 / -1; display:flex; flex-wrap:wrap; gap:4px 18px; font-size:14px; }
 .observation li { display:flex; align-items:center; gap:6px; }
 .marks { grid-area:2 / 1 / 3 / -1; display:flex; gap:3px; }
-.marks i { flex:1; height:20px; border-radius:2px; }
+.marks i { flex:1; height:18px; border-radius:2px; }
 .observation li::before { content:""; width:9px; height:9px; border-radius:2px; }
 .marks .closed, .observation li.closed::before { background:var(--ok); }
 .marks .unfinished, .observation li.unfinished::before { background:var(--strong); }
@@ -129,7 +131,7 @@ footer { display:flex; justify-content:space-between; gap:20px; padding-block:18
 @media (max-width: 640px) {
   #cohorts { width:100%; }
   #cohorts button { padding:6px 7px; flex:auto; font-size:13px; }
-  .observation { display:flex; flex-direction:column; align-items:stretch; }
+  .observation { display:flex; flex-direction:column; align-items:stretch; gap:3px; }
   .marks { gap:2px; }
   .observation .receipts { text-align:left; }
   .observation ul { font-size:13px; gap:4px 14px; }
