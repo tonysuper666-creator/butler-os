@@ -192,19 +192,19 @@
   };
 
   // Groups stay fixed at hour four. Each row counts tasks [closed, withdrawn, with a run ID, verified starts].
-  const WINDOWS = {"hours":[4,8,12],"verified":{"size":16,"rows":[[6,1,16,16],[7,1,16,16],[7,1,16,16]]},"unknown":{"size":22,"rows":[[0,2,0,0],[0,3,0,0],[1,3,5,0]]}};
+  const WINDOWS = {"hours":[4,8,12,16,20,24],"verified":{"size":16,"rows":[[6,1,16,16],[7,1,16,16],[7,1,16,16],[8,2,16,16],[8,2,16,16],[8,2,16,16]]},"unknown":{"size":22,"rows":[[0,2,0,0],[0,3,0,0],[1,3,5,2],[3,3,5,2],[4,3,6,2],[7,3,10,2]]}};
   const groups = [WINDOWS.verified, WINDOWS.unknown];
   const groupSize = selected => selected.reduce((sum, group) => sum + group.size, 0);
-  $("timing-date").textContent = t(["运行记录 · 2026 年 12 月 29 日", "Run report · 29 December 2026"]);
+  $("timing-date").textContent = t(["运行记录 · 2026 年 12 月 30 日", "Run report · 30 December 2026"]);
   $("cohort-label").textContent = t(["前 4 小时的开工记录", "Start records in the first 4 hours"]);
   $("timing-note").textContent = t([
-    "每格一张卡，按状态排列。有运行号说明平台已接单，核实开工还要有匹配的开始时间。结单后仍需确认用户收到成果。",
-    "Each mark is a task, sorted by status. A run ID confirms acceptance. A verified start also needs a matching timestamp. Delivery requires separate evidence."
+    "每格一张卡，每行按状态重排。运行号说明平台接了单，核实开工还得对上开始时间。结单后仍要确认用户收到成果。",
+    "Each mark is one task. Rows group tasks by status. A run ID confirms acceptance. A verified start needs a matching timestamp. Delivery requires separate evidence."
   ]);
-  $("timing-question").textContent = t(["为什么能确认接单，却查不到开工时间？", "How can a task have a run ID with no start time?"]);
+  $("timing-question").textContent = t(["为什么第 12 小时的开工数变了？", "Why did the count for hour 12 change?"]);
   $("timing-answer").textContent = t([
-    "12 月 29 日 17:01 UTC，我们在 5 张卡各自满 12 小时前看到了运行号。18:16 汇总时，核对到了同一次派单，仍然缺开始时间。5 张中有 1 张已经结单。观察到运行号的时间不能算作开工时间。",
-    "At 17:01 UTC on 29 December we saw run IDs for five tasks before each reached 12 hours. The 18:16 check matched the same attempts. One task had closed. All five still lacked a start time, so we counted only their IDs."
+    "12 月 29 日 17:01 UTC，5 张卡已经有运行号，18:16 汇总时仍缺开工时间。次日 04:14 复查，其中两张补回了开工记录，都在各自建单后 12 小时内。整批能核实开工的从 16 张增至 18 张，分组保持不变。",
+    "Five tasks had run IDs at 17:01 UTC on 29 December but still lacked start times at 18:16. By 04:14 the next day, two had records showing they started within 12 hours of registration. That raised the total from 16 to 18. The groups stayed the same."
   ]);
   const filters = $("cohorts");
   function showGroup(button, selected) {
@@ -222,15 +222,15 @@
     ]);
     $("timing-lead").textContent = t({
       all: [
-        "这 38 张任务卡都曾在建单时遇到延迟。每张从确认建单起单独计时。前 4 小时内，16 张有开工记录，22 张缺记录。",
+        "38 张卡在建单时都遇到了延迟。每张从确认建单起算。前 4 小时，16 张有开工记录，22 张缺记录。",
         "These 38 tasks faced registration delays. Each clock starts at confirmed registration. By hour 4, 16 had a recorded start and 22 lacked one."
       ],
       verified: [
-        "38 张延迟建单的任务中，这 16 张在各自确认建单后 4 小时内有开工记录。任务、运行号和开始时间均可核对。",
+        "这 16 张卡在确认建单后的 4 小时内有开工记录。每张都能对上任务、运行号和开始时间。",
         "Of the 38 tasks delayed at registration, these 16 had a verified start within 4 hours of registration. Each record includes a matching task, run ID and start time."
       ],
       unknown: [
-        "38 张延迟建单的任务中，这 22 张在各自确认建单后 4 小时内缺开工记录。即使后来补回开始时间，这里仍跟踪原来的 22 张。",
+        "这 22 张卡在确认建单后的 4 小时内缺开工记录。后来补到开始时间的卡仍留在这里。",
         "Of the 38 tasks delayed at registration, these 22 lacked a start record at hour 4. They stay in this group even if a start time arrives later."
       ]
     }[button.value]);
@@ -424,7 +424,7 @@
     table.tBodies[0].append(line);
   }
   $("sources").textContent = t(["对比依据与各项目的长处", "Sources and strengths of each project"]);
-  $("starts").textContent = t(["按建单时刻看开工数 ↗", "See starts by registration hour ↗"]);
+  $("starts").textContent = t(["查看统计表和计时方法 ↗", "See the tables and timing method ↗"]);
   if (zh) {
     for (const id of ["gaps", "sources", "starts"]) $(id).href = $(id).href.replace(".md", ".zh-CN.md");
   }

@@ -4,6 +4,63 @@
 
 Updates from the private Butler service distinguish operating records, isolated replays and estimates awaiting measurement.
 
+<a id="dec-30"></a>
+
+## 30 December 2026
+
+<a id="starts"></a>
+
+### What happened to the 38 delayed tasks after 24 hours?
+
+**15 closed, 18 were still open and 5 were withdrawn.** We verified start times for 10 of the closed tasks. Confirming delivery still requires a check of the running version or a delivery receipt.
+
+We traced [40 decisions that went unconfirmed for four hours](#follow-up) to 38 new tasks. Two decisions added work to existing tasks. Each clock starts at confirmed registration and keeps running through updates. A run ID confirms acceptance. A verified start also needs a matching timestamp.
+
+| Start by hour 4 | Age | Run ID | Verified start | Closed | Open | Withdrawn |
+|:---|---:|---:|---:|---:|---:|---:|
+| [All 38](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#timing) | 4 h | 16 | 16 | 6 | 29 | 3 |
+|  | 8 h | 16 | 16 | 7 | 27 | 4 |
+|  | 12 h | 21 | 18 | 8 | 26 | 4 |
+|  | 16 h | 21 | 18 | 11 | 22 | 5 |
+|  | 20 h | 22 | 18 | 12 | 21 | 5 |
+|  | 24 h | 26 | 18 | 15 | 18 | 5 |
+
+**Late records changed the 12-hour count.** Our first tally at 18:16 UTC on 29 December showed 21 tasks with run IDs and 16 verified starts. We had already seen IDs for the other five by 17:01. By 04:14 UTC on 30 December, two of those five had matching start times within their first 12 hours. That brings the count to 18 verified starts, including all eight tasks that closed by hour 12.
+
+**The original groups stay fixed.** Of the 16 tasks with verified starts by hour 4, 8 closed. Among the other 22, we could later verify 2 starts and 7 closures. Select a group name to see its chart.
+
+**How many closed tasks had help from a lead?** Of the 15 that closed, 10 cited material from a lead session when created or updated. Seven of those included a proposed code branch. Across all 38 tasks, at least 19 cited lead input and 15 of those included a branch. Citations alone cannot tell us which code the team used. Intervention records for the other tasks are incomplete, so this sample cannot establish autonomous delivery.
+
+**Why check again after a merge?** We found merge records for 21 tasks within their first day. Three passed review before the merge and failed a later check on the same commit. None of the three closed on the first day.
+
+<details>
+<summary>Compare both groups at four-hour intervals</summary>
+
+| Start by hour 4 | Age | Run ID | Verified start | Closed | Open | Withdrawn |
+|:---|---:|---:|---:|---:|---:|---:|
+| [Recorded 16](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en&group=verified#timing) | 4 h | 16 | 16 | 6 | 9 | 1 |
+|  | 8 h | 16 | 16 | 7 | 8 | 1 |
+|  | 12 h | 16 | 16 | 7 | 8 | 1 |
+|  | 16 h | 16 | 16 | 8 | 6 | 2 |
+|  | 20 h | 16 | 16 | 8 | 6 | 2 |
+|  | 24 h | 16 | 16 | 8 | 6 | 2 |
+| [Missing 22](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en&group=unknown#timing) | 4 h | 0 | 0 | 0 | 20 | 2 |
+|  | 8 h | 0 | 0 | 0 | 19 | 3 |
+|  | 12 h | 5 | 2 | 1 | 18 | 3 |
+|  | 16 h | 5 | 2 | 3 | 16 | 3 |
+|  | 20 h | 6 | 2 | 4 | 15 | 3 |
+|  | 24 h | 10 | 2 | 7 | 12 | 3 |
+
+</details>
+
+All 12 tasks registered before 05:00 UTC on 29 December had verified starts within four hours. Of the 26 registered from 05:00 onward, only four did. These records do not explain the gap.
+
+![Tasks with recorded starts out of all tasks registered in each UTC hour. 01:00 3/3, 02:00 3/3, 03:00 5/5, 04:00 1/1, 05:00 3/17, 06:00 1/9](./images/task-starts.svg)
+
+All times are UTC. We first counted the results for hours 4, 8 and 12 at 10:15, 14:15 and 18:16 on 29 December. The tables use records available at 06:15 on 30 December. The groups still reflect the original four-hour tally.
+
+[简体中文](./UPDATES.zh-CN.md#starts) · [View charts](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#timing) · [Acceptance progress](../README.md#status)
+
 <a id="dec-29"></a>
 
 ## 29 December 2026
@@ -48,37 +105,7 @@ We grouped decisions by when the lead made them. The two 24-hour windows began a
 
 At 06:33 UTC that day, 24 of the 38 tasks still awaited their first assignment. The other 14 had run IDs. Five had closed, one was withdrawn and eight were in development, review or merge. A run ID can refer to queued work. To verify delivery, we still need to check the running version or the update channel for each product.
 
-<a id="starts"></a>
-
-#### December 29 — 16 verified starts and 6 closures within four hours
-
-Forty decisions to open or update tasks went unconfirmed for the first four hours. Of these, 38 later became new task cards. Two were added to existing cards without creating new ones or restarting the clock. Each new card’s four-hour window began when its creation was first confirmed. Only 16 of 38 had a verified start, requiring a matching task and run ID plus a recorded start time.
-
-Of the cards whose creation was confirmed before 05:00 UTC, 12 of 12 had verified starts. From 05:00 UTC onward, the figure was 4 of 26. The data don’t explain the gap.
-
-![Tasks with recorded starts out of all tasks registered in each UTC hour. 01:00 3/3, 02:00 3/3, 03:00 5/5, 04:00 1/1, 05:00 3/17, 06:00 1/9](./images/task-starts.svg)
-
-**What happened to the same tasks?** Each clock starts at confirmed registration. A run ID shows the platform accepted the task. Verifying a start also requires a matching timestamp. Select a group to track the same tasks from hour 4 onward.
-
-| Start by hour 4 | Age | Run ID | Verified start | Closed | Open | Withdrawn |
-|:---|---:|---:|---:|---:|---:|---:|
-| [All 38](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en#timing) | 4 h | 16 | 16 | 6 | 29 | 3 |
-|  | 8 h | 16 | 16 | 7 | 27 | 4 |
-|  | 12 h | 21 | 16 | 8 | 26 | 4 |
-| [Recorded 16](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en&group=verified#timing) | 4 h | 16 | 16 | 6 | 9 | 1 |
-|  | 8 h | 16 | 16 | 7 | 8 | 1 |
-|  | 12 h | 16 | 16 | 7 | 8 | 1 |
-| [Missing 22](https://tonysuper666-creator.github.io/butler-os/logic.html?lang=en&group=unknown#timing) | 4 h | 0 | 0 | 0 | 20 | 2 |
-|  | 8 h | 0 | 0 | 0 | 19 | 3 |
-|  | 12 h | 5 | 0 | 1 | 18 | 3 |
-
-**Of the 8 tasks closed by hour 12, 7 had a verified start time and 1 had only a run ID.** That last task was one of the five with newly observed IDs. The other four were still open. Whether the user could use the result requires a separate check.
-
-We compiled the counts for hours 4, 8 and 12 at 10:15, 14:15 and 18:16 UTC on 29 December. Each task had its own cutoff. An extra check at **17:01 UTC** found run IDs for all five tasks, more than 52 minutes before the earliest of their 12-hour cutoffs. We matched each ID to the same attempt at the final check. The observation tells us the ID existed by 17:01. The start time remains unknown.
-
-[简体中文](./UPDATES.zh-CN.md#starts)
-
-[Day 1 report](#dec-28) · [Acceptance progress](../README.md#status)
+[Follow the 38 tasks from registration to closure](#starts)
 
 ### Recheck at 02:24 Beijing time
 
